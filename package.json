@@ -1,0 +1,13 @@
+{
+  "name": "united-epc",
+  "private": true,
+  "packageManager": "pnpm@10.x",
+  "scripts": {
+    "infra:up": "docker compose -f infra/docker-compose.yml --env-file .env up -d",
+    "infra:down": "docker compose -f infra/docker-compose.yml --env-file .env down",
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "typecheck": "turbo run typecheck",
+    "lint": "turbo run lint"
+  }
+}

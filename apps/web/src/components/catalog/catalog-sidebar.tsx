@@ -1,0 +1,229 @@
+'use client'
+
+import { useState } from 'react'
+import { ChevronDown, ChevronUp } from 'lucide-react'
+import { Link } from '@/i18n/navigation'
+import { buildCatalogUrl, type CatalogFilters } from '@/lib/catalog-url'
+import { lf } from '@/lib/locale'
+
+interface Category {
+  id: string
+  slug: string | null
+  name_uz: string | null
+  name_ru: string | null
+}
+
+interface Brand {
+  id: string
+  slug: string | null
+  name_uz: string | null
+  name_ru: string | null
+}
+
+interface CatalogSidebarProps {
+  categories: Category[]
+  brands: Brand[]
+  filters: CatalogFilters
+  locale: string
+  labels: {
+    filterCategories: string
+    filterBrands: string
+    filterAvailability: string
+    allCategories: string
+    allBrands: string
+    inStockLabel: string
+    clearFilters: string
+  }
+}
+
+const SHOW_INITIAL = 6
+const hasActiveFilter = (f: CatalogFilters) => !!(f.category || f.brand || f.inStock)
+
+export function CatalogSidebar({
+  categories,
+  brands,
+  filters,
+  locale,
+  labels,
+}: CatalogSidebarProps) {
+  const active = hasActiveFilter(filters)
+
+  const [catsOpen, setCatsOpen]     = useState(true)
+  const [brandsOpen, setBrandsOpen] = useState(true)
+  const [showAllCats, setShowAllCats]     = useState(false)
+  const [showAllBrands, setShowAllBrands] = useState(false)
+
+  const visibleCats   = showAllCats   ? categories : categories.slice(0, SHOW_INITIAL)
+  const visibleBrands = showAllBrands ? brands     : brands.slice(0, SHOW_INITIAL)
+  const hiddenCatCount   = categories.length - SHOW_INITIAL
+  const hiddenBrandCount = brands.length - SHOW_INITIAL
+
+  return (
+    <aside className="sticky top-[100px] self-start overflow-hidden rounded border border-neutral-200 bg-white shadow-[0_1px_3px_rgba(0,0,0,0.06)]">
+
+      {/* ── Categories ─────────────────────────────────────────────────── */}
+      <div className="border-b border-neutral-100">
+        <button
+          onClick={() => setCatsOpen((v) => !v)}
+          className="flex w-full items-center justify-between px-4 py-3 text-left"
+        >
+          <h3 className="text-[13px] font-bold text-dark">{labels.filterCategories}</h3>
+          {catsOpen
+            ? <ChevronUp className="size-3.5 text-neutral-400" />
+            : <ChevronDown className="size-3.5 text-neutral-400" />}
+        </button>
+
+        {catsOpen && (
+          <div className="pb-2">
+            <ul className="space-y-0.5 px-3">
+              {/* "Barcha kategoriyalar" */}
+              <li>
+                <Link
+                  href={buildCatalogUrl({ ...filters, category: undefined, page: undefined })}
+                  locale={locale}
+                  className={`flex items-center rounded px-2 py-1.5 text-[12px] transition-colors hover:text-brand ${
+                    !filters.category ? 'font-semibold text-brand' : 'text-neutral-600'
+                  }`}
+                >
+                  {labels.allCategories}
+                </Link>
+              </li>
+
+              {visibleCats.map((cat) => {
+                const name   = lf(cat as unknown as Record<string, unknown>, 'name', locale)
+                const slug   = cat.slug ?? ''
+                const isActive = filters.category === slug
+                return (
+                  <li key={cat.id}>
+                    <Link
+                      href={buildCatalogUrl({ ...filters, category: isActive ? undefined : slug, page: undefined })}
+                      locale={locale}
+                      className={`flex items-center rounded px-2 py-1.5 text-[12px] transition-colors hover:text-brand ${
+                        isActive ? 'font-semibold text-brand' : 'text-neutral-600'
+                      }`}
+                    >
+                      {name}
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
+
+            {/* Show more / less */}
+            {hiddenCatCount > 0 && (
+              <button
+                onClick={() => setShowAllCats((v) => !v)}
+                className="mt-1 flex w-full items-center gap-1 px-5 py-1.5 text-[11px] font-medium text-brand hover:underline"
+              >
+                {showAllCats
+                  ? <><ChevronUp className="size-3" /> Kamroq</>
+                  : <><ChevronDown className="size-3" /> Yana {hiddenCatCount} ta</>}
+              </button>
+            )}
+          </div>
+        )}
+      </div>
+
+      {/* ── Brands ─────────────────────────────────────────────────────── */}
+      <div className="border-b border-neutral-100">
+        <button
+          onClick={() => setBrandsOpen((v) => !v)}
+          className="flex w-full items-center justify-between px-4 py-3 text-left"
+        >
+          <h3 className="text-[13px] font-bold text-dark">{labels.filterBrands}</h3>
+          {brandsOpen
+            ? <ChevronUp className="size-3.5 text-neutral-400" />
+            : <ChevronDown className="size-3.5 text-neutral-400" />}
+        </button>
+
+        {brandsOpen && (
+          <div className="pb-2">
+            <ul className="space-y-0.5 px-3">
+              <li>
+                <Link
+                  href={buildCatalogUrl({ ...filters, brand: undefined, page: undefined })}
+                  locale={locale}
+                  className={`flex items-center rounded px-2 py-1.5 text-[12px] transition-colors hover:text-brand ${
+                    !filters.brand ? 'font-semibold text-brand' : 'text-neutral-600'
+                  }`}
+                >
+                  {labels.allBrands}
+                </Link>
+              </li>
+
+              {visibleBrands.map((brand) => {
+                const name   = lf(brand as unknown as Record<string, unknown>, 'name', locale)
+                const slug   = brand.slug ?? ''
+                const isActive = filters.brand === slug
+                return (
+                  <li key={brand.id}>
+                    <Link
+                      href={buildCatalogUrl({ ...filters, brand: isActive ? undefined : slug, page: undefined })}
+                      locale={locale}
+                      className={`flex items-center rounded px-2 py-1.5 text-[12px] transition-colors hover:text-brand ${
+                        isActive ? 'font-semibold text-brand' : 'text-neutral-600'
+                      }`}
+                    >
+                      {name}
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
+
+            {hiddenBrandCount > 0 && (
+              <button
+                onClick={() => setShowAllBrands((v) => !v)}
+                className="mt-1 flex w-full items-center gap-1 px-5 py-1.5 text-[11px] font-medium text-brand hover:underline"
+              >
+                {showAllBrands
+                  ? <><ChevronUp className="size-3" /> Kamroq</>
+                  : <><ChevronDown className="size-3" /> Yana {hiddenBrandCount} ta</>}
+              </button>
+            )}
+          </div>
+        )}
+      </div>
+
+      {/* ── Availability ───────────────────────────────────────────────── */}
+      <div className="border-b border-neutral-100">
+        <div className="flex items-center justify-between px-4 py-3">
+          <h3 className="text-[13px] font-bold text-dark">{labels.filterAvailability}</h3>
+        </div>
+        <div className="px-3 pb-3">
+          <Link
+            href={buildCatalogUrl({ ...filters, inStock: !filters.inStock, page: undefined })}
+            locale={locale}
+            className="flex items-center gap-2 rounded px-2 py-1.5 text-[12px] text-neutral-600 transition-colors hover:text-brand"
+          >
+            <span
+              className={`flex size-3.5 shrink-0 items-center justify-center rounded border transition-colors ${
+                filters.inStock ? 'border-brand bg-brand' : 'border-neutral-300 bg-white'
+              }`}
+            >
+              {filters.inStock && (
+                <svg viewBox="0 0 10 8" className="size-2.5 fill-none stroke-white stroke-[2]">
+                  <polyline points="1,4 3.5,6.5 9,1" />
+                </svg>
+              )}
+            </span>
+            {labels.inStockLabel}
+          </Link>
+        </div>
+      </div>
+
+      {/* ── Clear filters ──────────────────────────────────────────────── */}
+      {active && (
+        <div className="px-4 py-3">
+          <Link
+            href={buildCatalogUrl({ search: filters.search, sort: filters.sort, view: filters.view })}
+            locale={locale}
+            className="text-[12px] text-neutral-400 transition-colors hover:text-brand"
+          >
+            × {labels.clearFilters}
+          </Link>
+        </div>
+      )}
+    </aside>
+  )
+}

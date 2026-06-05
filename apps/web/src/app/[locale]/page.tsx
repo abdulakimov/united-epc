@@ -1,0 +1,145 @@
+import { getTranslations } from 'next-intl/server'
+import { Link } from '@/i18n/navigation'
+import { lf, mediaUrl } from '@/lib/locale'
+import { getBanners, getBrands, getCategories } from '@/lib/catalog'
+import { getFeaturedProducts } from '@/lib/products'
+import { BannerCarousel } from '@/components/home/banner-carousel'
+import { BrandMarquee } from '@/components/home/brand-marquee'
+import { CategoryCard } from '@/components/catalog/category-card'
+import { ProductCard } from '@/components/catalog/product-card'
+
+export const revalidate = 3600
+
+interface HomePageProps {
+  params: Promise<{ locale: string }>
+}
+
+export default async function HomePage({ params }: HomePageProps) {
+  const { locale } = await params
+  const lang = locale === 'ru' ? 'ru' : 'uz'
+
+  const [t, banners, categories, brands, featured] = await Promise.all([
+    getTranslations({ locale, namespace: 'home' }),
+    getBanners(),
+    getCategories(),
+    getBrands(),
+    getFeaturedProducts(8),
+  ])
+
+  const mediaBase =
+    process.env.NEXT_PUBLIC_MEDIA_URL ?? 'http://localhost:9000/unitedepc-media'
+
+  return (
+    <div className="bg-neutral-50">
+      <div className="mx-auto max-w-[1200px] px-5">
+
+        {/* ── Banner carousel ────────────────────────────────────────────── */}
+        <div className="pt-5">
+          <BannerCarousel
+            banners={banners}
+            locale={locale}
+            slideCatalogLabel={t('slide_cta_catalog')}
+            slideInquiryLabel={t('slide_cta_inquiry')}
+            mediaBase={mediaBase}
+          />
+        </div>
+
+        {/* Categories */}
+        {categories.length > 0 && (
+          <section className="py-7">
+            <div className="mb-4 flex items-center justify-between">
+              <h2 className="font-display text-[20px] font-bold text-dark">
+                {t('categories_title')}
+              </h2>
+              <Link
+                href="/catalog"
+                locale={locale}
+                className="text-xs font-semibold text-brand hover:underline"
+              >
+                {t('view_all_categories')}
+              </Link>
+            </div>
+            <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 lg:grid-cols-6">
+              {categories.slice(0, 6).map((cat) => (
+                <CategoryCard
+                  key={cat.id}
+                  name={lf(cat as Record<string, unknown>, 'name', locale)}
+                  slug={cat.slug ?? ''}
+                  image={mediaUrl(cat.image)}
+                  locale={locale}
+                />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Brands marquee */}
+        {brands.length > 0 && (
+          <section className="pb-7">
+            <div className="mb-4 flex items-center justify-between">
+              <h2 className="font-display text-[20px] font-bold text-dark">
+                {t('brands_title')}
+              </h2>
+              <Link
+                href="/brands"
+                locale={locale}
+                className="text-xs font-semibold text-brand hover:underline"
+              >
+                {t('view_all_brands')}
+              </Link>
+            </div>
+            <BrandMarquee brands={brands} locale={locale} mediaBase={mediaBase} />
+          </section>
+        )}
+
+        {/* Featured products */}
+        {featured.length > 0 && (
+          <section className="pb-7">
+            <div className="mb-4 flex items-center justify-between">
+              <h2 className="font-display text-[20px] font-bold text-dark">
+                {t('featured_title')}
+              </h2>
+              <Link
+                href="/catalog"
+                locale={locale}
+                className="text-xs font-semibold text-brand hover:underline"
+              >
+                {t('view_all_products')}
+              </Link>
+            </div>
+            <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
+              {featured.map((product) => {
+                const primaryFileId =
+                  product.products_images[0]?.directus_files_id ?? null
+                return (
+                  <ProductCard
+                    key={product.id}
+                    id={product.id}
+                    name={lf(product as Record<string, unknown>, 'name', locale)}
+                    slug={product.slug ?? ''}
+                    price={product.price != null ? Number(product.price) : null}
+                    priceOnRequest={product.price_on_request ?? true}
+                    primaryImage={mediaUrl(primaryFileId)}
+                    categoryName={
+                      product.categories
+                        ? lf(product.categories as Record<string, unknown>, 'name', locale)
+                        : null
+                    }
+                    brandName={
+                      product.brands
+                        ? lf(product.brands as Record<string, unknown>, 'name', locale)
+                        : null
+                    }
+                    inStock={product.in_stock ?? false}
+                    locale={locale}
+                  />
+                )
+              })}
+            </div>
+          </section>
+        )}
+
+      </div>
+    </div>
+  )
+}
