@@ -12,7 +12,7 @@ export default async function AdminBannersPage() {
     <div className="space-y-5">
       <div className="flex items-center justify-between">
         <div><h1 className="text-2xl font-bold text-foreground">Bannerlar</h1><p className="mt-0.5 text-sm text-muted-foreground">{banners.length} ta</p></div>
-        <Link href="/admin/banners/new" className="flex items-center gap-1.5 rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-foreground hover:bg-brand-hover"><Plus className="size-4" /> Yangi</Link>
+        <Link href="/admin/banners/new" className="flex items-center gap-1.5 rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-dark hover:bg-brand-hover"><Plus className="size-4" /> Yangi</Link>
       </div>
       <div className="overflow-hidden rounded-xl border border-border bg-card">
         {banners.length === 0 ? <p className="py-12 text-center text-sm text-muted-foreground">Banner yo'q</p> : (

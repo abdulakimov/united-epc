@@ -22,7 +22,7 @@ export default async function AdminBrandsPage() {
           <h1 className="text-2xl font-bold text-foreground">Brendlar</h1>
           <p className="mt-0.5 text-sm text-muted-foreground">{brands.length} ta</p>
         </div>
-        <Link href="/admin/brands/new" className="flex items-center gap-1.5 rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-foreground hover:bg-brand-hover">
+        <Link href="/admin/brands/new" className="flex items-center gap-1.5 rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-dark hover:bg-brand-hover">
           <Plus className="size-4" /> Yangi
         </Link>
       </div>
