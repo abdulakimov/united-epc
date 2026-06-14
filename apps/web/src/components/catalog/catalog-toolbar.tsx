@@ -51,8 +51,8 @@ export function CatalogToolbar({ currentSort, currentView, labels }: CatalogTool
           <option value="newest">{labels.sortNewest}</option>
         </select>
 
-        {/* View toggle */}
-        <div className="flex overflow-hidden rounded border border-neutral-200">
+        {/* View toggle — desktop only (mobile is always a grid) */}
+        <div className="hidden overflow-hidden rounded border border-neutral-200 lg:flex">
           <button
             type="button"
             onClick={() => router.push(buildUrl({ view: undefined }) as '/')}

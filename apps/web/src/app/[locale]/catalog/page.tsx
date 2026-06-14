@@ -66,7 +66,7 @@ export default async function CatalogPage({ params, searchParams }: CatalogPageP
 
   return (
     <div className="bg-neutral-50">
-      <div className="mx-auto max-w-[1200px] px-5">
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-5">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-1.5 py-3 text-[12px] text-neutral-400">
           <Link href="/" locale={locale} className="hover:text-brand">
@@ -127,44 +127,50 @@ export default async function CatalogPage({ params, searchParams }: CatalogPageP
                   {t('clear_filters')}
                 </Link>
               </div>
-            ) : view === 'grid' ? (
-              <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-3">
-                {result.items.map((product, i) => (
-                  <ProductCard
-                    key={product.id}
-                    id={product.id}
-                    name={lf(product as Record<string, unknown>, 'name', locale)}
-                    slug={product.slug ?? ''}
-                    price={product.price != null ? Number(product.price) : null}
-                    priceOnRequest={product.price_on_request ?? true}
-                    priority={i < 4}
-                    primaryImageId={product.products_images[0]?.cloudinary_public_id ?? null}
-                    categoryName={product.categories ? lf(product.categories as Record<string, unknown>, 'name', locale) : null}
-                    brandName={product.brands ? lf(product.brands as Record<string, unknown>, 'name', locale) : null}
-                    inStock={product.in_stock ?? false}
-                    locale={locale}
-                  />
-                ))}
-              </div>
             ) : (
-              <div className="flex flex-col gap-2">
-                {result.items.map((product) => (
-                  <ProductListItem
-                    key={product.id}
-                    id={product.id}
-                    name={lf(product as Record<string, unknown>, 'name', locale)}
-                    slug={product.slug ?? ''}
-                    sku={product.sku}
-                    primaryImageId={product.products_images[0]?.cloudinary_public_id ?? null}
-                    categoryName={product.categories ? lf(product.categories as Record<string, unknown>, 'name', locale) : null}
-                    brandName={product.brands ? lf(product.brands as Record<string, unknown>, 'name', locale) : null}
-                    inStock={product.in_stock ?? false}
-                    locale={locale}
-                    inquiryLabel={t('inquiry_btn')}
-                    skuPrefix={t('sku_prefix')}
-                  />
-                ))}
-              </div>
+              <>
+                {/* Mobile: always a 2-column card grid (the list view is desktop-only) */}
+                <div className={`grid grid-cols-2 gap-2.5 sm:gap-3 ${view === 'grid' ? 'lg:grid-cols-3' : 'lg:hidden'}`}>
+                  {result.items.map((product, i) => (
+                    <ProductCard
+                      key={product.id}
+                      id={product.id}
+                      name={lf(product as Record<string, unknown>, 'name', locale)}
+                      slug={product.slug ?? ''}
+                      price={product.price != null ? Number(product.price) : null}
+                      priceOnRequest={product.price_on_request ?? true}
+                      priority={i < 4}
+                      primaryImageId={product.products_images[0]?.cloudinary_public_id ?? null}
+                      categoryName={product.categories ? lf(product.categories as Record<string, unknown>, 'name', locale) : null}
+                      brandName={product.brands ? lf(product.brands as Record<string, unknown>, 'name', locale) : null}
+                      inStock={product.in_stock ?? false}
+                      locale={locale}
+                    />
+                  ))}
+                </div>
+
+                {/* Desktop list view (default) */}
+                {view !== 'grid' && (
+                  <div className="hidden flex-col gap-2 lg:flex">
+                    {result.items.map((product) => (
+                      <ProductListItem
+                        key={product.id}
+                        id={product.id}
+                        name={lf(product as Record<string, unknown>, 'name', locale)}
+                        slug={product.slug ?? ''}
+                        sku={product.sku}
+                        primaryImageId={product.products_images[0]?.cloudinary_public_id ?? null}
+                        categoryName={product.categories ? lf(product.categories as Record<string, unknown>, 'name', locale) : null}
+                        brandName={product.brands ? lf(product.brands as Record<string, unknown>, 'name', locale) : null}
+                        inStock={product.in_stock ?? false}
+                        locale={locale}
+                        inquiryLabel={t('inquiry_btn')}
+                        skuPrefix={t('sku_prefix')}
+                      />
+                    ))}
+                  </div>
+                )}
+              </>
             )}
 
             <CatalogPagination
