@@ -37,6 +37,7 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
     price: product.price != null ? String(product.price) : '',
     currency: product.currency ?? 'UZS',
     in_stock: product.in_stock,
+    stock_quantity: product.stock_quantity != null ? String(product.stock_quantity) : '',
     is_featured: product.is_featured,
     status: (product.status as ProductFormValues['status']) ?? 'draft',
     seo_title_uz: product.seo_title_uz ?? '',

@@ -1,6 +1,7 @@
 'use client'
 
-import { LayoutList, LayoutGrid } from 'lucide-react'
+import { useState } from 'react'
+import { LayoutList, LayoutGrid, FileDown, Loader2 } from 'lucide-react'
 import { useRouter, usePathname } from '@/i18n/navigation'
 import { useSearchParams } from 'next/navigation'
 import { buildCatalogUrl } from '@/lib/catalog-url'
@@ -8,6 +9,7 @@ import { buildCatalogUrl } from '@/lib/catalog-url'
 interface CatalogToolbarProps {
   currentSort: string
   currentView: string
+  locale: string
   labels: {
     resultsFound: string
     sortDefault: string
@@ -17,10 +19,40 @@ interface CatalogToolbarProps {
   }
 }
 
-export function CatalogToolbar({ currentSort, currentView, labels }: CatalogToolbarProps) {
+export function CatalogToolbar({ currentSort, currentView, locale, labels }: CatalogToolbarProps) {
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
+  const [pdfLoading, setPdfLoading] = useState(false)
+
+  function buildPdfUrl() {
+    const sp = new URLSearchParams()
+    sp.set('locale', locale)
+    searchParams.forEach((v, k) => { if (k !== 'view') sp.set(k, v) })
+    return `/api/catalog/pdf?${sp.toString()}`
+  }
+
+  async function handlePdfDownload() {
+    if (pdfLoading) return
+    setPdfLoading(true)
+    try {
+      const res = await fetch(buildPdfUrl())
+      if (!res.ok) throw new Error('PDF error')
+      const blob = await res.blob()
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = `unitedepc-pricelist.pdf`
+      document.body.appendChild(a)
+      a.click()
+      document.body.removeChild(a)
+      URL.revokeObjectURL(url)
+    } catch {
+      alert(locale === 'ru' ? 'PDF yuklab olishda xatolik' : 'PDF yuklashda xatolik yuz berdi')
+    } finally {
+      setPdfLoading(false)
+    }
+  }
 
   function buildUrl(overrides: Record<string, string | undefined>) {
     const current = Object.fromEntries(searchParams.entries())
@@ -40,7 +72,22 @@ export function CatalogToolbar({ currentSort, currentView, labels }: CatalogTool
         {labels.resultsFound}
       </span>
 
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2">
+        {/* PDF download */}
+        <button
+          type="button"
+          onClick={handlePdfDownload}
+          disabled={pdfLoading}
+          title={locale === 'ru' ? 'Скачать прайс-лист PDF' : 'PDF narxlar ro\'yxatini yuklab olish'}
+          className="flex items-center gap-1.5 rounded border border-neutral-200 bg-white px-2.5 py-1.5 text-[12px] text-neutral-600 transition-colors hover:border-brand hover:text-brand disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          {pdfLoading
+            ? <Loader2 className="size-3.5 animate-spin" />
+            : <FileDown className="size-3.5" />
+          }
+          <span className="hidden sm:inline">{pdfLoading ? (locale === 'ru' ? 'Yuklanmoqda...' : 'Yuklanmoqda...') : 'PDF'}</span>
+        </button>
+
         {/* Sort */}
         <select
           value={currentSort}

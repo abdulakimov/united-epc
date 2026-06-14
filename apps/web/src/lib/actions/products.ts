@@ -7,6 +7,9 @@ import { requireSession, requireRole, ok, fail, toActionError, type ActionResult
 import { logAudit } from '@/lib/audit'
 
 function imageRows(images: ProductInput['images']) {
+  // Determine which image is primary: use explicit is_primary flag if set,
+  // else default to first image. Using ?? (not ||) so explicit false is respected.
+  const hasPrimary = images.some((img) => img.is_primary === true)
   return images.map((img, i) => ({
     cloudinary_public_id: img.cloudinary_public_id,
     url: img.url,
@@ -14,7 +17,7 @@ function imageRows(images: ProductInput['images']) {
     height: img.height ?? null,
     alt_uz: img.alt_uz ?? null,
     alt_ru: img.alt_ru ?? null,
-    is_primary: img.is_primary || i === 0,
+    is_primary: hasPrimary ? img.is_primary === true : i === 0,
     sort: img.sort ?? i,
   }))
 }
@@ -34,6 +37,7 @@ function productData(input: ProductInput) {
     currency: input.currency,
     specs: input.specs as unknown as Prisma.InputJsonValue,
     in_stock: input.in_stock,
+    stock_quantity: input.stock_quantity ?? null,
     is_featured: input.is_featured,
     status: input.status,
     seo_title_uz: input.seo_title_uz ?? null,

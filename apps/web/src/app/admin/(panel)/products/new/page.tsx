@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic'
 const EMPTY: ProductFormValues = {
   name_uz: '', name_ru: '', slug: '', description_uz: '', description_ru: '',
   category_id: '', brand_id: '', sku: '', price_on_request: true, price: '',
-  currency: 'UZS', in_stock: true, is_featured: false, status: 'draft',
+  currency: 'UZS', in_stock: true, stock_quantity: '', is_featured: false, status: 'draft',
   seo_title_uz: '', seo_title_ru: '', seo_description_uz: '', seo_description_ru: '',
   specs: [], images: [],
 }

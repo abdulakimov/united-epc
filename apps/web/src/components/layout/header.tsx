@@ -71,9 +71,6 @@ export async function Header({
                 {email}
               </a>
             )}
-            {workingHours && (
-              <span className="hidden text-xs text-white/55 lg:block">{workingHours}</span>
-            )}
             <LanguageSwitcher />
           </div>
         </div>
@@ -94,11 +91,11 @@ export async function Header({
             />
           </Link>
 
-          {/* Catalog button */}
+          {/* Catalog button — desktop only */}
           <Link
             href="/catalog"
             locale={locale}
-            className="flex h-[38px] shrink-0 items-center gap-1.5 rounded bg-brand px-4 font-display text-[13px] font-semibold text-white transition-colors hover:bg-brand-hover"
+            className="hidden h-[38px] shrink-0 items-center gap-1.5 rounded bg-brand px-4 font-display text-[13px] font-semibold text-white transition-colors hover:bg-brand-hover sm:flex"
           >
             <svg className="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <line x1="3" y1="6" x2="21" y2="6" />
@@ -156,8 +153,14 @@ export async function Header({
               </SheetTrigger>
               <SheetContent side="right">
                 <SheetHeader>
-                  <SheetTitle className="font-display text-dark">
-                    {common('brand_name')}
+                  <SheetTitle>
+                    <Image
+                      src="/logo.png"
+                      alt="UNITED EPC"
+                      width={120}
+                      height={40}
+                      className="h-8 w-auto object-contain"
+                    />
                   </SheetTitle>
                 </SheetHeader>
                 <div className="flex flex-col gap-4 px-4 py-4">
@@ -205,12 +208,14 @@ export async function Header({
         </div>
       </div>
 
-      {/* ── Category bar ─────────────────────────────────────────────────── */}
-      <HeaderCategoryBar
-        categories={categories}
-        locale={locale}
-        allProductsLabel={t('allProducts')}
-      />
+      {/* ── Category bar — desktop only ──────────────────────────────────── */}
+      <div className="hidden sm:block">
+        <HeaderCategoryBar
+          categories={categories}
+          locale={locale}
+          allProductsLabel={t('allProducts')}
+        />
+      </div>
     </header>
   )
 }

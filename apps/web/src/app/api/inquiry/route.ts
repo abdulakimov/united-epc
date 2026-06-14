@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { db } from '@repo/db'
 import { notifyNewInquiry } from '@/lib/telegram'
+import { createBitrixLead } from '@/lib/bitrix'
 
 export async function POST(req: NextRequest) {
   try {
@@ -54,6 +55,21 @@ export async function POST(req: NextRequest) {
         productSlug = product.slug
       }
     }
+
+    // Send Bitrix24 lead (non-blocking)
+    createBitrixLead({
+      name: cleanData.name,
+      phone: cleanData.phone,
+      email: cleanData.email,
+      company: cleanData.company,
+      quantity: cleanData.quantity,
+      message: cleanData.message,
+      productName,
+      productSku,
+      source: cleanData.source,
+    }).catch((err) => {
+      console.error('[inquiry] Bitrix24 lead failed:', err)
+    })
 
     // Send Telegram notification (non-blocking, don't fail request on error)
     notifyNewInquiry({

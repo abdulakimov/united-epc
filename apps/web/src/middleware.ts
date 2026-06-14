@@ -8,20 +8,45 @@ const intlMiddleware = createMiddleware(routing)
 
 /**
  * Single middleware:
- *  - `/admin/*`  → custom admin auth guard (NOT localized). `/admin/login` open.
+ *  - host `admin.*` (admin.unitedepc.uz) → the panel is served at the subdomain
+ *    root. Requests are internally rewritten under `/admin/*`; the storefront is
+ *    not reachable on this host.
+ *  - path `/admin/*` on any host → custom admin auth guard (`/admin/login` open).
  *  - everything else → next-intl locale routing.
  */
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
+  const host = request.headers.get('host') ?? ''
+  const isAdminHost = host === 'admin.unitedepc.uz' || host.startsWith('admin.')
 
-  if (pathname === '/admin' || pathname.startsWith('/admin/')) {
-    if (pathname === '/admin/login') return NextResponse.next()
-    const session = await verifySession(request.cookies.get(SESSION_COOKIE)?.value)
-    if (!session) {
+  // On the admin subdomain, map every path into the /admin/* tree so the panel
+  // lives at the root (admin.unitedepc.uz/ → /admin) while existing /admin links
+  // keep working (admin.unitedepc.uz/admin/products → /admin/products).
+  const adminPath = isAdminHost
+    ? pathname === '/'
+      ? '/admin'
+      : pathname.startsWith('/admin')
+        ? pathname
+        : `/admin${pathname}`
+    : pathname
+
+  const isAdmin = adminPath === '/admin' || adminPath.startsWith('/admin/')
+
+  if (isAdmin) {
+    if (adminPath !== '/admin/login') {
+      const session = await verifySession(request.cookies.get(SESSION_COOKIE)?.value)
+      if (!session) {
+        const url = request.nextUrl.clone()
+        url.pathname = '/admin/login'
+        url.searchParams.set('next', adminPath)
+        return NextResponse.redirect(url)
+      }
+    }
+    // Rewrite when the admin subdomain stripped the /admin prefix from the URL.
+    if (adminPath !== pathname) {
       const url = request.nextUrl.clone()
-      url.pathname = '/admin/login'
-      url.searchParams.set('next', pathname)
-      return NextResponse.redirect(url)
+      url.pathname = adminPath
+      return NextResponse.rewrite(url)
     }
     return NextResponse.next()
   }

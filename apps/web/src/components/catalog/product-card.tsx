@@ -28,9 +28,10 @@ function getProductLabels(locale: string) {
 }
 
 function formatPrice(price: number, locale: string) {
-  return new Intl.NumberFormat(locale === "ru" ? "ru-UZ" : "uz-UZ", {
+  const formatted = new Intl.NumberFormat(locale === "ru" ? "ru-UZ" : "uz-UZ", {
     maximumFractionDigits: 0,
   }).format(price)
+  return locale === "ru" ? `${formatted} сум` : `${formatted} so'm`
 }
 
 export function ProductCard({

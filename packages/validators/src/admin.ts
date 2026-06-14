@@ -32,6 +32,7 @@ export const ProductInputSchema = z.object({
   currency: z.string().max(10).default("UZS"),
   specs: z.array(SpecSchema).default([]),
   in_stock: z.boolean().default(true),
+  stock_quantity: z.number().int().nonnegative().optional().nullable(),
   is_featured: z.boolean().default(false),
   status: z.enum(["draft", "published", "archived"]).default("draft"),
   seo_title_uz: z.string().max(255).optional().nullable(),

@@ -92,6 +92,7 @@ model products {
   currency           String?              @default("UZS") @db.VarChar(10)
   specs              Json?                @db.Json
   in_stock           Boolean              @default(true)
+  stock_quantity     Int?
   is_featured        Boolean              @default(false)
   seo_title_uz       String?              @db.VarChar(255)
   seo_title_ru       String?              @db.VarChar(255)

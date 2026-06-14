@@ -178,6 +178,20 @@ export default async function ProductPage({ params }: ProductPageProps) {
               )}
             </div>
 
+            {/* Price */}
+            <div className="mb-4 border-b border-neutral-100 pb-4">
+              {!product.price_on_request && product.price != null ? (
+                <p className="text-[26px] font-bold leading-none text-neutral-900">
+                  {new Intl.NumberFormat('uz-UZ', { maximumFractionDigits: 0 }).format(Number(product.price))}
+                  {' '}<span className="text-[16px] font-normal text-neutral-500">so'm</span>
+                </p>
+              ) : (
+                <p className="text-[15px] font-medium text-neutral-500">
+                  {locale === 'ru' ? 'Цена по запросу' : "Narx so'rov asosida"}
+                </p>
+              )}
+            </div>
+
             {/* Description */}
             {description && (
               <p className="mb-4 border-b border-neutral-100 pb-4 text-[13px] leading-[1.65] text-neutral-600">

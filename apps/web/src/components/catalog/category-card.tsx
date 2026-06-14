@@ -24,24 +24,24 @@ export function CategoryCard({
   return (
     <Card className="rounded-lg border border-neutral-200 bg-white py-0 shadow-sm transition-colors hover:border-brand">
       <Link href={`/catalog/${slug}`} locale={routeLocale} className="block">
-        <CardContent className="flex flex-col items-center gap-3 p-4 text-center">
-          <div className="flex size-16 items-center justify-center rounded-full bg-brand-light">
+        <CardContent className="flex flex-col items-center gap-1.5 p-2 text-center sm:gap-2.5 sm:p-3">
+          <div className="flex size-10 items-center justify-center rounded-full bg-brand-light sm:size-14">
             {imageId ? (
               <CldImage
                 publicId={imageId}
                 alt={name}
-                width={96}
-                height={96}
-                sizes="96px"
-                className="size-12 object-contain"
+                width={64}
+                height={64}
+                sizes="64px"
+                className="size-6 object-contain sm:size-9"
               />
             ) : (
-              <span className="font-display text-lg font-semibold text-brand">
+              <span className="font-display text-sm font-semibold text-brand sm:text-base">
                 {name.trim().charAt(0).toUpperCase()}
               </span>
             )}
           </div>
-          <p className="line-clamp-2 text-sm font-semibold text-neutral-900 transition-colors group-hover/card:text-brand">
+          <p className="line-clamp-2 text-[10px] font-semibold leading-tight text-neutral-900 transition-colors group-hover/card:text-brand sm:text-xs">
             {name}
           </p>
         </CardContent>

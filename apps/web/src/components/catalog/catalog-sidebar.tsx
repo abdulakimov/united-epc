@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { ChevronDown, ChevronUp } from 'lucide-react'
+import { ChevronDown, ChevronUp, Search } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import { buildCatalogUrl, type CatalogFilters } from '@/lib/catalog-url'
 import { lf } from '@/lib/locale'
@@ -52,11 +52,20 @@ export function CatalogSidebar({
   const [brandsOpen, setBrandsOpen] = useState(true)
   const [showAllCats, setShowAllCats]     = useState(false)
   const [showAllBrands, setShowAllBrands] = useState(false)
+  const [catSearch, setCatSearch]     = useState('')
+  const [brandSearch, setBrandSearch] = useState('')
 
-  const visibleCats   = showAllCats   ? categories : categories.slice(0, SHOW_INITIAL)
-  const visibleBrands = showAllBrands ? brands     : brands.slice(0, SHOW_INITIAL)
-  const hiddenCatCount   = categories.length - SHOW_INITIAL
-  const hiddenBrandCount = brands.length - SHOW_INITIAL
+  const filteredCats   = catSearch
+    ? categories.filter(c => (lf(c as unknown as Record<string, unknown>, 'name', locale)).toLowerCase().includes(catSearch.toLowerCase()))
+    : categories
+  const filteredBrands = brandSearch
+    ? brands.filter(b => (lf(b as unknown as Record<string, unknown>, 'name', locale)).toLowerCase().includes(brandSearch.toLowerCase()))
+    : brands
+
+  const visibleCats   = catSearch   ? filteredCats   : (showAllCats   ? filteredCats   : filteredCats.slice(0, SHOW_INITIAL))
+  const visibleBrands = brandSearch ? filteredBrands : (showAllBrands ? filteredBrands : filteredBrands.slice(0, SHOW_INITIAL))
+  const hiddenCatCount   = filteredCats.length   - SHOW_INITIAL
+  const hiddenBrandCount = filteredBrands.length - SHOW_INITIAL
 
   return (
     <aside className="sticky top-[100px] self-start overflow-hidden rounded border border-neutral-200 bg-white shadow-[0_1px_3px_rgba(0,0,0,0.06)]">
@@ -75,6 +84,18 @@ export function CatalogSidebar({
 
         {catsOpen && (
           <div className="pb-2">
+            {categories.length > SHOW_INITIAL && (
+              <div className="relative mx-3 mb-2">
+                <Search className="absolute left-2 top-1/2 size-3 -translate-y-1/2 text-neutral-400" />
+                <input
+                  type="text"
+                  value={catSearch}
+                  onChange={e => setCatSearch(e.target.value)}
+                  placeholder={locale === 'ru' ? 'Поиск...' : 'Qidirish...'}
+                  className="w-full rounded border border-neutral-200 py-1.5 pl-6 pr-2 text-[11px] text-neutral-700 outline-none placeholder:text-neutral-400 focus:border-brand"
+                />
+              </div>
+            )}
             <ul className="space-y-0.5 px-3">
               {/* "Barcha kategoriyalar" */}
               <li>
@@ -138,6 +159,18 @@ export function CatalogSidebar({
 
         {brandsOpen && (
           <div className="pb-2">
+            {brands.length > SHOW_INITIAL && (
+              <div className="relative mx-3 mb-2">
+                <Search className="absolute left-2 top-1/2 size-3 -translate-y-1/2 text-neutral-400" />
+                <input
+                  type="text"
+                  value={brandSearch}
+                  onChange={e => setBrandSearch(e.target.value)}
+                  placeholder={locale === 'ru' ? 'Поиск...' : 'Qidirish...'}
+                  className="w-full rounded border border-neutral-200 py-1.5 pl-6 pr-2 text-[11px] text-neutral-700 outline-none placeholder:text-neutral-400 focus:border-brand"
+                />
+              </div>
+            )}
             <ul className="space-y-0.5 px-3">
               <li>
                 <Link

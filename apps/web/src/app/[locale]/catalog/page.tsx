@@ -112,6 +112,7 @@ export default async function CatalogPage({ params, searchParams }: CatalogPageP
             <CatalogToolbar
               currentSort={sort}
               currentView={view}
+              locale={locale}
               labels={toolbarLabels}
             />
 

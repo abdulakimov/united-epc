@@ -33,6 +33,7 @@ const productFormSchema = z
     price: z.string(),
     currency: z.string(),
     in_stock: z.boolean(),
+    stock_quantity: z.string(),
     is_featured: z.boolean(),
     status: z.enum(['draft', 'published', 'archived']),
     seo_title_uz: z.string(),
@@ -76,6 +77,7 @@ export interface ProductFormValues {
   price: string
   currency: string
   in_stock: boolean
+  stock_quantity: string
   is_featured: boolean
   status: 'draft' | 'published' | 'archived'
   seo_title_uz: string
@@ -166,6 +168,7 @@ export function ProductForm({
       price: values.price_on_request || !values.price ? null : Number(values.price),
       currency: values.currency || 'UZS',
       in_stock: values.in_stock,
+      stock_quantity: values.stock_quantity !== '' ? Number(values.stock_quantity) : null,
       is_featured: values.is_featured,
       status: values.status,
       seo_title_uz: values.seo_title_uz || null,
@@ -244,7 +247,10 @@ export function ProductForm({
               options={brands.map((b) => ({ value: b.id, label: b.name }))}
             />
             <div className="flex flex-col gap-2 pt-1">
-              <CheckboxField name="in_stock" label="Mavjud (in stock)" />
+              <div className="flex items-center gap-3">
+                <CheckboxField name="in_stock" label="Mavjud (in stock)" />
+              </div>
+              <TextField name="stock_quantity" label="Ombordagi soni" type="number" inputMode="numeric" placeholder="0" />
               <CheckboxField name="is_featured" label="Tavsiya etilgan" />
               <CheckboxField name="price_on_request" label="Narx so'rov asosida" />
             </div>

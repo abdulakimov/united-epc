@@ -104,7 +104,6 @@ export async function Footer({
             </h2>
             <div className="flex flex-col gap-2 text-sm leading-6 text-neutral-200">
               <p>{address}</p>
-              <p>{workingHours}</p>
               {telegram ? (
                 <a
                   href={telegram}

@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { cn } from '@/lib/utils'
 import { visibleGroups, isActive, type AdminRole } from './nav-config'
@@ -20,12 +21,11 @@ export function AppSidebar({ role, inquiriesCount = 0, collapsed = false, onNavi
     <div className="flex h-full flex-col">
       {/* Brand */}
       <div className={cn('flex h-14 shrink-0 items-center border-b border-border', collapsed ? 'justify-center px-0' : 'px-4')}>
-        <Link href="/admin" onClick={() => onNavigate?.()} className="flex items-center gap-2">
-          <span className="flex size-7 items-center justify-center rounded-md bg-brand text-sm font-black text-white">U</span>
-          {!collapsed && (
-            <span className="font-display text-base font-bold tracking-tight text-foreground">
-              UNITED <span className="text-brand">EPC</span>
-            </span>
+        <Link href="/admin" onClick={() => onNavigate?.()} className="flex items-center">
+          {collapsed ? (
+            <Image src="/logo.png" alt="UNITED EPC" width={32} height={32} className="size-8 object-contain dark:brightness-0 dark:invert" />
+          ) : (
+            <Image src="/logo.png" alt="UNITED EPC" width={130} height={40} className="h-8 w-auto object-contain dark:brightness-0 dark:invert" />
           )}
         </Link>
       </div>
