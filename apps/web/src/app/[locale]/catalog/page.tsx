@@ -1,7 +1,7 @@
 import { getTranslations } from 'next-intl/server'
 
 import { Link } from '@/i18n/navigation'
-import { lf, mediaUrl } from '@/lib/locale'
+import { lf } from '@/lib/locale'
 import { getCategories, getBrands } from '@/lib/catalog'
 import { getProducts } from '@/lib/products'
 import { CatalogSidebar } from '@/components/catalog/catalog-sidebar'
@@ -121,7 +121,7 @@ export default async function CatalogPage({ params, searchParams }: CatalogPageP
                     slug={product.slug ?? ''}
                     price={product.price != null ? Number(product.price) : null}
                     priceOnRequest={product.price_on_request ?? true}
-                    primaryImage={mediaUrl(product.products_images[0]?.url ?? null)}
+                    primaryImageId={product.products_images[0]?.cloudinary_public_id ?? null}
                     categoryName={product.categories ? lf(product.categories as Record<string, unknown>, 'name', locale) : null}
                     brandName={product.brands ? lf(product.brands as Record<string, unknown>, 'name', locale) : null}
                     inStock={product.in_stock ?? false}
@@ -138,7 +138,7 @@ export default async function CatalogPage({ params, searchParams }: CatalogPageP
                     name={lf(product as Record<string, unknown>, 'name', locale)}
                     slug={product.slug ?? ''}
                     sku={product.sku}
-                    primaryImage={mediaUrl(product.products_images[0]?.url ?? null)}
+                    primaryImageId={product.products_images[0]?.cloudinary_public_id ?? null}
                     categoryName={product.categories ? lf(product.categories as Record<string, unknown>, 'name', locale) : null}
                     brandName={product.brands ? lf(product.brands as Record<string, unknown>, 'name', locale) : null}
                     inStock={product.in_stock ?? false}

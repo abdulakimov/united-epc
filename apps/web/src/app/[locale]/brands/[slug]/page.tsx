@@ -1,13 +1,13 @@
 import { type Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
-import Image from 'next/image'
 import { ExternalLink } from 'lucide-react'
 
 import { Link } from '@/i18n/navigation'
 import { getBrandBySlug } from '@/lib/catalog'
 import { getProducts } from '@/lib/products'
-import { lf, mediaUrl } from '@/lib/locale'
+import { lf } from '@/lib/locale'
+import { CldImage } from '@/components/shared/cld-image'
 import { ProductCard } from '@/components/catalog/product-card'
 
 export const revalidate = 3600
@@ -70,9 +70,9 @@ export default async function BrandDetailPage({ params }: PageProps) {
         <div className="mb-8 flex flex-col items-start gap-6 rounded-2xl bg-white p-7 shadow-sm sm:flex-row sm:items-center">
           {/* Logo */}
           <div className="flex h-20 w-32 shrink-0 items-center justify-center rounded-xl bg-neutral-50">
-            {brand.logo_url ? (
-              <Image
-                src={brand.logo_url}
+            {brand.logo_public_id ? (
+              <CldImage
+                publicId={brand.logo_public_id}
                 alt={name}
                 width={128}
                 height={72}
@@ -133,7 +133,7 @@ export default async function BrandDetailPage({ params }: PageProps) {
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
               {products.map((product) => {
                 const primaryFileId =
-                  product.products_images[0]?.url ?? null
+                  product.products_images[0]?.cloudinary_public_id ?? null
                 return (
                   <ProductCard
                     key={product.id}
@@ -142,7 +142,7 @@ export default async function BrandDetailPage({ params }: PageProps) {
                     slug={product.slug ?? ''}
                     price={product.price != null ? Number(product.price) : null}
                     priceOnRequest={product.price_on_request ?? true}
-                    primaryImage={mediaUrl(primaryFileId)}
+                    primaryImageId={primaryFileId}
                     categoryName={
                       product.categories
                         ? lf(product.categories as Record<string, unknown>, 'name', locale)

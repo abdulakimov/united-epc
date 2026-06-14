@@ -1,6 +1,6 @@
 import { getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
-import { lf, mediaUrl } from '@/lib/locale'
+import { lf } from '@/lib/locale'
 import { getBanners, getBrands, getCategories } from '@/lib/catalog'
 import { getFeaturedProducts } from '@/lib/products'
 import { BannerCarousel } from '@/components/home/banner-carousel'
@@ -61,7 +61,7 @@ export default async function HomePage({ params }: HomePageProps) {
                   key={cat.id}
                   name={lf(cat as Record<string, unknown>, 'name', locale)}
                   slug={cat.slug ?? ''}
-                  image={mediaUrl(cat.image_url)}
+                  imageId={cat.image_public_id}
                   locale={locale}
                 />
               ))}
@@ -106,7 +106,7 @@ export default async function HomePage({ params }: HomePageProps) {
             <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
               {featured.map((product) => {
                 const primaryFileId =
-                  product.products_images[0]?.url ?? null
+                  product.products_images[0]?.cloudinary_public_id ?? null
                 return (
                   <ProductCard
                     key={product.id}
@@ -115,7 +115,7 @@ export default async function HomePage({ params }: HomePageProps) {
                     slug={product.slug ?? ''}
                     price={product.price != null ? Number(product.price) : null}
                     priceOnRequest={product.price_on_request ?? true}
-                    primaryImage={mediaUrl(primaryFileId)}
+                    primaryImageId={primaryFileId}
                     categoryName={
                       product.categories
                         ? lf(product.categories as Record<string, unknown>, 'name', locale)

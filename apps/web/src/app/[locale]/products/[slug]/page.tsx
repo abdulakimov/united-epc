@@ -5,6 +5,7 @@ import type { Metadata } from 'next'
 
 import { Link } from '@/i18n/navigation'
 import { lf, mediaUrl } from '@/lib/locale'
+import { cldUrl } from '@/lib/cloudinary-url'
 import { getProductBySlug, getSimilarProducts } from '@/lib/products'
 import { ProductGallery } from '@/components/product/product-gallery'
 import { InquiryModal } from '@/components/product/inquiry-modal'
@@ -86,9 +87,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const categoryName = product.categories ? lf(product.categories as Record<string, unknown>, 'name', locale) : null
   const categorySlug = product.categories?.slug ?? null
 
-  // Images: Cloudinary gallery (products_images.url)
+  // Images: Cloudinary gallery
   const images = product.products_images.map((img) => ({
-    url: mediaUrl(img.url),
+    publicId: img.cloudinary_public_id,
     alt: lf(img as Record<string, unknown>, 'alt', locale) || name,
   }))
 
@@ -107,7 +108,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const inStockColor = product.in_stock ? 'text-green-600' : 'text-amber-600'
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://unitedepc.uz'
-  const firstImage = images[0]?.url
+  const firstImage = cldUrl(images[0]?.publicId, { width: 1200 }) ?? undefined
 
   // JSON-LD structured data
   const jsonLd = {
@@ -330,7 +331,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                   slug={p.slug ?? ''}
                   price={p.price != null ? Number(p.price) : null}
                   priceOnRequest={p.price_on_request ?? true}
-                  primaryImage={mediaUrl(p.products_images[0]?.url ?? null)}
+                  primaryImageId={p.products_images[0]?.cloudinary_public_id ?? null}
                   categoryName={
                     p.categories ? lf(p.categories as Record<string, unknown>, 'name', locale) : null
                   }

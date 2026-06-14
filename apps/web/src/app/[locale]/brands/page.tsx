@@ -1,11 +1,11 @@
 import { type Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
-import Image from 'next/image'
 import { ExternalLink } from 'lucide-react'
 
 import { Link } from '@/i18n/navigation'
 import { getBrands } from '@/lib/catalog'
 import { lf } from '@/lib/locale'
+import { CldImage } from '@/components/shared/cld-image'
 
 export const revalidate = 3600
 
@@ -70,9 +70,9 @@ export default async function BrandsPage({ params }: PageProps) {
                 >
                   {/* Logo */}
                   <div className="mb-4 flex h-16 w-full items-center justify-center">
-                    {brand.logo_url ? (
-                      <Image
-                        src={brand.logo_url}
+                    {brand.logo_public_id ? (
+                      <CldImage
+                        publicId={brand.logo_public_id}
                         alt={name}
                         width={120}
                         height={56}

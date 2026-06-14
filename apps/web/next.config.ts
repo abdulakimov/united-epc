@@ -11,14 +11,8 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: true,
   },
   images: {
-    unoptimized: process.env.NODE_ENV === "development",
     remotePatterns: [
-      { protocol: "http", hostname: "localhost", port: "9000" },
-      { protocol: "http", hostname: "localhost", port: "8055" },
-      { protocol: "http", hostname: "localhost", port: "18055" },
-      { protocol: "http", hostname: "localhost", port: "19090" },
-      { protocol: "https", hostname: "unitedepc.uz" },
-      { protocol: "https", hostname: "admin.unitedepc.uz" },
+      { protocol: "https", hostname: "res.cloudinary.com" },
     ],
   },
 }

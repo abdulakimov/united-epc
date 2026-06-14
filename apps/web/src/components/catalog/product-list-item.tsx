@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import { CldImage } from '@/components/shared/cld-image'
 import { Link } from '@/i18n/navigation'
 
 interface ProductListItemProps {
@@ -6,7 +6,7 @@ interface ProductListItemProps {
   name: string
   slug: string
   sku?: string | null
-  primaryImage?: string | null
+  primaryImageId?: string | null
   brandName?: string | null
   categoryName?: string | null
   inStock: boolean
@@ -27,7 +27,7 @@ export function ProductListItem({
   name,
   slug,
   sku,
-  primaryImage,
+  primaryImageId,
   brandName,
   categoryName,
   inStock,
@@ -43,12 +43,13 @@ export function ProductListItem({
     <div className="grid grid-cols-[72px_1fr_auto_auto_auto] items-center overflow-hidden rounded border border-neutral-200 bg-white shadow-[0_1px_3px_rgba(0,0,0,0.06)] transition-shadow hover:border-neutral-300 hover:shadow-[0_2px_8px_rgba(0,0,0,0.10)]">
       {/* Image */}
       <Link href={href} locale={locale} className="flex size-[72px] shrink-0 items-center justify-center border-r border-neutral-100 bg-neutral-50">
-        {primaryImage ? (
-          <Image
-            src={primaryImage}
+        {primaryImageId ? (
+          <CldImage
+            publicId={primaryImageId}
             alt={name}
             width={56}
             height={56}
+            watermark
             className="size-14 object-contain"
           />
         ) : (

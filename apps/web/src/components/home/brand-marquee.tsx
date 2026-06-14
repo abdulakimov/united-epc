@@ -1,6 +1,6 @@
 'use client'
 
-import Image from 'next/image'
+import { CldImage } from '@/components/shared/cld-image'
 import { Link } from '@/i18n/navigation'
 
 interface Brand {
@@ -46,9 +46,9 @@ export function BrandMarquee({ brands, locale }: BrandMarqueeProps) {
             className="flex shrink-0 items-center justify-center border-r border-neutral-100 px-8 py-5 transition-opacity hover:opacity-100"
             style={{ minWidth: '140px' }}
           >
-            {brand.logo_url ? (
-              <Image
-                src={brand.logo_url}
+            {brand.logo_public_id ? (
+              <CldImage
+                publicId={brand.logo_public_id}
                 alt={lang === 'ru' ? brand.name_ru ?? '' : brand.name_uz ?? ''}
                 width={100}
                 height={40}

@@ -1,12 +1,11 @@
-import Image from "next/image"
-
+import { CldImage } from "@/components/shared/cld-image"
 import { Card, CardContent } from "@/components/ui/card"
 import { Link } from "@/i18n/navigation"
 
 interface CategoryCardProps {
   name: string
   slug: string
-  image?: string | null
+  imageId?: string | null
   locale: string
 }
 
@@ -17,7 +16,7 @@ function getLocale(locale: string) {
 export function CategoryCard({
   name,
   slug,
-  image,
+  imageId,
   locale,
 }: CategoryCardProps) {
   const routeLocale = getLocale(locale)
@@ -27,9 +26,9 @@ export function CategoryCard({
       <Link href={`/catalog/${slug}`} locale={routeLocale} className="block">
         <CardContent className="flex flex-col items-center gap-3 p-4 text-center">
           <div className="flex size-16 items-center justify-center rounded-full bg-brand-light">
-            {image ? (
-              <Image
-                src={image}
+            {imageId ? (
+              <CldImage
+                publicId={imageId}
                 alt={name}
                 width={96}
                 height={96}

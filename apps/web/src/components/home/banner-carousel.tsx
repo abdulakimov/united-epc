@@ -1,8 +1,8 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
-import Image from 'next/image'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { CldImage } from '@/components/shared/cld-image'
 import { Link } from '@/i18n/navigation'
 
 type Banner = {
@@ -90,9 +90,9 @@ export function BannerCarousel({
             >
               {/* Right side image */}
               <div className="absolute right-0 top-0 h-full w-[55%]">
-                {banner.image_url ? (
-                  <Image
-                    src={banner.image_url}
+                {banner.image_public_id ? (
+                  <CldImage
+                    publicId={banner.image_public_id}
                     alt={getTitle(banner)}
                     fill
                     className="object-cover opacity-70"

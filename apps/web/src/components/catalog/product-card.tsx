@@ -1,5 +1,4 @@
-import Image from "next/image"
-
+import { CldImage } from "@/components/shared/cld-image"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -16,7 +15,7 @@ interface ProductCardProps {
   slug: string
   price?: number | null
   priceOnRequest: boolean
-  primaryImage?: string | null
+  primaryImageId?: string | null
   categoryName?: string | null
   brandName?: string | null
   inStock: boolean
@@ -57,7 +56,7 @@ export function ProductCard({
   slug,
   price,
   priceOnRequest,
-  primaryImage,
+  primaryImageId,
   categoryName,
   brandName,
   inStock,
@@ -85,12 +84,13 @@ export function ProductCard({
           className="block overflow-hidden rounded-t-lg bg-neutral-50"
         >
           <div className="flex aspect-video items-center justify-center">
-            {primaryImage ? (
-              <Image
-                src={primaryImage}
+            {primaryImageId ? (
+              <CldImage
+                publicId={primaryImageId}
                 alt={name}
                 width={400}
                 height={300}
+                watermark
                 sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
                 className="h-full w-full object-contain transition-transform group-hover/card:scale-105"
               />

@@ -1,10 +1,10 @@
 'use client'
 
 import { useState } from 'react'
-import Image from 'next/image'
+import { CldImage } from '@/components/shared/cld-image'
 
 interface GalleryImage {
-  url: string | null
+  publicId: string | null
   alt: string
 }
 
@@ -22,11 +22,12 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
     <div className="overflow-hidden rounded-lg border border-neutral-200 bg-white shadow-sm">
       {/* Main image */}
       <div className="relative flex aspect-[4/3] items-center justify-center border-b border-neutral-100 bg-neutral-50">
-        {current?.url ? (
-          <Image
-            src={current.url}
+        {current?.publicId ? (
+          <CldImage
+            publicId={current.publicId}
             alt={current.alt || productName}
             fill
+            watermark
             sizes="(max-width: 768px) 100vw, 50vw"
             className="object-contain p-6"
             priority
@@ -52,9 +53,9 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
                   : 'border-neutral-200 hover:border-neutral-300'
               }`}
             >
-              {img.url ? (
-                <Image
-                  src={img.url}
+              {img.publicId ? (
+                <CldImage
+                  publicId={img.publicId}
                   alt={img.alt || productName}
                   fill
                   className="object-contain p-1"

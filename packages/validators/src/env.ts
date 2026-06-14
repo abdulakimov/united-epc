@@ -4,15 +4,17 @@ declare const process: {
   env: Record<string, string | undefined>;
 };
 
+const optionalStr = (v: unknown) => (v === "" ? undefined : v);
+
 const envSchema = z.object({
   DATABASE_URL: z.string().url(),
-  DIRECTUS_URL: z.string().url(),
-  DIRECTUS_TOKEN: z.string().min(1),
-  MINIO_ENDPOINT: z.string().url(),
-  MINIO_ACCESS_KEY: z.string().min(1),
-  MINIO_SECRET_KEY: z.string().min(1),
-  MINIO_BUCKET: z.string().min(1),
-  NEXT_PUBLIC_MEDIA_URL: z.string().url(),
+  // Cloudinary (server)
+  CLOUDINARY_CLOUD_NAME: z.string().min(1),
+  CLOUDINARY_API_KEY: z.string().min(1),
+  CLOUDINARY_API_SECRET: z.string().min(1),
+  NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME: z.string().min(1),
+  // Admin auth
+  ADMIN_SECRET: z.string().min(1),
   TELEGRAM_BOT_TOKEN: z.preprocess(
     (v) => (v === "" ? undefined : v),
     z.string().min(1).optional(),
