@@ -1,11 +1,12 @@
 'use client'
 
 import * as React from 'react'
-import { useRouter } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { useQueryState, parseAsString } from 'nuqs'
 import { format } from 'date-fns'
 import { toast } from 'sonner'
 import { Trash2, ChevronDown, Inbox } from 'lucide-react'
+import { InquiryDetailSheet } from '@/components/admin/inquiry-detail-sheet'
 import type { ColumnDef } from '@tanstack/react-table'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -31,6 +32,8 @@ export interface InquiryRow {
   quantity: string | null
   status: string
   product: string | null
+  source: string | null
+  statusComment: string | null
   created: string | null
 }
 
@@ -126,6 +129,16 @@ function RowActions({ row }: { row: InquiryRow }) {
 
 export function InquiriesTable({ data }: { data: InquiryRow[] }) {
   const [status, setStatus] = useQueryState('status', parseAsString.withDefault(''))
+  const searchParams = useSearchParams()
+  const [selectedId, setSelectedId] = React.useState<string | null>(null)
+
+  // Open the detail panel from a dashboard ?focus=<id> deep-link.
+  React.useEffect(() => {
+    const focus = searchParams.get('focus')
+    if (focus) setSelectedId(focus)
+  }, [searchParams])
+
+  const selected = React.useMemo(() => data.find((d) => d.id === selectedId) ?? null, [data, selectedId])
 
   const filtered = React.useMemo(
     () => (status ? data.filter((i) => i.status === status) : data),
@@ -212,32 +225,42 @@ export function InquiriesTable({ data }: { data: InquiryRow[] }) {
   )
 
   return (
-    <DataTable
-      columns={columns}
-      data={filtered}
-      getRowId={(r) => r.id}
-      searchPlaceholder="Mijoz, telefon…"
-      toolbar={
-        <StatusFilter
-          value={status}
-          onChange={(v) => void setStatus(v || null)}
-          allLabel="Barchasi"
-          options={[
-            { value: 'new', label: 'Yangi' },
-            { value: 'contacted', label: "Bog'lanildi" },
-            { value: 'quoted', label: 'Narx berildi' },
-            { value: 'closed', label: 'Yopildi' },
-            { value: 'spam', label: 'Spam' },
-          ]}
-        />
-      }
-      emptyState={
-        <EmptyState
-          icon={Inbox}
-          title="So'rov topilmadi"
-          description="Qidiruv yoki filtrlarni o'zgartiring. Yangi so'rovlar shu yerda ko'rinadi."
-        />
-      }
-    />
+    <>
+      <DataTable
+        columns={columns}
+        data={filtered}
+        getRowId={(r) => r.id}
+        searchPlaceholder="Mijoz, telefon…"
+        onRowClick={(row) => setSelectedId(row.id)}
+        toolbar={
+          <StatusFilter
+            value={status}
+            onChange={(v) => void setStatus(v || null)}
+            allLabel="Barchasi"
+            options={[
+              { value: 'new', label: 'Yangi' },
+              { value: 'contacted', label: "Bog'lanildi" },
+              { value: 'quoted', label: 'Narx berildi' },
+              { value: 'closed', label: 'Yopildi' },
+              { value: 'spam', label: 'Spam' },
+            ]}
+          />
+        }
+        emptyState={
+          <EmptyState
+            icon={Inbox}
+            title="So'rov topilmadi"
+            description="Qidiruv yoki filtrlarni o'zgartiring. Yangi so'rovlar shu yerda ko'rinadi."
+          />
+        }
+      />
+      <InquiryDetailSheet
+        inquiry={selected}
+        open={selected !== null}
+        onOpenChange={(o) => {
+          if (!o) setSelectedId(null)
+        }}
+      />
+    </>
   )
 }

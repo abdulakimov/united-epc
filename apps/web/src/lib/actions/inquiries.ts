@@ -23,6 +23,17 @@ export async function setInquiryStatus(
   }
 }
 
+export async function setInquiryNote(id: string, note: string): Promise<ActionResult> {
+  try {
+    await requireSession()
+    if (!id) return fail('id majburiy', 'VALIDATION')
+    await db.inquiries.update({ where: { id }, data: { status_comment: note.trim() || null } })
+    return ok(undefined)
+  } catch (e) {
+    return toActionError(e)
+  }
+}
+
 export async function deleteInquiry(id: string): Promise<ActionResult> {
   try {
     await requireSession()

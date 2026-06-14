@@ -17,6 +17,7 @@ export default async function AdminInquiriesPage() {
       quantity: true,
       status: true,
       source: true,
+      status_comment: true,
       date_created: true,
       products: { select: { name_uz: true } },
     },
@@ -31,6 +32,8 @@ export default async function AdminInquiriesPage() {
     message: i.message,
     quantity: i.quantity,
     status: i.status,
+    source: i.source,
+    statusComment: i.status_comment,
     product: i.products?.name_uz ?? null,
     created: i.date_created ? i.date_created.toISOString() : null,
   }))
