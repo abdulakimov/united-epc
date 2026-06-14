@@ -13,6 +13,9 @@ const LoginSchema = z.object({
   password: z.string().min(1),
 })
 
+// Constant-time guard: run bcrypt even for unknown emails to avoid user enumeration via timing.
+const DUMMY_HASH = '$2b$10$PgRHEgOrOko98rx8ZpL1Ge/CZycbgx2DTokmti8BwOoUiTnbazBX2'
+
 // POST /api/auth — login
 export async function POST(req: NextRequest) {
   let body: unknown
@@ -28,7 +31,8 @@ export async function POST(req: NextRequest) {
   }
 
   const user = await db.users.findUnique({ where: { email: parsed.data.email } })
-  if (!user || !(await verifyPassword(parsed.data.password, user.password_hash))) {
+  const ok = await verifyPassword(parsed.data.password, user?.password_hash ?? DUMMY_HASH)
+  if (!user || !ok) {
     return NextResponse.json({ error: 'Email yoki parol noto\'g\'ri' }, { status: 401 })
   }
 

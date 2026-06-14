@@ -4,6 +4,7 @@ import { db } from '@repo/db'
 import { ProductInputSchema } from '@repo/validators'
 import { getSession } from '@/lib/auth'
 import { revalidate } from '@/lib/revalidate'
+import { prismaError } from '@/lib/api-error'
 
 function imageRows(images: ReturnType<typeof ProductInputSchema.parse>['images']) {
   return images.map((img, i) => ({
@@ -54,18 +55,23 @@ export async function POST(req: NextRequest) {
   const exists = await db.products.findUnique({ where: { slug: parsed.data.slug } })
   if (exists) return NextResponse.json({ error: 'Bu slug band', code: 'SLUG_CONFLICT' }, { status: 409 })
 
-  const created = await db.products.create({
-    data: {
-      ...productData(parsed.data),
-      date_created: new Date(),
-      date_updated: new Date(),
-      products_images: { create: imageRows(parsed.data.images) },
-    },
-    select: { id: true, slug: true },
-  })
-
-  revalidate('products')
-  return NextResponse.json({ ok: true, id: created.id, slug: created.slug })
+  try {
+    const created = await db.products.create({
+      data: {
+        ...productData(parsed.data),
+        date_created: new Date(),
+        date_updated: new Date(),
+        products_images: { create: imageRows(parsed.data.images) },
+      },
+      select: { id: true, slug: true },
+    })
+    revalidate('products')
+    return NextResponse.json({ ok: true, id: created.id, slug: created.slug })
+  } catch (e) {
+    const r = prismaError(e)
+    if (r) return r
+    throw e
+  }
 }
 
 // PATCH — update (body must include id)
@@ -87,17 +93,22 @@ export async function PATCH(req: NextRequest) {
   })
   if (conflict) return NextResponse.json({ error: 'Bu slug band', code: 'SLUG_CONFLICT' }, { status: 409 })
 
-  await db.products.update({
-    where: { id },
-    data: {
-      ...productData(parsed.data),
-      date_updated: new Date(),
-      products_images: { deleteMany: {}, create: imageRows(parsed.data.images) },
-    },
-  })
-
-  revalidate('products')
-  return NextResponse.json({ ok: true, id, slug: parsed.data.slug })
+  try {
+    await db.products.update({
+      where: { id },
+      data: {
+        ...productData(parsed.data),
+        date_updated: new Date(),
+        products_images: { deleteMany: {}, create: imageRows(parsed.data.images) },
+      },
+    })
+    revalidate('products')
+    return NextResponse.json({ ok: true, id, slug: parsed.data.slug })
+  } catch (e) {
+    const r = prismaError(e)
+    if (r) return r
+    throw e
+  }
 }
 
 // DELETE — ?id=
@@ -107,7 +118,16 @@ export async function DELETE(req: NextRequest) {
   const id = req.nextUrl.searchParams.get('id')
   if (!id) return NextResponse.json({ error: 'id majburiy' }, { status: 400 })
 
-  await db.products.delete({ where: { id } })
-  revalidate('products')
-  return NextResponse.json({ ok: true })
+  const refs = await db.inquiries.count({ where: { product_id: id } })
+  if (refs > 0) return NextResponse.json({ error: `${refs} ta so'rov shu mahsulotga bog'langan` }, { status: 409 })
+
+  try {
+    await db.products.delete({ where: { id } })
+    revalidate('products')
+    return NextResponse.json({ ok: true })
+  } catch (e) {
+    const r = prismaError(e)
+    if (r) return r
+    throw e
+  }
 }

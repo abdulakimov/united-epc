@@ -42,7 +42,7 @@ model brands {
   date_updated   DateTime?  @db.Timestamptz(6)
   name_uz        String     @db.VarChar(255)
   name_ru        String     @db.VarChar(255)
-  slug           String?    @unique(map: "brands_slug_unique") @db.VarChar(255)
+  slug           String     @unique(map: "brands_slug_unique") @db.VarChar(255)
   logo_public_id String?    @db.VarChar(255)
   logo_url       String?    @db.VarChar(500)
   description_uz String?
@@ -60,7 +60,7 @@ model categories {
   date_updated     DateTime?    @db.Timestamptz(6)
   name_uz          String       @db.VarChar(255)
   name_ru          String       @db.VarChar(255)
-  slug             String?      @unique(map: "categories_slug_unique") @db.VarChar(255)
+  slug             String       @unique(map: "categories_slug_unique") @db.VarChar(255)
   description_uz   String?
   description_ru   String?
   image_public_id  String?      @db.VarChar(255)
@@ -80,7 +80,7 @@ model products {
   date_updated       DateTime?            @db.Timestamptz(6)
   name_uz            String               @db.VarChar(500)
   name_ru            String               @db.VarChar(500)
-  slug               String?              @unique(map: "products_slug_unique") @db.VarChar(500)
+  slug               String               @unique(map: "products_slug_unique") @db.VarChar(500)
   description_uz     String?
   description_ru     String?
   category_id        String?              @db.Uuid

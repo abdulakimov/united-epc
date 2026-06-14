@@ -28,7 +28,10 @@ function b64urlDecode(str: string): Uint8Array {
 }
 
 async function hmacKey(): Promise<CryptoKey> {
-  const secret = process.env.ADMIN_SECRET ?? ''
+  const secret = process.env.ADMIN_SECRET
+  if (!secret || secret.length < 16) {
+    throw new Error('ADMIN_SECRET is missing or too short (min 16 chars)')
+  }
   return crypto.subtle.importKey(
     'raw',
     new TextEncoder().encode(secret),

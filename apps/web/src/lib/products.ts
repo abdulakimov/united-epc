@@ -60,8 +60,8 @@ export async function getProducts({
 
   const orderBy =
     sortBy === 'newest'
-      ? [{ date_created: 'desc' as const }]
-      : [{ sort: 'asc' as const }];
+      ? [{ date_created: 'desc' as const }, { id: 'asc' as const }]
+      : [{ sort: 'asc' as const }, { id: 'asc' as const }];
 
   const [items, total] = await Promise.all([
     db.products.findMany({
@@ -147,7 +147,7 @@ export const getFeaturedProducts = unstable_cache(
   async (limit = 8) => {
     return db.products.findMany({
       where: { status: 'published', is_featured: true },
-      orderBy: { sort: 'asc' },
+      orderBy: [{ sort: 'asc' }, { id: 'asc' }],
       take: limit,
       select: PRODUCT_SELECT,
     });
@@ -164,7 +164,7 @@ export const getSimilarProducts = unstable_cache(
         category_id: categoryId,
         NOT: { id: productId },
       },
-      orderBy: { sort: 'asc' },
+      orderBy: [{ sort: 'asc' }, { id: 'asc' }],
       take: limit,
       select: PRODUCT_SELECT,
     });

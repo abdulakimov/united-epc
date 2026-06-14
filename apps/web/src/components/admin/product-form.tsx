@@ -58,6 +58,7 @@ export function ProductForm({
   const [f, setF] = useState<ProductFormValues>(initial)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
+  const [slugTouched, setSlugTouched] = useState(false)
   const isEdit = Boolean(initial.id)
 
   function set<K extends keyof ProductFormValues>(k: K, v: ProductFormValues[K]) {
@@ -137,7 +138,7 @@ export function ProductForm({
                 value={f.name_uz}
                 onChange={(e) => {
                   const v = e.target.value
-                  setF((p) => ({ ...p, name_uz: v, slug: isEdit ? p.slug : slugify(v) }))
+                  setF((p) => ({ ...p, name_uz: v, slug: (!isEdit && !slugTouched) ? slugify(v) : p.slug }))
                 }}
                 required
               />
@@ -150,7 +151,7 @@ export function ProductForm({
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className={labelCls}>Slug *</label>
-              <input className={input} value={f.slug} onChange={(e) => set('slug', e.target.value)} required />
+              <input className={input} value={f.slug} onChange={(e) => { setSlugTouched(true); set('slug', e.target.value) }} required />
             </div>
             <div>
               <label className={labelCls}>SKU / Artikul</label>

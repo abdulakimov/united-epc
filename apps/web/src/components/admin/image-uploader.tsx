@@ -116,7 +116,7 @@ export function ImageUploader({
                 img.is_primary ? 'border-brand ring-1 ring-brand' : 'border-neutral-200'
               }`}
             >
-              <CldImage publicId={img.cloudinary_public_id} alt="" fill className="object-contain p-1" />
+              <CldImage publicId={img.cloudinary_public_id} alt="" fill sizes="120px" className="object-contain p-1" />
               <div className="absolute inset-0 flex items-start justify-end gap-1 bg-black/0 p-1 opacity-0 transition-opacity group-hover:bg-black/10 group-hover:opacity-100">
                 {multiple && (
                   <button

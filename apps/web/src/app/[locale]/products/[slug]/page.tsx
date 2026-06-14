@@ -6,6 +6,7 @@ import type { Metadata } from 'next'
 import { Link } from '@/i18n/navigation'
 import { lf, mediaUrl } from '@/lib/locale'
 import { cldUrl } from '@/lib/cloudinary-url'
+import { specsForDisplay } from '@/lib/specs'
 import { getProductBySlug, getSimilarProducts } from '@/lib/products'
 import { ProductGallery } from '@/components/product/product-gallery'
 import { InquiryModal } from '@/components/product/inquiry-modal'
@@ -29,43 +30,6 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
     title: lf(product as Record<string, unknown>, 'seo_title', locale) || `${name} — UNITED EPC`,
     description: description?.slice(0, 160) || undefined,
   }
-}
-
-/** Parse specs JSON field into key-value pairs
- * Supported formats:
- *   1. Array: [{ key: string, value: string }]
- *   2. Object flat: { "Key": "Value" }
- *   3. Object nested (DB format): { "Key": { value: string, value_ru?: string } }
- */
-function parseSpecs(
-  specs: unknown,
-  locale: string,
-): { key: string; value: string }[] {
-  if (!specs) return []
-  try {
-    if (Array.isArray(specs)) {
-      return specs
-        .filter((s) => s && typeof s === 'object' && 'key' in s && 'value' in s)
-        .map((s) => ({ key: String(s.key), value: String(s.value) }))
-    }
-    if (typeof specs === 'object' && specs !== null) {
-      return Object.entries(specs as Record<string, unknown>).map(([k, v]) => {
-        // Nested format: { value: "...", value_ru: "..." }
-        if (v && typeof v === 'object' && !Array.isArray(v)) {
-          const nested = v as Record<string, unknown>
-          const val =
-            locale === 'ru'
-              ? String(nested.value_ru ?? nested.value ?? '')
-              : String(nested.value ?? '')
-          return { key: k, value: val }
-        }
-        return { key: k, value: String(v) }
-      })
-    }
-  } catch {
-    // invalid JSON
-  }
-  return []
 }
 
 export default async function ProductPage({ params }: ProductPageProps) {
@@ -94,7 +58,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
   }))
 
   // Specs
-  const specs = parseSpecs(product.specs, locale)
+  const specs = specsForDisplay(product.specs, locale)
 
   // Documents
   const docs = product.products_documents ?? []
@@ -129,7 +93,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
       availability: product.in_stock
         ? 'https://schema.org/InStock'
         : 'https://schema.org/PreOrder',
-      priceCurrency: 'USD',
+      priceCurrency: product.currency ?? 'UZS',
       ...(product.price != null && !product.price_on_request
         ? { price: Number(product.price).toFixed(2) }
         : {}),

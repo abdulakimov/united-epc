@@ -58,6 +58,7 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
                   publicId={img.publicId}
                   alt={img.alt || productName}
                   fill
+                  sizes="68px"
                   className="object-contain p-1"
                 />
               ) : (

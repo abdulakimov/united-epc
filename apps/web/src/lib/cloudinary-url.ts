@@ -23,14 +23,18 @@ export interface CldUrlOptions {
  */
 export function cldUrl(publicId: string | null | undefined, opts: CldUrlOptions = {}): string | null {
   if (!publicId || !CLOUD) return null
-  const t: string[] = ['f_auto', 'q_auto']
+  // Base sizing component (f_auto/q_auto + optional width).
+  const base: string[] = ['f_auto', 'q_auto']
   if (opts.width) {
-    t.push(`w_${opts.width}`)
-    t.push(`c_${opts.crop ?? 'limit'}`)
+    base.push(`w_${opts.width}`)
+    base.push(`c_${opts.crop ?? 'limit'}`)
   }
+  // Each transformation must be its OWN `/`-chained component, otherwise the
+  // overlay's `w_0.25` collides with the base `w_<width>` in one component.
+  const segs = [base.join(',')]
   if (opts.watermark) {
     // bottom-right overlay, 25% width of base, slight opacity
-    t.push(`l_${WATERMARK_PUBLIC_ID.replace(/\//g, ':')},w_0.25,fl_relative,o_60,g_south_east,x_16,y_16`)
+    segs.push(`l_${WATERMARK_PUBLIC_ID.replace(/\//g, ':')},w_0.25,fl_relative,o_60,g_south_east,x_16,y_16`)
   }
-  return `https://res.cloudinary.com/${CLOUD}/image/upload/${t.join(',')}/${publicId}`
+  return `https://res.cloudinary.com/${CLOUD}/image/upload/${segs.join('/')}/${publicId}`
 }

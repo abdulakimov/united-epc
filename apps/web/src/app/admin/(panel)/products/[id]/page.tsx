@@ -2,10 +2,9 @@ import { notFound } from 'next/navigation'
 import { db } from '@repo/db'
 import { ProductForm, type ProductFormValues } from '@/components/admin/product-form'
 import { getFormOptions } from '@/lib/admin-options'
+import { specsToRows } from '@/lib/specs'
 
 export const dynamic = 'force-dynamic'
-
-interface SpecRow { key_uz?: string; key_ru?: string; value_uz?: string; value_ru?: string }
 
 export default async function EditProductPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params
@@ -22,7 +21,7 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
 
   if (!product) notFound()
 
-  const specs = Array.isArray(product.specs) ? (product.specs as SpecRow[]) : []
+  const specs = specsToRows(product.specs)
 
   const initial: ProductFormValues = {
     id: product.id,
@@ -44,10 +43,7 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
     seo_title_ru: product.seo_title_ru ?? '',
     seo_description_uz: product.seo_description_uz ?? '',
     seo_description_ru: product.seo_description_ru ?? '',
-    specs: specs.map((s) => ({
-      key_uz: s.key_uz ?? '', key_ru: s.key_ru ?? '',
-      value_uz: s.value_uz ?? '', value_ru: s.value_ru ?? '',
-    })),
+    specs,
     images: product.products_images.map((img) => ({
       cloudinary_public_id: img.cloudinary_public_id,
       url: img.url,
