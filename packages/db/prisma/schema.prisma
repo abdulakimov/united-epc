@@ -2,8 +2,9 @@
 // See AGENTS.md §8 for the data model. All directus_* tables are dropped.
 
 generator client {
-  provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  importFileExtension = ""
 }
 
 datasource db {
@@ -173,5 +174,23 @@ model settings {
   working_hours_ru String? @db.VarChar(255)
   about_short_uz   String?
   about_short_ru   String?
+}
+
+// Append-only accountability trail — who did what, when. The actor (user_id /
+// user_email) is denormalized so entries survive user deletion. No FK on
+// purpose. Writing here must never break the underlying operation.
+model audit_log {
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  created_at DateTime @default(now()) @db.Timestamptz(6)
+  user_id    String?  @db.Uuid
+  user_email String?  @db.VarChar(255)
+  action     String   @db.VarChar(50)
+  entity     String   @db.VarChar(50)
+  entity_id  String?  @db.Uuid
+  summary    String?
+  metadata   Json?    @db.Json
+
+  @@index([created_at])
+  @@index([entity, entity_id])
 }
 

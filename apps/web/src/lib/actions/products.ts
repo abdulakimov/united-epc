@@ -3,7 +3,8 @@
 import { Prisma, db } from '@repo/db'
 import { ProductInputSchema, type ProductInput } from '@repo/validators'
 import { revalidate } from '@/lib/revalidate'
-import { requireSession, ok, fail, toActionError, type ActionResult } from './_helpers'
+import { requireSession, requireRole, ok, fail, toActionError, type ActionResult } from './_helpers'
+import { logAudit } from '@/lib/audit'
 
 function imageRows(images: ProductInput['images']) {
   return images.map((img, i) => ({
@@ -62,6 +63,7 @@ export async function createProduct(
       },
       select: { id: true, slug: true },
     })
+    await logAudit({ action: 'created', entity: 'product', entityId: created.id, summary: parsed.data.name_uz })
     revalidate('products')
     return ok(created)
   } catch (e) {
@@ -93,6 +95,7 @@ export async function updateProduct(
         products_images: { deleteMany: {}, create: imageRows(parsed.data.images) },
       },
     })
+    await logAudit({ action: 'updated', entity: 'product', entityId: id, summary: parsed.data.name_uz })
     revalidate('products')
     return ok({ id, slug: parsed.data.slug })
   } catch (e) {
@@ -102,11 +105,13 @@ export async function updateProduct(
 
 export async function deleteProduct(id: string): Promise<ActionResult> {
   try {
-    await requireSession()
+    await requireRole('owner', 'admin')
     if (!id) return fail('id majburiy', 'VALIDATION')
     const refs = await db.inquiries.count({ where: { product_id: id } })
     if (refs > 0) return fail(`${refs} ta so'rov shu mahsulotga bog'langan`, 'FK')
+    const p = await db.products.findUnique({ where: { id }, select: { name_uz: true } })
     await db.products.delete({ where: { id } })
+    await logAudit({ action: 'deleted', entity: 'product', entityId: id, summary: p?.name_uz ?? id })
     revalidate('products')
     return ok(undefined)
   } catch (e) {
@@ -120,7 +125,12 @@ export async function setProductStatus(
 ): Promise<ActionResult> {
   try {
     await requireSession()
-    await db.products.update({ where: { id }, data: { status, date_updated: new Date() } })
+    const p = await db.products.update({
+      where: { id },
+      data: { status, date_updated: new Date() },
+      select: { name_uz: true },
+    })
+    await logAudit({ action: 'status_changed', entity: 'product', entityId: id, summary: `${p.name_uz} → ${status}` })
     revalidate('products')
     return ok(undefined)
   } catch (e) {
@@ -132,7 +142,17 @@ export async function setProductFeatured(id: string, featured: boolean): Promise
   try {
     await requireSession()
     if (!id) return fail('id majburiy', 'VALIDATION')
-    await db.products.update({ where: { id }, data: { is_featured: featured, date_updated: new Date() } })
+    const p = await db.products.update({
+      where: { id },
+      data: { is_featured: featured, date_updated: new Date() },
+      select: { name_uz: true },
+    })
+    await logAudit({
+      action: featured ? 'featured' : 'unfeatured',
+      entity: 'product',
+      entityId: id,
+      summary: p.name_uz,
+    })
     revalidate('products')
     return ok(undefined)
   } catch (e) {
@@ -171,7 +191,7 @@ export async function bulkDeleteProducts(
   ids: string[],
 ): Promise<ActionResult<{ deleted: number; blocked: number }>> {
   try {
-    await requireSession()
+    await requireRole('owner', 'admin')
     if (!ids.length) return fail('Hech narsa tanlanmadi', 'VALIDATION')
     let deleted = 0
     let blocked = 0
@@ -183,6 +203,7 @@ export async function bulkDeleteProducts(
       }
       await db.products.delete({ where: { id } }).then(() => { deleted++ }).catch(() => { blocked++ })
     }
+    await logAudit({ action: 'bulk_deleted', entity: 'product', summary: `${deleted} ta o'chirildi`, metadata: { deleted, blocked } })
     revalidate('products')
     return ok({ deleted, blocked })
   } catch (e) {
@@ -198,6 +219,7 @@ export async function bulkSetProductStatus(
     await requireSession()
     if (!ids.length) return fail('Hech narsa tanlanmadi', 'VALIDATION')
     const res = await db.products.updateMany({ where: { id: { in: ids } }, data: { status, date_updated: new Date() } })
+    await logAudit({ action: 'bulk_status', entity: 'product', summary: `${res.count} ta → ${status}` })
     revalidate('products')
     return ok({ updated: res.count })
   } catch (e) {

@@ -9,6 +9,7 @@ import {
   Inbox,
   Settings,
   Users,
+  History,
 } from 'lucide-react'
 
 export type AdminRole = 'owner' | 'admin' | 'editor'
@@ -55,6 +56,7 @@ export const NAV_GROUPS: NavGroup[] = [
   {
     label: 'Tizim',
     items: [
+      { href: '/admin/activity', label: 'Faollik', icon: History, roles: ['owner', 'admin'] },
       { href: '/admin/settings', label: 'Sozlamalar', icon: Settings, roles: ['owner', 'admin'] },
       { href: '/admin/users', label: 'Foydalanuvchilar', icon: Users, roles: ['owner', 'admin'] },
     ],
