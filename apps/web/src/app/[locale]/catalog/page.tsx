@@ -11,7 +11,9 @@ import { ProductListItem } from '@/components/catalog/product-list-item'
 import { ProductCard } from '@/components/catalog/product-card'
 import type { CatalogFilters } from '@/lib/catalog-url'
 
-export const dynamic = 'force-dynamic'
+// Not force-dynamic: searchParams keep the page dynamically rendered, but the
+// data fetches (getProducts/getCategories/getBrands) are cached + tag-revalidated.
+export const revalidate = 3600
 
 interface CatalogPageProps {
   params: Promise<{ locale: string }>
@@ -113,7 +115,7 @@ export default async function CatalogPage({ params, searchParams }: CatalogPageP
               </div>
             ) : view === 'grid' ? (
               <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-3">
-                {result.items.map((product) => (
+                {result.items.map((product, i) => (
                   <ProductCard
                     key={product.id}
                     id={product.id}
@@ -121,6 +123,7 @@ export default async function CatalogPage({ params, searchParams }: CatalogPageP
                     slug={product.slug ?? ''}
                     price={product.price != null ? Number(product.price) : null}
                     priceOnRequest={product.price_on_request ?? true}
+                    priority={i < 4}
                     primaryImageId={product.products_images[0]?.cloudinary_public_id ?? null}
                     categoryName={product.categories ? lf(product.categories as Record<string, unknown>, 'name', locale) : null}
                     brandName={product.brands ? lf(product.brands as Record<string, unknown>, 'name', locale) : null}

@@ -20,6 +20,7 @@ interface ProductCardProps {
   brandName?: string | null
   inStock: boolean
   locale: string
+  priority?: boolean
 }
 
 function getLocale(locale: string) {
@@ -61,6 +62,7 @@ export function ProductCard({
   brandName,
   inStock,
   locale,
+  priority,
 }: ProductCardProps) {
   const routeLocale = getLocale(locale)
   const labels = getProductLabels(routeLocale)
@@ -91,6 +93,7 @@ export function ProductCard({
                 width={400}
                 height={300}
                 watermark
+                {...(priority ? { priority: true } : {})}
                 sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
                 className="h-full w-full object-contain transition-transform group-hover/card:scale-105"
               />

@@ -35,7 +35,7 @@ interface GetProductsParams {
   pageSize?: number | undefined;
 }
 
-export async function getProducts({
+async function _getProducts({
   categorySlug,
   brandSlug,
   search,
@@ -82,6 +82,12 @@ export async function getProducts({
     totalPages: Math.ceil(total / pageSize),
   };
 }
+
+// Cached: keyed by the filter params; invalidated on the 'products' tag.
+export const getProducts = unstable_cache(_getProducts, ['get-products'], {
+  tags: ['products'],
+  revalidate: REVALIDATE,
+});
 
 export const getProductBySlug = unstable_cache(
   async (slug: string) => {
