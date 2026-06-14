@@ -193,6 +193,27 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+/* ───────── Admin V3 — canvas refinement (public site never carries .admin-root) ───────── */
+.admin-root {
+  --background: oklch(0.985 0.001 248);   /* subtle off-white canvas so white cards lift */
+  --muted: oklch(0.968 0.002 248);
+  --sidebar: oklch(0.995 0.001 248);
+}
+.admin-root.dark {
+  --background: oklch(0.165 0.006 256);   /* deep charcoal-blue canvas */
+  --card: oklch(0.205 0.006 256);
+  --card-foreground: oklch(0.97 0 0);
+  --popover: oklch(0.205 0.006 256);
+  --popover-foreground: oklch(0.97 0 0);
+  --muted: oklch(0.255 0.006 256);
+  --muted-foreground: oklch(0.72 0.02 256);
+  --accent: oklch(0.28 0.01 256);
+  --accent-foreground: oklch(0.97 0 0);
+  --sidebar: oklch(0.185 0.006 256);
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 14%);
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -200,5 +221,10 @@
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-onest), 'Onest', system-ui, sans-serif;
+  }
+  /* Tabular numerals for admin data (prices, counts, dates) */
+  .admin-root table,
+  .admin-root .tabular-nums {
+    font-variant-numeric: tabular-nums;
   }
 }

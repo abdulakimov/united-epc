@@ -1,6 +1,11 @@
 import Link from 'next/link'
 import { db } from '@repo/db'
-import { Package, FolderTree, Tag, Inbox } from 'lucide-react'
+import { Package, FolderTree, Tag, Inbox, Plus, Sparkles, ArrowRight } from 'lucide-react'
+import { PageHeader } from '@/components/admin/ui/page-header'
+import { StatCard } from '@/components/admin/ui/stat-card'
+import { EmptyState } from '@/components/admin/ui/empty-state'
+import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
 
 export const dynamic = 'force-dynamic'
 
@@ -15,7 +20,7 @@ async function getStats() {
       db.inquiries.count({ where: { status: 'new' } }),
       db.inquiries.findMany({
         orderBy: { date_created: 'desc' },
-        take: 5,
+        take: 6,
         select: { id: true, name: true, phone: true, status: true, date_created: true },
       }),
     ])
@@ -30,68 +35,92 @@ const STATUS_LABEL: Record<string, string> = {
   spam: 'Spam',
 }
 
+const STATUS_VARIANT: Record<string, React.ComponentProps<typeof Badge>['variant']> = {
+  new: 'status-new',
+  contacted: 'status-contacted',
+  quoted: 'status-quoted',
+  closed: 'status-closed',
+  spam: 'status-spam',
+}
+
 export default async function DashboardPage() {
   const s = await getStats()
 
-  const cards = [
-    { label: 'Mahsulotlar', value: s.products, sub: `${s.published} published`, icon: Package, href: '/admin/products' },
-    { label: 'Kategoriyalar', value: s.categories, icon: FolderTree, href: '/admin/categories' },
-    { label: 'Brendlar', value: s.brands, icon: Tag, href: '/admin/brands' },
-    { label: "So'rovlar", value: s.inquiries, sub: `${s.newInquiries} yangi`, icon: Inbox, href: '/admin/inquiries' },
-  ]
-
   return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="text-2xl font-bold text-dark">Dashboard</h1>
-        <p className="mt-1 text-sm text-neutral-500">UNITED EPC admin paneli</p>
-      </div>
+    <div className="space-y-6">
+      <PageHeader title="Boshqaruv paneli" description="UNITED EPC katalog boshqaruvi">
+        <Button asChild variant="secondary" size="sm">
+          <Link href="/admin/products/import">
+            <Sparkles className="size-4" /> AI import
+          </Link>
+        </Button>
+        <Button asChild size="sm">
+          <Link href="/admin/products/new">
+            <Plus className="size-4" /> Yangi mahsulot
+          </Link>
+        </Button>
+      </PageHeader>
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        {cards.map((c) => {
-          const Icon = c.icon
-          return (
-            <Link
-              key={c.label}
-              href={c.href}
-              className="rounded-xl border border-neutral-200 bg-white p-5 transition-colors hover:border-brand"
-            >
-              <div className="mb-3 flex size-9 items-center justify-center rounded-lg bg-brand-light">
-                <Icon className="size-4.5 text-brand" />
-              </div>
-              <p className="text-2xl font-bold text-dark">{c.value}</p>
-              <p className="text-sm text-neutral-500">{c.label}</p>
-              {c.sub && <p className="mt-0.5 text-xs text-neutral-400">{c.sub}</p>}
-            </Link>
-          )
-        })}
+        <StatCard
+          label="Mahsulotlar"
+          value={s.products}
+          sub={`${s.published} ta chop etilgan`}
+          icon={Package}
+          href="/admin/products"
+          accent="brand"
+        />
+        <StatCard label="Kategoriyalar" value={s.categories} icon={FolderTree} href="/admin/categories" accent="info" />
+        <StatCard label="Brendlar" value={s.brands} icon={Tag} href="/admin/brands" accent="success" />
+        <StatCard
+          label="So'rovlar"
+          value={s.inquiries}
+          sub={`${s.newInquiries} ta yangi`}
+          icon={Inbox}
+          href="/admin/inquiries"
+          accent={s.newInquiries > 0 ? 'warning' : 'brand'}
+        />
       </div>
 
-      <div className="rounded-xl border border-neutral-200 bg-white">
-        <div className="border-b border-neutral-200 px-5 py-3">
-          <h2 className="text-sm font-semibold text-dark">So'nggi so'rovlar</h2>
+      <div className="rounded-xl border border-border bg-card">
+        <div className="flex items-center justify-between border-b border-border px-5 py-3">
+          <h2 className="text-sm font-semibold text-foreground">So'nggi so'rovlar</h2>
+          <Link
+            href="/admin/inquiries"
+            className="inline-flex items-center gap-1 text-xs font-medium text-brand hover:underline"
+          >
+            Barchasi <ArrowRight className="size-3.5" />
+          </Link>
         </div>
         {s.recent.length === 0 ? (
-          <p className="px-5 py-8 text-center text-sm text-neutral-400">So'rovlar yo'q</p>
+          <EmptyState
+            icon={Inbox}
+            title="So'rovlar yo'q"
+            description="Mijozlar saytdan so'rov yuborganda ular shu yerda paydo bo'ladi."
+            className="m-4 border-0 bg-transparent py-10"
+          />
         ) : (
-          <table className="w-full text-sm">
-            <tbody>
-              {s.recent.map((inq) => (
-                <tr key={inq.id} className="border-b border-neutral-100 last:border-0">
-                  <td className="px-5 py-3 font-medium text-neutral-800">{inq.name}</td>
-                  <td className="px-5 py-3 text-neutral-500">{inq.phone}</td>
-                  <td className="px-5 py-3">
-                    <span className="rounded-full bg-neutral-100 px-2 py-0.5 text-xs text-neutral-600">
-                      {STATUS_LABEL[inq.status] ?? inq.status}
-                    </span>
-                  </td>
-                  <td className="px-5 py-3 text-right text-xs text-neutral-400">
+          <ul className="divide-y divide-border">
+            {s.recent.map((inq) => (
+              <li key={inq.id}>
+                <Link
+                  href={`/admin/inquiries?focus=${inq.id}`}
+                  className="flex items-center gap-3 px-5 py-3 transition-colors hover:bg-accent/50"
+                >
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-medium text-foreground">{inq.name}</p>
+                    <p className="truncate text-xs text-muted-foreground">{inq.phone}</p>
+                  </div>
+                  <Badge variant={STATUS_VARIANT[inq.status] ?? 'default'}>
+                    {STATUS_LABEL[inq.status] ?? inq.status}
+                  </Badge>
+                  <span className="hidden w-20 shrink-0 text-right text-xs text-muted-foreground tabular-nums sm:block">
                     {inq.date_created ? new Date(inq.date_created).toLocaleDateString('uz') : ''}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         )}
       </div>
     </div>
