@@ -9,7 +9,7 @@ const EMPTY: BannerFormValues = {
 export default function NewBannerPage() {
   return (
     <div className="space-y-5">
-      <h1 className="text-2xl font-bold text-dark">Yangi banner</h1>
+      <h1 className="text-2xl font-bold text-foreground">Yangi banner</h1>
       <BannerForm initial={EMPTY} />
     </div>
   )

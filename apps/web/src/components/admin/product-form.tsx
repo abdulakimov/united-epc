@@ -34,8 +34,8 @@ export interface ProductFormValues {
 interface Option { id: string; name: string }
 
 const input =
-  'h-10 w-full rounded-lg border border-neutral-300 px-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20'
-const labelCls = 'mb-1 block text-xs font-medium text-neutral-600'
+  'h-10 w-full rounded-lg border border-input px-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20'
+const labelCls = 'mb-1 block text-xs font-medium text-muted-foreground'
 
 function slugify(s: string): string {
   return s
@@ -119,15 +119,15 @@ export function ProductForm({
     }
   }
 
-  const card = 'rounded-xl border border-neutral-200 bg-white p-5'
+  const card = 'rounded-xl border border-border bg-card p-5'
 
   return (
     <form onSubmit={onSubmit} className="space-y-5">
-      {error && <div className="rounded-lg bg-red-50 px-4 py-2.5 text-sm text-red-600">{error}</div>}
+      {error && <div className="rounded-lg bg-destructive/10 px-4 py-2.5 text-sm text-destructive">{error}</div>}
 
       <div className="grid gap-5 lg:grid-cols-3">
         <div className={`${card} space-y-4 lg:col-span-2`}>
-          <p className="text-sm font-semibold text-dark">Asosiy ma'lumotlar</p>
+          <p className="text-sm font-semibold text-foreground">Asosiy ma'lumotlar</p>
           <div className="grid grid-cols-2 gap-3">
             <div>
               <label className={labelCls}>Nomi (UZ) *</label>
@@ -169,7 +169,7 @@ export function ProductForm({
         </div>
 
         <div className={`${card} space-y-4`}>
-          <p className="text-sm font-semibold text-dark">Holat</p>
+          <p className="text-sm font-semibold text-foreground">Holat</p>
           <div>
             <label className={labelCls}>Status</label>
             <select className={input} value={f.status} onChange={(e) => set('status', e.target.value as ProductFormValues['status'])}>
@@ -193,13 +193,13 @@ export function ProductForm({
             </select>
           </div>
           <div className="flex flex-col gap-2 pt-1">
-            <label className="flex items-center gap-2 text-sm text-neutral-700">
+            <label className="flex items-center gap-2 text-sm text-foreground">
               <input type="checkbox" checked={f.in_stock} onChange={(e) => set('in_stock', e.target.checked)} /> Mavjud (in stock)
             </label>
-            <label className="flex items-center gap-2 text-sm text-neutral-700">
+            <label className="flex items-center gap-2 text-sm text-foreground">
               <input type="checkbox" checked={f.is_featured} onChange={(e) => set('is_featured', e.target.checked)} /> Tavsiya etilgan
             </label>
-            <label className="flex items-center gap-2 text-sm text-neutral-700">
+            <label className="flex items-center gap-2 text-sm text-foreground">
               <input type="checkbox" checked={f.price_on_request} onChange={(e) => set('price_on_request', e.target.checked)} /> Narx so'rov asosida
             </label>
           </div>
@@ -224,26 +224,26 @@ export function ProductForm({
 
       <div className={card}>
         <div className="mb-3 flex items-center justify-between">
-          <p className="text-sm font-semibold text-dark">Texnik xususiyatlar</p>
+          <p className="text-sm font-semibold text-foreground">Texnik xususiyatlar</p>
           <button type="button" onClick={() => set('specs', [...f.specs, { key_uz: '', key_ru: '', value_uz: '', value_ru: '' }])}
-            className="flex items-center gap-1 rounded-lg border border-neutral-300 px-2.5 py-1 text-xs font-medium text-neutral-600 hover:border-brand hover:text-brand">
+            className="flex items-center gap-1 rounded-lg border border-input px-2.5 py-1 text-xs font-medium text-muted-foreground hover:border-brand hover:text-brand">
             <Plus className="size-3.5" /> Qo'shish
           </button>
         </div>
         {f.specs.length === 0 ? (
-          <p className="py-3 text-center text-xs text-neutral-400">Xususiyatlar yo'q</p>
+          <p className="py-3 text-center text-xs text-muted-foreground">Xususiyatlar yo'q</p>
         ) : (
           <div className="space-y-2">
             {f.specs.map((spec, i) => (
               <div key={i} className="grid grid-cols-[1fr_1fr_1fr_1fr_auto] gap-2">
                 {(['key_uz', 'key_ru', 'value_uz', 'value_ru'] as const).map((field) => (
-                  <input key={field} className="h-9 rounded-lg border border-neutral-300 px-2 text-xs outline-none focus:border-brand"
+                  <input key={field} className="h-9 rounded-lg border border-input px-2 text-xs outline-none focus:border-brand"
                     placeholder={field}
                     value={spec[field]}
                     onChange={(e) => set('specs', f.specs.map((s, idx) => idx === i ? { ...s, [field]: e.target.value } : s))} />
                 ))}
                 <button type="button" onClick={() => set('specs', f.specs.filter((_, idx) => idx !== i))}
-                  className="text-neutral-400 hover:text-red-500"><Trash2 className="size-4" /></button>
+                  className="text-muted-foreground hover:text-destructive"><Trash2 className="size-4" /></button>
               </div>
             ))}
           </div>
@@ -251,7 +251,7 @@ export function ProductForm({
       </div>
 
       <div className={card}>
-        <p className="mb-3 text-sm font-semibold text-dark">SEO</p>
+        <p className="mb-3 text-sm font-semibold text-foreground">SEO</p>
         <div className="grid grid-cols-2 gap-3">
           <input className={input} placeholder="SEO title UZ" value={f.seo_title_uz} onChange={(e) => set('seo_title_uz', e.target.value)} />
           <input className={input} placeholder="SEO title RU" value={f.seo_title_ru} onChange={(e) => set('seo_title_ru', e.target.value)} />
@@ -261,11 +261,11 @@ export function ProductForm({
       </div>
 
       <div className="flex items-center justify-end gap-3">
-        <button type="button" onClick={() => router.back()} className="rounded-lg px-4 py-2.5 text-sm font-medium text-neutral-500 hover:text-neutral-800">
+        <button type="button" onClick={() => router.back()} className="rounded-lg px-4 py-2.5 text-sm font-medium text-muted-foreground hover:text-foreground">
           Bekor qilish
         </button>
         <button type="submit" disabled={saving}
-          className="rounded-lg bg-brand px-6 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover disabled:opacity-60">
+          className="rounded-lg bg-brand px-6 py-2.5 text-sm font-semibold text-dark hover:bg-brand-hover disabled:opacity-60">
           {saving ? 'Saqlanmoqda...' : isEdit ? 'Saqlash' : 'Yaratish'}
         </button>
       </div>

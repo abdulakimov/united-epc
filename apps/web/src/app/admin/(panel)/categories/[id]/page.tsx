@@ -24,7 +24,7 @@ export default async function EditCategoryPage({ params }: { params: Promise<{ i
 
   return (
     <div className="space-y-5">
-      <h1 className="text-2xl font-bold text-dark">Kategoriyani tahrirlash</h1>
+      <h1 className="text-2xl font-bold text-foreground">Kategoriyani tahrirlash</h1>
       <CategoryForm initial={initial} parents={parents.map((p) => ({ id: p.id, name: p.name_uz }))} />
     </div>
   )

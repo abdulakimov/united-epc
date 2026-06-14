@@ -19,8 +19,8 @@ export interface BannerFormValues {
   status: 'draft' | 'published' | 'archived'
 }
 
-const input = 'h-10 w-full rounded-lg border border-neutral-300 px-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20'
-const labelCls = 'mb-1 block text-xs font-medium text-neutral-600'
+const input = 'h-10 w-full rounded-lg border border-input px-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20'
+const labelCls = 'mb-1 block text-xs font-medium text-muted-foreground'
 
 export function BannerForm({ initial }: { initial: BannerFormValues }) {
   const router = useRouter()
@@ -54,8 +54,8 @@ export function BannerForm({ initial }: { initial: BannerFormValues }) {
 
   return (
     <form onSubmit={onSubmit} className="max-w-2xl space-y-5">
-      {error && <div className="rounded-lg bg-red-50 px-4 py-2.5 text-sm text-red-600">{error}</div>}
-      <div className="space-y-4 rounded-xl border border-neutral-200 bg-white p-5">
+      {error && <div className="rounded-lg bg-destructive/10 px-4 py-2.5 text-sm text-destructive">{error}</div>}
+      <div className="space-y-4 rounded-xl border border-border bg-card p-5">
         <ImageUploader value={images} folder="unitedepc/banners" multiple={false} label="Banner rasmi"
           onChange={(imgs) => { const img = imgs[0]; setF((p) => ({ ...p, image_public_id: img?.cloudinary_public_id ?? null, image_url: img?.url ?? null })) }} />
         <div className="grid grid-cols-2 gap-3">
@@ -81,8 +81,8 @@ export function BannerForm({ initial }: { initial: BannerFormValues }) {
         </div>
       </div>
       <div className="flex items-center justify-end gap-3">
-        <button type="button" onClick={() => router.back()} className="rounded-lg px-4 py-2.5 text-sm font-medium text-neutral-500 hover:text-neutral-800">Bekor qilish</button>
-        <button type="submit" disabled={saving} className="rounded-lg bg-brand px-6 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover disabled:opacity-60">{saving ? 'Saqlanmoqda...' : isEdit ? 'Saqlash' : 'Yaratish'}</button>
+        <button type="button" onClick={() => router.back()} className="rounded-lg px-4 py-2.5 text-sm font-medium text-muted-foreground hover:text-foreground">Bekor qilish</button>
+        <button type="submit" disabled={saving} className="rounded-lg bg-brand px-6 py-2.5 text-sm font-semibold text-foreground hover:bg-brand-hover disabled:opacity-60">{saving ? 'Saqlanmoqda...' : isEdit ? 'Saqlash' : 'Yaratish'}</button>
       </div>
     </form>
   )

@@ -9,14 +9,16 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
+        // Brand primary — dark text on orange is the accessible pairing (~5.6:1).
         default: "bg-brand text-dark hover:bg-brand-hover",
+        // Neutral variants use semantic tokens so they adapt to light/dark.
         secondary:
-          "border-neutral-200 bg-white text-dark hover:bg-neutral-50 aria-expanded:bg-white aria-expanded:text-dark",
+          "border-border bg-card text-foreground hover:bg-accent aria-expanded:bg-accent",
         ghost:
-          "bg-transparent text-neutral-700 hover:bg-neutral-100 hover:text-dark aria-expanded:bg-neutral-100 aria-expanded:text-dark",
+          "bg-transparent text-muted-foreground hover:bg-accent hover:text-foreground aria-expanded:bg-accent aria-expanded:text-foreground",
         outline:
           "border-brand bg-transparent text-brand hover:bg-brand-light aria-expanded:bg-brand-light aria-expanded:text-brand",
-        destructive: "bg-error text-white hover:bg-error/90",
+        destructive: "bg-destructive text-white hover:bg-destructive/90",
         link: "text-brand underline-offset-4 hover:underline",
       },
       size: {

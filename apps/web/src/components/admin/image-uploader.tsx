@@ -77,12 +77,12 @@ export function ImageUploader({
   return (
     <div>
       <div className="mb-2 flex items-center justify-between">
-        <label className="text-sm font-medium text-neutral-700">{label}</label>
+        <label className="text-sm font-medium text-foreground">{label}</label>
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
           disabled={uploading}
-          className="flex items-center gap-1.5 rounded-lg border border-neutral-300 px-3 py-1.5 text-xs font-medium text-neutral-600 transition-colors hover:border-brand hover:text-brand disabled:opacity-50"
+          className="flex items-center gap-1.5 rounded-lg border border-input px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:border-brand hover:text-brand disabled:opacity-50"
         >
           <Upload className="size-3.5" />
           {uploading ? 'Yuklanmoqda...' : multiple ? "Rasm qo'shish" : 'Rasm yuklash'}
@@ -98,12 +98,12 @@ export function ImageUploader({
         onChange={(e) => handleFiles(e.target.files)}
       />
 
-      {error && <p className="mb-2 text-xs text-red-600">{error}</p>}
+      {error && <p className="mb-2 text-xs text-destructive">{error}</p>}
 
       {value.length === 0 ? (
         <div
           onClick={() => inputRef.current?.click()}
-          className="flex h-28 cursor-pointer items-center justify-center rounded-lg border border-dashed border-neutral-300 text-xs text-neutral-400 hover:border-brand"
+          className="flex h-28 cursor-pointer items-center justify-center rounded-lg border border-dashed border-input text-xs text-muted-foreground hover:border-brand"
         >
           Rasm yuklash uchun bosing
         </div>
@@ -112,8 +112,8 @@ export function ImageUploader({
           {value.map((img, i) => (
             <div
               key={img.cloudinary_public_id}
-              className={`group relative aspect-square overflow-hidden rounded-lg border bg-neutral-50 ${
-                img.is_primary ? 'border-brand ring-1 ring-brand' : 'border-neutral-200'
+              className={`group relative aspect-square overflow-hidden rounded-lg border bg-muted/40 ${
+                img.is_primary ? 'border-brand ring-1 ring-brand' : 'border-border'
               }`}
             >
               <CldImage publicId={img.cloudinary_public_id} alt="" fill sizes="120px" className="object-contain p-1" />
@@ -123,7 +123,7 @@ export function ImageUploader({
                     type="button"
                     onClick={() => setPrimary(i)}
                     title="Asosiy rasm"
-                    className="rounded bg-white/90 p-1 text-neutral-600 hover:text-brand"
+                    className="rounded bg-card/90 p-1 text-muted-foreground hover:text-brand"
                   >
                     <Star className={`size-3 ${img.is_primary ? 'fill-brand text-brand' : ''}`} />
                   </button>
@@ -132,7 +132,7 @@ export function ImageUploader({
                   type="button"
                   onClick={() => remove(i)}
                   title="O'chirish"
-                  className="rounded bg-white/90 p-1 text-neutral-600 hover:text-red-600"
+                  className="rounded bg-card/90 p-1 text-muted-foreground hover:text-destructive"
                 >
                   <X className="size-3" />
                 </button>

@@ -9,7 +9,7 @@ const EMPTY: BrandFormValues = {
 export default function NewBrandPage() {
   return (
     <div className="space-y-5">
-      <h1 className="text-2xl font-bold text-dark">Yangi brend</h1>
+      <h1 className="text-2xl font-bold text-foreground">Yangi brend</h1>
       <BrandForm initial={EMPTY} />
     </div>
   )

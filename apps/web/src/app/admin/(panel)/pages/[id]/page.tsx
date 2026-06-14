@@ -17,7 +17,7 @@ export default async function EditPagePage({ params }: { params: Promise<{ id: s
   }
   return (
     <div className="space-y-5">
-      <h1 className="text-2xl font-bold text-dark">Sahifani tahrirlash</h1>
+      <h1 className="text-2xl font-bold text-foreground">Sahifani tahrirlash</h1>
       <PageForm initial={initial} />
     </div>
   )

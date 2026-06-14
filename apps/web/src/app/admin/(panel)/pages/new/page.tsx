@@ -8,7 +8,7 @@ const EMPTY: PageFormValues = {
 export default function NewPagePage() {
   return (
     <div className="space-y-5">
-      <h1 className="text-2xl font-bold text-dark">Yangi sahifa</h1>
+      <h1 className="text-2xl font-bold text-foreground">Yangi sahifa</h1>
       <PageForm initial={EMPTY} />
     </div>
   )

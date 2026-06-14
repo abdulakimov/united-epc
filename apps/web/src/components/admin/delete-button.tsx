@@ -33,7 +33,7 @@ export function DeleteButton({
       onClick={onDelete}
       disabled={busy}
       title="O'chirish"
-      className="rounded p-1.5 text-neutral-400 transition-colors hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
+      className="rounded p-1.5 text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive disabled:opacity-50"
     >
       <Trash2 className="size-4" />
     </button>

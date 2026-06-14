@@ -81,10 +81,10 @@ export function ImportWizard({ categories, brands }: { categories: Option[]; bra
   }
 
   return (
-    <div className="max-w-2xl rounded-xl border border-neutral-200 bg-white p-6">
+    <div className="max-w-2xl rounded-xl border border-border bg-card p-6">
       <form onSubmit={extract} className="space-y-4">
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-neutral-700">Mahsulot sahifasi URL</label>
+          <label className="mb-1.5 block text-sm font-medium text-foreground">Mahsulot sahifasi URL</label>
           <div className="flex gap-3">
             <input
               type="url"
@@ -93,9 +93,9 @@ export function ImportWizard({ categories, brands }: { categories: Option[]; bra
               placeholder="https://example.com/product/..."
               required
               disabled={loading}
-              className="h-11 flex-1 rounded-lg border border-neutral-300 px-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
+              className="h-11 flex-1 rounded-lg border border-input px-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
             />
-            <button type="submit" disabled={loading} className="flex items-center gap-1.5 rounded-lg bg-brand px-5 text-sm font-semibold text-white hover:bg-brand-hover disabled:opacity-60">
+            <button type="submit" disabled={loading} className="flex items-center gap-1.5 rounded-lg bg-brand px-5 text-sm font-semibold text-dark hover:bg-brand-hover disabled:opacity-60">
               {loading ? (
                 <>
                   <span className="size-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
@@ -106,9 +106,9 @@ export function ImportWizard({ categories, brands }: { categories: Option[]; bra
               )}
             </button>
           </div>
-          <p className="mt-1.5 text-xs text-neutral-400">Jina.ai + GPT-4o — rasmlar Cloudinary'ga yuklanadi, 20–40s</p>
+          <p className="mt-1.5 text-xs text-muted-foreground">Jina.ai + GPT-4o — rasmlar Cloudinary'ga yuklanadi, 20–40s</p>
         </div>
-        {error && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">{error}</p>}
+        {error && <p className="rounded-lg bg-destructive/10 px-3 py-2 text-sm text-destructive">{error}</p>}
       </form>
     </div>
   )

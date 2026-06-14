@@ -13,7 +13,7 @@ export default async function NewCategoryPage() {
   const parents = await db.categories.findMany({ orderBy: { name_uz: 'asc' }, select: { id: true, name_uz: true } })
   return (
     <div className="space-y-5">
-      <h1 className="text-2xl font-bold text-dark">Yangi kategoriya</h1>
+      <h1 className="text-2xl font-bold text-foreground">Yangi kategoriya</h1>
       <CategoryForm initial={EMPTY} parents={parents.map((p) => ({ id: p.id, name: p.name_uz }))} />
     </div>
   )

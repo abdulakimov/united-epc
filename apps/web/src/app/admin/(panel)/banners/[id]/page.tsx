@@ -19,7 +19,7 @@ export default async function EditBannerPage({ params }: { params: Promise<{ id:
   }
   return (
     <div className="space-y-5">
-      <h1 className="text-2xl font-bold text-dark">Bannerni tahrirlash</h1>
+      <h1 className="text-2xl font-bold text-foreground">Bannerni tahrirlash</h1>
       <BannerForm initial={initial} />
     </div>
   )

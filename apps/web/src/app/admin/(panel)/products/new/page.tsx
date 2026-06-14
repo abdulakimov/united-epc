@@ -15,7 +15,7 @@ export default async function NewProductPage() {
   const { categories, brands } = await getFormOptions()
   return (
     <div className="space-y-5">
-      <h1 className="text-2xl font-bold text-dark">Yangi mahsulot</h1>
+      <h1 className="text-2xl font-bold text-foreground">Yangi mahsulot</h1>
       <ProductForm initial={EMPTY} categories={categories} brands={brands} />
     </div>
   )

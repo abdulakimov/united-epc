@@ -21,7 +21,7 @@ export default async function EditBrandPage({ params }: { params: Promise<{ id: 
 
   return (
     <div className="space-y-5">
-      <h1 className="text-2xl font-bold text-dark">Brendni tahrirlash</h1>
+      <h1 className="text-2xl font-bold text-foreground">Brendni tahrirlash</h1>
       <BrandForm initial={initial} />
     </div>
   )

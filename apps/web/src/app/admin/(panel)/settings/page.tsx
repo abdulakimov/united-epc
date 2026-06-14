@@ -14,7 +14,7 @@ export default async function AdminSettingsPage() {
   }
   return (
     <div className="space-y-5">
-      <h1 className="text-2xl font-bold text-dark">Sozlamalar</h1>
+      <h1 className="text-2xl font-bold text-foreground">Sozlamalar</h1>
       <SettingsForm initial={initial} />
     </div>
   )

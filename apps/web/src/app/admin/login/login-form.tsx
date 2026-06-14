@@ -45,47 +45,47 @@ export function LoginForm() {
 
   return (
     <div className="flex min-h-screen items-center justify-center px-4">
-      <div className="w-full max-w-sm rounded-2xl border border-neutral-200 bg-white p-8 shadow-sm">
+      <div className="w-full max-w-sm rounded-2xl border border-border bg-card p-8 shadow-sm">
         <div className="mb-6 text-center">
-          <p className="font-display text-2xl font-bold tracking-tight text-dark">
+          <p className="font-display text-2xl font-bold tracking-tight text-foreground">
             UNITED <span className="text-brand">EPC</span>
           </p>
-          <p className="mt-1 text-sm text-neutral-500">Admin panel</p>
+          <p className="mt-1 text-sm text-muted-foreground">Admin panel</p>
         </div>
 
         <form onSubmit={onSubmit} className="space-y-4">
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-neutral-700">Email</label>
+            <label className="mb-1.5 block text-sm font-medium text-foreground">Email</label>
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
               autoFocus
-              className="h-11 w-full rounded-lg border border-neutral-300 px-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
+              className="h-11 w-full rounded-lg border border-input px-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
               placeholder="admin@unitedepc.uz"
             />
           </div>
           <div>
-            <label className="mb-1.5 block text-sm font-medium text-neutral-700">Parol</label>
+            <label className="mb-1.5 block text-sm font-medium text-foreground">Parol</label>
             <input
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
-              className="h-11 w-full rounded-lg border border-neutral-300 px-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
+              className="h-11 w-full rounded-lg border border-input px-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
               placeholder="••••••••"
             />
           </div>
 
           {error && (
-            <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-600">{error}</p>
+            <p className="rounded-lg bg-destructive/10 px-3 py-2 text-sm text-destructive">{error}</p>
           )}
 
           <button
             type="submit"
             disabled={loading}
-            className="h-11 w-full rounded-lg bg-brand text-sm font-semibold text-white transition-colors hover:bg-brand-hover disabled:opacity-60"
+            className="h-11 w-full rounded-lg bg-brand text-sm font-semibold text-dark transition-colors hover:bg-brand-hover disabled:opacity-60"
           >
             {loading ? 'Kirilmoqda...' : 'Kirish'}
           </button>

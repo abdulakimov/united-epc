@@ -32,9 +32,9 @@ export default async function AdminInquiriesPage({
   return (
     <div className="space-y-5">
       <div className="flex items-center justify-between">
-        <div><h1 className="text-2xl font-bold text-dark">So'rovlar</h1><p className="mt-0.5 text-sm text-neutral-500">{total} ta</p></div>
+        <div><h1 className="text-2xl font-bold text-foreground">So'rovlar</h1><p className="mt-0.5 text-sm text-muted-foreground">{total} ta</p></div>
         <form action="/admin/inquiries">
-          <select name="status" defaultValue={status} className="h-9 rounded-lg border border-neutral-300 px-3 text-sm outline-none focus:border-brand">
+          <select name="status" defaultValue={status} className="h-9 rounded-lg border border-input px-3 text-sm outline-none focus:border-brand">
             <option value="">Barchasi</option>
             <option value="new">Yangi</option>
             <option value="contacted">Bog'lanildi</option>
@@ -45,10 +45,10 @@ export default async function AdminInquiriesPage({
         </form>
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-neutral-200 bg-white">
-        {items.length === 0 ? <p className="py-12 text-center text-sm text-neutral-400">So'rov yo'q</p> : (
+      <div className="overflow-hidden rounded-xl border border-border bg-card">
+        {items.length === 0 ? <p className="py-12 text-center text-sm text-muted-foreground">So'rov yo'q</p> : (
           <table className="w-full text-sm">
-            <thead className="border-b border-neutral-200 bg-neutral-50 text-left text-xs uppercase text-neutral-500">
+            <thead className="border-b border-border bg-muted/40 text-left text-xs uppercase text-muted-foreground">
               <tr>
                 <th className="px-4 py-2.5 font-medium">Mijoz</th>
                 <th className="px-4 py-2.5 font-medium">Aloqa</th>
@@ -61,22 +61,22 @@ export default async function AdminInquiriesPage({
             </thead>
             <tbody>
               {items.map((inq) => (
-                <tr key={inq.id} className="border-b border-neutral-100 align-top last:border-0 hover:bg-neutral-50">
+                <tr key={inq.id} className="border-b border-border align-top last:border-0 hover:bg-accent">
                   <td className="px-4 py-3">
-                    <p className="font-medium text-neutral-800">{inq.name}</p>
-                    {inq.company && <p className="text-xs text-neutral-400">{inq.company}</p>}
+                    <p className="font-medium text-foreground">{inq.name}</p>
+                    {inq.company && <p className="text-xs text-muted-foreground">{inq.company}</p>}
                   </td>
-                  <td className="px-4 py-3 text-neutral-600">
+                  <td className="px-4 py-3 text-muted-foreground">
                     <p>{inq.phone}</p>
-                    {inq.email && <p className="text-xs text-neutral-400">{inq.email}</p>}
+                    {inq.email && <p className="text-xs text-muted-foreground">{inq.email}</p>}
                   </td>
-                  <td className="max-w-xs px-4 py-3 text-xs text-neutral-500">
+                  <td className="max-w-xs px-4 py-3 text-xs text-muted-foreground">
                     {inq.message ? <span className="line-clamp-3">{inq.message}</span> : '—'}
-                    {inq.quantity && <span className="mt-1 block text-neutral-400">Soni: {inq.quantity}</span>}
+                    {inq.quantity && <span className="mt-1 block text-muted-foreground">Soni: {inq.quantity}</span>}
                   </td>
-                  <td className="px-4 py-3 text-xs text-neutral-500">{inq.products?.name_uz ?? (inq.source ?? '—')}</td>
+                  <td className="px-4 py-3 text-xs text-muted-foreground">{inq.products?.name_uz ?? (inq.source ?? '—')}</td>
                   <td className="px-4 py-3"><InquiryStatusSelect id={inq.id} status={inq.status} /></td>
-                  <td className="px-4 py-3 text-xs text-neutral-400">{inq.date_created ? new Date(inq.date_created).toLocaleDateString('uz') : ''}</td>
+                  <td className="px-4 py-3 text-xs text-muted-foreground">{inq.date_created ? new Date(inq.date_created).toLocaleDateString('uz') : ''}</td>
                   <td className="px-4 py-3"><DeleteButton url={`/api/admin/inquiries?id=${inq.id}`} confirmText="So'rov o'chirilsinmi?" /></td>
                 </tr>
               ))}

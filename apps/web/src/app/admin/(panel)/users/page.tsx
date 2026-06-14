@@ -12,7 +12,7 @@ export default async function AdminUsersPage() {
 
   return (
     <div className="space-y-5">
-      <h1 className="text-2xl font-bold text-dark">Foydalanuvchilar</h1>
+      <h1 className="text-2xl font-bold text-foreground">Foydalanuvchilar</h1>
       <UsersManager
         users={users.map((u) => ({ ...u, created_at: u.created_at.toISOString() }))}
         currentEmail={session?.email ?? ''}

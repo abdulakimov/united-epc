@@ -55,7 +55,7 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
 
   return (
     <div className="space-y-5">
-      <h1 className="text-2xl font-bold text-dark">Mahsulotni tahrirlash</h1>
+      <h1 className="text-2xl font-bold text-foreground">Mahsulotni tahrirlash</h1>
       <ProductForm initial={initial} categories={options.categories} brands={options.brands} />
     </div>
   )

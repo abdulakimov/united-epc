@@ -34,7 +34,7 @@ export function InquiryStatusSelect({ id, status }: { id: string; status: string
       value={value}
       disabled={busy}
       onChange={(e) => onChange(e.target.value)}
-      className="h-8 rounded-lg border border-neutral-300 px-2 text-xs outline-none focus:border-brand disabled:opacity-50"
+      className="h-8 rounded-lg border border-input px-2 text-xs outline-none focus:border-brand disabled:opacity-50"
     >
       {STATUSES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
     </select>
