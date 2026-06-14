@@ -18,6 +18,7 @@ import {
 import { DataTable } from '@/components/admin/ui/data-table'
 import { EmptyState } from '@/components/admin/ui/empty-state'
 import { ConfirmDialog } from '@/components/admin/ui/confirm-dialog'
+import { StatusFilter } from '@/components/admin/ui/status-filter'
 import { deleteInquiry, setInquiryStatus } from '@/lib/actions/inquiries'
 
 export interface InquiryRow {
@@ -217,18 +218,18 @@ export function InquiriesTable({ data }: { data: InquiryRow[] }) {
       getRowId={(r) => r.id}
       searchPlaceholder="Mijoz, telefon…"
       toolbar={
-        <select
+        <StatusFilter
           value={status}
-          onChange={(e) => void setStatus(e.target.value || null)}
-          className="h-9 rounded-lg border border-input bg-transparent px-2.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
-        >
-          <option value="">Barchasi</option>
-          <option value="new">Yangi</option>
-          <option value="contacted">Bog'lanildi</option>
-          <option value="quoted">Narx berildi</option>
-          <option value="closed">Yopildi</option>
-          <option value="spam">Spam</option>
-        </select>
+          onChange={(v) => void setStatus(v || null)}
+          allLabel="Barchasi"
+          options={[
+            { value: 'new', label: 'Yangi' },
+            { value: 'contacted', label: "Bog'lanildi" },
+            { value: 'quoted', label: 'Narx berildi' },
+            { value: 'closed', label: 'Yopildi' },
+            { value: 'spam', label: 'Spam' },
+          ]}
+        />
       }
       emptyState={
         <EmptyState

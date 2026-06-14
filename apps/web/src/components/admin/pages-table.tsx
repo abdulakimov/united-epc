@@ -18,6 +18,7 @@ import {
 import { DataTable } from '@/components/admin/ui/data-table'
 import { EmptyState } from '@/components/admin/ui/empty-state'
 import { ConfirmDialog } from '@/components/admin/ui/confirm-dialog'
+import { StatusFilter } from '@/components/admin/ui/status-filter'
 import { deletePage, setPageStatus } from '@/lib/actions/pages'
 
 export interface PageRow {
@@ -178,16 +179,15 @@ export function PagesTable({ data }: { data: PageRow[] }) {
       searchPlaceholder="Sarlavha yoki slug..."
       onRowClick={(r) => router.push(`/admin/pages/${r.id}`)}
       toolbar={
-        <select
+        <StatusFilter
           value={status}
-          onChange={(e) => void setStatus(e.target.value || null)}
-          className="h-9 rounded-lg border border-input bg-transparent px-2.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
-        >
-          <option value="">Barcha status</option>
-          <option value="published">Chop etilgan</option>
-          <option value="draft">Qoralama</option>
-          <option value="archived">Arxiv</option>
-        </select>
+          onChange={(v) => void setStatus(v || null)}
+          options={[
+            { value: 'published', label: 'Chop etilgan' },
+            { value: 'draft', label: 'Qoralama' },
+            { value: 'archived', label: 'Arxiv' },
+          ]}
+        />
       }
       emptyState={
         <EmptyState
