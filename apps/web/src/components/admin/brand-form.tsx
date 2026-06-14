@@ -3,6 +3,8 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { ImageUploader, type UploadedImg } from '@/components/admin/image-uploader'
+import { Combobox } from '@/components/admin/ui/combobox'
+import { Checkbox } from '@/components/ui/checkbox'
 
 export interface BrandFormValues {
   id?: string
@@ -107,18 +109,24 @@ export function BrandForm({ initial }: { initial: BrandFormValues }) {
         <div className="grid grid-cols-3 gap-3">
           <div>
             <label className={labelCls}>Status</label>
-            <select className={input} value={f.status} onChange={(e) => set('status', e.target.value as BrandFormValues['status'])}>
-              <option value="published">Published</option>
-              <option value="draft">Draft</option>
-              <option value="archived">Archived</option>
-            </select>
+            <Combobox
+              value={f.status}
+              onChange={(v) => set('status', v as BrandFormValues['status'])}
+              searchable={false}
+              allowClear={false}
+              options={[
+                { value: 'draft', label: 'Qoralama' },
+                { value: 'published', label: 'Chop etilgan' },
+                { value: 'archived', label: 'Arxiv' },
+              ]}
+            />
           </div>
           <div>
             <label className={labelCls}>Tartib</label>
             <input className={input} type="number" value={f.sort} onChange={(e) => set('sort', e.target.value)} />
           </div>
           <label className="mt-6 flex items-center gap-2 text-sm text-foreground">
-            <input type="checkbox" checked={f.show_in_menu} onChange={(e) => set('show_in_menu', e.target.checked)} /> Menyuda ko'rsatish
+            <Checkbox checked={f.show_in_menu} onCheckedChange={(v) => set('show_in_menu', v === true)} /> Menyuda ko'rsatish
           </label>
         </div>
         <ImageUploader

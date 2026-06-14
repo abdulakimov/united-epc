@@ -7,6 +7,7 @@ import { ImageUploader, type UploadedImg } from '@/components/admin/image-upload
 import { Trash2, Plus } from 'lucide-react'
 import { createProduct, updateProduct } from '@/lib/actions/products'
 import { Combobox } from '@/components/admin/ui/combobox'
+import { Checkbox } from '@/components/ui/checkbox'
 
 export interface ProductFormValues {
   id?: string
@@ -207,13 +208,13 @@ export function ProductForm({
           </div>
           <div className="flex flex-col gap-2 pt-1">
             <label className="flex items-center gap-2 text-sm text-foreground">
-              <input type="checkbox" checked={f.in_stock} onChange={(e) => set('in_stock', e.target.checked)} /> Mavjud (in stock)
+              <Checkbox checked={f.in_stock} onCheckedChange={(v) => set('in_stock', v === true)} /> Mavjud (in stock)
             </label>
             <label className="flex items-center gap-2 text-sm text-foreground">
-              <input type="checkbox" checked={f.is_featured} onChange={(e) => set('is_featured', e.target.checked)} /> Tavsiya etilgan
+              <Checkbox checked={f.is_featured} onCheckedChange={(v) => set('is_featured', v === true)} /> Tavsiya etilgan
             </label>
             <label className="flex items-center gap-2 text-sm text-foreground">
-              <input type="checkbox" checked={f.price_on_request} onChange={(e) => set('price_on_request', e.target.checked)} /> Narx so'rov asosida
+              <Checkbox checked={f.price_on_request} onCheckedChange={(v) => set('price_on_request', v === true)} /> Narx so'rov asosida
             </label>
           </div>
           {!f.price_on_request && (

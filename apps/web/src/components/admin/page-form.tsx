@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { Combobox } from '@/components/admin/ui/combobox'
 
 export interface PageFormValues {
   id?: string
@@ -54,9 +55,17 @@ export function PageForm({ initial }: { initial: PageFormValues }) {
         <div className="grid grid-cols-3 gap-3">
           <div className="col-span-2"><label className={labelCls}>Slug *</label><input className={input} value={f.slug} onChange={(e) => set('slug', e.target.value)} required placeholder="about" /></div>
           <div><label className={labelCls}>Status</label>
-            <select className={input} value={f.status} onChange={(e) => set('status', e.target.value as PageFormValues['status'])}>
-              <option value="published">Published</option><option value="draft">Draft</option><option value="archived">Archived</option>
-            </select>
+            <Combobox
+              value={f.status}
+              onChange={(v) => set('status', v as PageFormValues['status'])}
+              searchable={false}
+              allowClear={false}
+              options={[
+                { value: 'draft', label: 'Qoralama' },
+                { value: 'published', label: 'Chop etilgan' },
+                { value: 'archived', label: 'Arxiv' },
+              ]}
+            />
           </div>
         </div>
         <div className="grid grid-cols-2 gap-3">

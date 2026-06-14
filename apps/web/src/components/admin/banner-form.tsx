@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { ImageUploader, type UploadedImg } from '@/components/admin/image-uploader'
+import { Combobox } from '@/components/admin/ui/combobox'
 
 export interface BannerFormValues {
   id?: string
@@ -74,9 +75,7 @@ export function BannerForm({ initial }: { initial: BannerFormValues }) {
           <div className="col-span-1"><label className={labelCls}>Havola (link)</label><input className={input} value={f.link} onChange={(e) => set('link', e.target.value)} placeholder="/catalog" /></div>
           <div><label className={labelCls}>Tartib</label><input className={input} type="number" value={f.sort} onChange={(e) => set('sort', e.target.value)} /></div>
           <div><label className={labelCls}>Status</label>
-            <select className={input} value={f.status} onChange={(e) => set('status', e.target.value as BannerFormValues['status'])}>
-              <option value="published">Published</option><option value="draft">Draft</option><option value="archived">Archived</option>
-            </select>
+            <Combobox value={f.status} onChange={(v) => set('status', v as BannerFormValues['status'])} searchable={false} allowClear={false} options={[{ value: 'published', label: 'Chop etilgan' }, { value: 'draft', label: 'Qoralama' }, { value: 'archived', label: 'Arxiv' }]} />
           </div>
         </div>
       </div>
