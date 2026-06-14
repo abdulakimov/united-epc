@@ -1,10 +1,21 @@
-import { readFileSync } from 'fs'
+import { readFileSync, existsSync } from 'fs'
 import { join } from 'path'
 import { NextRequest, NextResponse } from 'next/server'
-import { PDFDocument, rgb, StandardFonts } from 'pdf-lib'
+import { PDFDocument, rgb, StandardFonts, type PDFFont } from 'pdf-lib'
+import fontkit from '@pdf-lib/fontkit'
 import { getProducts } from '@/lib/products'
 import { getCategories } from '@/lib/catalog'
 import { lf } from '@/lib/locale'
+
+/** Resolve a bundled public asset across run contexts (VPS cwd=/opt/united-epc, dev cwd=apps/web). */
+function assetPath(...parts: string[]): string | null {
+  const candidates = [
+    join(process.cwd(), 'apps', 'web', 'public', ...parts),
+    join(process.cwd(), 'public', ...parts),
+  ]
+  for (const c of candidates) if (existsSync(c)) return c
+  return null
+}
 
 const BRAND = rgb(0.961, 0.620, 0.043) // #F59E0B
 const DARK  = rgb(0.102, 0.102, 0.102)  // #1a1a1a
@@ -43,15 +54,32 @@ export async function GET(req: NextRequest) {
 
   // ----- build PDF -----
   const pdfDoc = await PDFDocument.create()
-  const fontRegular = await pdfDoc.embedFont(StandardFonts.Helvetica)
-  const fontBold    = await pdfDoc.embedFont(StandardFonts.HelveticaBold)
+  pdfDoc.registerFontkit(fontkit)
+
+  // Unicode font (Cyrillic + Latin + Uzbek). The catalog has Russian product
+  // names, which StandardFonts (WinAnsi) cannot encode — embed DejaVu Sans.
+  // Fall back to Helvetica + ASCII sanitization if the font files are missing.
+  let fontRegular: PDFFont
+  let fontBold: PDFFont
+  let unicodeFont = false
+  const regPath = assetPath('fonts', 'DejaVuSans.ttf')
+  const boldPath = assetPath('fonts', 'DejaVuSans-Bold.ttf')
+  if (regPath && boldPath) {
+    fontRegular = await pdfDoc.embedFont(readFileSync(regPath), { subset: true })
+    fontBold = await pdfDoc.embedFont(readFileSync(boldPath), { subset: true })
+    unicodeFont = true
+  } else {
+    fontRegular = await pdfDoc.embedFont(StandardFonts.Helvetica)
+    fontBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold)
+  }
+  // When falling back to Helvetica, strip glyphs it cannot encode so drawText never throws.
+  const enc = (s: string): string => (unicodeFont ? s : s.replace(/[^\x00-\xFF]/g, '?'))
 
   // Embed logo (use pre-resized 300x109 version to keep PDF small)
   let logoImage: Awaited<ReturnType<typeof pdfDoc.embedPng>> | null = null
   try {
-    const logoPath = join(process.cwd(), 'public', 'logo-pdf.png')
-    const logoBytes = readFileSync(logoPath)
-    logoImage = await pdfDoc.embedPng(logoBytes)
+    const logoPath = assetPath('logo-pdf.png')
+    if (logoPath) logoImage = await pdfDoc.embedPng(readFileSync(logoPath))
   } catch {
     // fallback: draw text if logo not found
   }
@@ -79,9 +107,9 @@ export async function GET(req: NextRequest) {
   }
 
   function drawText(text: string, x: number, yPos: number, opts?: {
-    font?: typeof fontBold, size?: number, color?: ReturnType<typeof rgb>
+    font?: PDFFont, size?: number, color?: ReturnType<typeof rgb>
   }) {
-    curPage.drawText(text, {
+    curPage.drawText(enc(text), {
       x, y: yPos,
       font: opts?.font ?? fontRegular,
       size: opts?.size ?? 8,
