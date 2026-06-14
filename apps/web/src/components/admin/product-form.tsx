@@ -2,8 +2,10 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
+import { toast } from 'sonner'
 import { ImageUploader, type UploadedImg } from '@/components/admin/image-uploader'
 import { Trash2, Plus } from 'lucide-react'
+import { createProduct, updateProduct } from '@/lib/actions/products'
 
 export interface ProductFormValues {
   id?: string
@@ -102,17 +104,13 @@ export function ProductForm({
     }
 
     try {
-      const res = await fetch('/api/admin/products', {
-        method: isEdit ? 'PATCH' : 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      })
-      const data = (await res.json()) as { error?: string; code?: string }
+      const res = isEdit ? await updateProduct(f.id as string, payload) : await createProduct(payload)
       if (!res.ok) {
-        setError(data.code === 'SLUG_CONFLICT' ? 'Bu slug band, boshqa kiriting' : data.error ?? 'Xatolik')
+        setError(res.code === 'SLUG_CONFLICT' ? 'Bu slug band, boshqa kiriting' : res.error)
         setSaving(false)
         return
       }
+      toast.success(isEdit ? 'Saqlandi' : 'Mahsulot yaratildi')
       router.push('/admin/products')
       router.refresh()
     } catch {
