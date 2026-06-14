@@ -45,7 +45,7 @@ export function UsersManager({ users, currentEmail }: { users: User[]; currentEm
   return (
     <div className="space-y-4">
       <div className="flex justify-end">
-        <button onClick={() => setOpen((o) => !o)} className="flex items-center gap-1.5 rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-dark hover:bg-brand-hover">
+        <button onClick={() => setOpen((o) => !o)} className="flex items-center gap-1.5 rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover">
           <Plus className="size-4" /> Yangi foydalanuvchi
         </button>
       </div>
@@ -59,7 +59,7 @@ export function UsersManager({ users, currentEmail }: { users: User[]; currentEm
             <input className={input} type="password" placeholder="Parol * (6+)" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={6} />
           </div>
           <div className="flex justify-end">
-            <button type="submit" disabled={busy} className="rounded-lg bg-brand px-5 py-2 text-sm font-semibold text-dark hover:bg-brand-hover disabled:opacity-60">{busy ? 'Yaratilmoqda...' : 'Yaratish'}</button>
+            <button type="submit" disabled={busy} className="rounded-lg bg-brand px-5 py-2 text-sm font-semibold text-white hover:bg-brand-hover disabled:opacity-60">{busy ? 'Yaratilmoqda...' : 'Yaratish'}</button>
           </div>
         </form>
       )}

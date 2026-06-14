@@ -95,7 +95,7 @@ export function ImportWizard({ categories, brands }: { categories: Option[]; bra
               disabled={loading}
               className="h-11 flex-1 rounded-lg border border-input px-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
             />
-            <button type="submit" disabled={loading} className="flex items-center gap-1.5 rounded-lg bg-brand px-5 text-sm font-semibold text-dark hover:bg-brand-hover disabled:opacity-60">
+            <button type="submit" disabled={loading} className="flex items-center gap-1.5 rounded-lg bg-brand px-5 text-sm font-semibold text-white hover:bg-brand-hover disabled:opacity-60">
               {loading ? (
                 <>
                   <span className="size-4 animate-spin rounded-full border-2 border-white border-t-transparent" />

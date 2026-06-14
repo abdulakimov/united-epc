@@ -140,7 +140,7 @@ export function AdminShell({ children, userName, userEmail, role, inquiriesCount
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon" aria-label="Hisob">
-                  <span className="flex size-7 items-center justify-center rounded-full bg-brand text-xs font-bold text-dark">
+                  <span className="flex size-7 items-center justify-center rounded-full bg-brand text-xs font-bold text-white">
                     {initials(userName || userEmail)}
                   </span>
                 </Button>

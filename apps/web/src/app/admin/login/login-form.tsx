@@ -85,7 +85,7 @@ export function LoginForm() {
           <button
             type="submit"
             disabled={loading}
-            className="h-11 w-full rounded-lg bg-brand text-sm font-semibold text-dark transition-colors hover:bg-brand-hover disabled:opacity-60"
+            className="h-11 w-full rounded-lg bg-brand text-sm font-semibold text-white transition-colors hover:bg-brand-hover disabled:opacity-60"
           >
             {loading ? 'Kirilmoqda...' : 'Kirish'}
           </button>

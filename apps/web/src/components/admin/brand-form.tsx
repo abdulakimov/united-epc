@@ -131,7 +131,7 @@ export function BrandForm({ initial }: { initial: BrandFormValues }) {
       </div>
       <div className="flex items-center justify-end gap-3">
         <button type="button" onClick={() => router.back()} className="rounded-lg px-4 py-2.5 text-sm font-medium text-muted-foreground hover:text-foreground">Bekor qilish</button>
-        <button type="submit" disabled={saving} className="rounded-lg bg-brand px-6 py-2.5 text-sm font-semibold text-dark hover:bg-brand-hover disabled:opacity-60">
+        <button type="submit" disabled={saving} className="rounded-lg bg-brand px-6 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover disabled:opacity-60">
           {saving ? 'Saqlanmoqda...' : isEdit ? 'Saqlash' : 'Yaratish'}
         </button>
       </div>

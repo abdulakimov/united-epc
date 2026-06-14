@@ -10,7 +10,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         // Brand primary — dark text on orange is the accessible pairing (~5.6:1).
-        default: "bg-brand text-dark hover:bg-brand-hover",
+        default: "bg-brand text-white hover:bg-brand-hover",
         // Neutral variants use semantic tokens so they adapt to light/dark.
         secondary:
           "border-border bg-card text-foreground hover:bg-accent aria-expanded:bg-accent",

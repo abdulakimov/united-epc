@@ -265,7 +265,7 @@ export function ProductForm({
           Bekor qilish
         </button>
         <button type="submit" disabled={saving}
-          className="rounded-lg bg-brand px-6 py-2.5 text-sm font-semibold text-dark hover:bg-brand-hover disabled:opacity-60">
+          className="rounded-lg bg-brand px-6 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover disabled:opacity-60">
           {saving ? 'Saqlanmoqda...' : isEdit ? 'Saqlash' : 'Yaratish'}
         </button>
       </div>

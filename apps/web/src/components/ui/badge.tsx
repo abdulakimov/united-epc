@@ -11,7 +11,7 @@ const badgeVariants = cva(
       variant: {
         default: "bg-muted text-foreground",
         outline: "border-border bg-transparent text-foreground",
-        brand: "bg-brand text-dark",
+        brand: "bg-brand text-white",
         success: "bg-success text-white",
         warning: "bg-warning text-white",
         error: "bg-error text-white",

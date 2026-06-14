@@ -21,7 +21,7 @@ export function AppSidebar({ role, inquiriesCount = 0, collapsed = false, onNavi
       {/* Brand */}
       <div className={cn('flex h-14 shrink-0 items-center border-b border-border', collapsed ? 'justify-center px-0' : 'px-4')}>
         <Link href="/admin" onClick={() => onNavigate?.()} className="flex items-center gap-2">
-          <span className="flex size-7 items-center justify-center rounded-md bg-brand text-sm font-black text-dark">U</span>
+          <span className="flex size-7 items-center justify-center rounded-md bg-brand text-sm font-black text-white">U</span>
           {!collapsed && (
             <span className="font-display text-base font-bold tracking-tight text-foreground">
               UNITED <span className="text-brand">EPC</span>
@@ -64,7 +64,7 @@ export function AppSidebar({ role, inquiriesCount = 0, collapsed = false, onNavi
                     {badge != null && (
                       <span
                         className={cn(
-                          'flex h-5 min-w-5 items-center justify-center rounded-full bg-brand px-1.5 text-[11px] font-bold text-dark',
+                          'flex h-5 min-w-5 items-center justify-center rounded-full bg-brand px-1.5 text-[11px] font-bold text-white',
                           collapsed && 'absolute top-1 right-1 h-4 min-w-4 px-1 text-[9px]',
                         )}
                       >
