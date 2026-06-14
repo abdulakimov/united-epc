@@ -50,16 +50,21 @@ const STATUS_META: Record<string, { label: string; variant: React.ComponentProps
 function StatusCell({ row }: { row: InquiryRow }) {
   const router = useRouter()
   const [pending, start] = React.useTransition()
-  const meta = STATUS_META[row.status] ?? { label: row.status, variant: 'default' as const }
+  const [status, setStatus] = React.useState(row.status)
+  React.useEffect(() => setStatus(row.status), [row.status])
+  const meta = STATUS_META[status] ?? { label: status, variant: 'default' as const }
 
-  function change(status: InquiryStatus) {
-    if (status === row.status) return
+  function change(next: InquiryStatus) {
+    if (next === status) return
+    const prev = status
+    setStatus(next)
     start(async () => {
-      const res = await setInquiryStatus(row.id, status)
+      const res = await setInquiryStatus(row.id, next)
       if (res.ok) {
-        toast.success(`Status: ${STATUS_META[status]?.label}`)
+        toast.success(`Status: ${STATUS_META[next]?.label}`)
         router.refresh()
       } else {
+        setStatus(prev)
         toast.error(res.error)
       }
     })

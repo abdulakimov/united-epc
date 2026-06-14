@@ -24,9 +24,11 @@ import { StatusFilter } from '@/components/admin/ui/status-filter'
 import {
   deleteProduct,
   setProductStatus,
+  setProductFeatured,
   bulkDeleteProducts,
   bulkSetProductStatus,
 } from '@/lib/actions/products'
+import { cn } from '@/lib/utils'
 
 export interface ProductRow {
   id: string
@@ -60,16 +62,22 @@ function fmtPrice(row: ProductRow): string {
 function StatusCell({ row }: { row: ProductRow }) {
   const router = useRouter()
   const [pending, start] = React.useTransition()
-  const meta = STATUS_META[row.status] ?? { label: row.status, variant: 'default' as const }
+  // Optimistic: show the chosen status instantly, revert on error.
+  const [status, setStatus] = React.useState(row.status)
+  React.useEffect(() => setStatus(row.status), [row.status])
+  const meta = STATUS_META[status] ?? { label: status, variant: 'default' as const }
 
-  function change(status: ProductStatus) {
-    if (status === row.status) return
+  function change(next: ProductStatus) {
+    if (next === status) return
+    const prev = status
+    setStatus(next)
     start(async () => {
-      const res = await setProductStatus(row.id, status)
+      const res = await setProductStatus(row.id, next)
       if (res.ok) {
-        toast.success(`Status: ${STATUS_META[status]?.label}`)
+        toast.success(`Status: ${STATUS_META[next]?.label}`)
         router.refresh()
       } else {
+        setStatus(prev)
         toast.error(res.error)
       }
     })
@@ -91,6 +99,46 @@ function StatusCell({ row }: { row: ProductRow }) {
         ))}
       </DropdownMenuContent>
     </DropdownMenu>
+  )
+}
+
+/** Optimistic featured-star quick toggle. */
+function FeaturedToggle({ row }: { row: ProductRow }) {
+  const router = useRouter()
+  const [featured, setFeatured] = React.useState(row.is_featured)
+  const [pending, start] = React.useTransition()
+  React.useEffect(() => setFeatured(row.is_featured), [row.is_featured])
+
+  function toggle(e: React.MouseEvent) {
+    e.stopPropagation()
+    const next = !featured
+    setFeatured(next)
+    start(async () => {
+      const res = await setProductFeatured(row.id, next)
+      if (res.ok) {
+        router.refresh()
+      } else {
+        setFeatured(!next)
+        toast.error(res.error)
+      }
+    })
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={toggle}
+      disabled={pending}
+      title={featured ? 'Tavsiyadan olish' : 'Tavsiya etish'}
+      className="shrink-0 rounded p-0.5 disabled:opacity-50"
+    >
+      <Star
+        className={cn(
+          'size-4 transition-colors',
+          featured ? 'fill-brand text-brand' : 'text-muted-foreground/40 hover:text-brand',
+        )}
+      />
+    </button>
   )
 }
 
@@ -243,11 +291,13 @@ export function ProductsTable({ data }: { data: ProductRow[] }) {
         meta: { label: 'Nomi' },
         cell: ({ row }) => (
           <div className="flex items-center gap-2">
+            <div onClick={(e) => e.stopPropagation()}>
+              <FeaturedToggle row={row.original} />
+            </div>
             <div className="min-w-0">
               <p className="truncate font-medium text-foreground">{row.original.name_uz}</p>
               {row.original.sku && <p className="truncate text-xs text-muted-foreground">{row.original.sku}</p>}
             </div>
-            {row.original.is_featured && <Star className="size-3.5 shrink-0 fill-brand text-brand" />}
           </div>
         ),
       },

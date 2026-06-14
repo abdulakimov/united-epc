@@ -128,6 +128,44 @@ export async function setProductStatus(
   }
 }
 
+export async function setProductFeatured(id: string, featured: boolean): Promise<ActionResult> {
+  try {
+    await requireSession()
+    if (!id) return fail('id majburiy', 'VALIDATION')
+    await db.products.update({ where: { id }, data: { is_featured: featured, date_updated: new Date() } })
+    revalidate('products')
+    return ok(undefined)
+  } catch (e) {
+    return toActionError(e)
+  }
+}
+
+/** Command-palette typeahead — matches name (UZ/RU) or SKU. */
+export async function searchProducts(
+  query: string,
+): Promise<ActionResult<{ id: string; name: string; status: string }[]>> {
+  try {
+    await requireSession()
+    const q = query.trim()
+    if (q.length < 2) return ok([])
+    const rows = await db.products.findMany({
+      where: {
+        OR: [
+          { name_uz: { contains: q, mode: 'insensitive' } },
+          { name_ru: { contains: q, mode: 'insensitive' } },
+          { sku: { contains: q, mode: 'insensitive' } },
+        ],
+      },
+      select: { id: true, name_uz: true, status: true },
+      take: 8,
+      orderBy: { date_updated: 'desc' },
+    })
+    return ok(rows.map((r) => ({ id: r.id, name: r.name_uz, status: r.status })))
+  } catch (e) {
+    return toActionError(e)
+  }
+}
+
 /** Bulk delete with per-row FK guard. Returns counts (full bulk UI lands in Phase G). */
 export async function bulkDeleteProducts(
   ids: string[],
