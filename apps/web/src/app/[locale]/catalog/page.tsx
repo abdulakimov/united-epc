@@ -5,6 +5,7 @@ import { lf } from '@/lib/locale'
 import { getCategories, getBrands } from '@/lib/catalog'
 import { getProducts } from '@/lib/products'
 import { CatalogSidebar } from '@/components/catalog/catalog-sidebar'
+import { MobileFilterBar } from '@/components/catalog/mobile-filter-bar'
 import { CatalogToolbar } from '@/components/catalog/catalog-toolbar'
 import { CatalogPagination } from '@/components/catalog/catalog-pagination'
 import { ProductListItem } from '@/components/catalog/product-list-item'
@@ -83,18 +84,31 @@ export default async function CatalogPage({ params, searchParams }: CatalogPageP
           )}
         </nav>
 
-        <div className="grid grid-cols-[260px_1fr] gap-5 pb-10">
-          {/* Sidebar */}
-          <CatalogSidebar
-            categories={categories}
-            brands={brands}
-            filters={filters}
-            locale={locale}
-            labels={sidebarLabels}
-          />
+        <div className="grid grid-cols-1 gap-5 pb-10 lg:grid-cols-[260px_1fr]">
+          {/* Sidebar — desktop only */}
+          <div className="hidden lg:block">
+            <CatalogSidebar
+              categories={categories}
+              brands={brands}
+              filters={filters}
+              locale={locale}
+              labels={sidebarLabels}
+            />
+          </div>
 
           {/* Main */}
           <div className="min-w-0">
+            {/* Mobile filter trigger (hidden on desktop) */}
+            <div className="mb-3 lg:hidden">
+              <MobileFilterBar
+                categories={categories}
+                brands={brands}
+                filters={filters}
+                locale={locale}
+                labels={sidebarLabels}
+              />
+            </div>
+
             <CatalogToolbar
               currentSort={sort}
               currentView={view}
