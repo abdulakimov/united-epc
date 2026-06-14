@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { db } from '@repo/db'
-import { Plus, Pencil, Search } from 'lucide-react'
+import { Plus, Pencil, Search, Sparkles } from 'lucide-react'
 import { CldImage } from '@/components/shared/cld-image'
 import { DeleteButton } from '@/components/admin/delete-button'
 
@@ -60,9 +60,14 @@ export default async function AdminProductsPage({
           <h1 className="text-2xl font-bold text-dark">Mahsulotlar</h1>
           <p className="mt-0.5 text-sm text-neutral-500">{total} ta mahsulot</p>
         </div>
-        <Link href="/admin/products/new" className="flex items-center gap-1.5 rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover">
-          <Plus className="size-4" /> Yangi mahsulot
-        </Link>
+        <div className="flex gap-2">
+          <Link href="/admin/products/import" className="flex items-center gap-1.5 rounded-lg border border-brand px-4 py-2.5 text-sm font-semibold text-brand hover:bg-brand-light">
+            <Sparkles className="size-4" /> AI import
+          </Link>
+          <Link href="/admin/products/new" className="flex items-center gap-1.5 rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover">
+            <Plus className="size-4" /> Yangi mahsulot
+          </Link>
+        </div>
       </div>
 
       <form className="flex gap-3" action="/admin/products">
