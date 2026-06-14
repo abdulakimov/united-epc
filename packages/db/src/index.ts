@@ -1,4 +1,5 @@
 export { db } from './client';
+export { Prisma } from './generated/prisma/client';
 export type {
   users,
   banners,
@@ -10,5 +11,4 @@ export type {
   products_documents,
   products_images,
   settings,
-  Prisma,
 } from './generated/prisma/client';

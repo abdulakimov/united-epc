@@ -1,0 +1,275 @@
+'use client'
+
+import { useState } from 'react'
+import { useRouter } from 'next/navigation'
+import { ImageUploader, type UploadedImg } from '@/components/admin/image-uploader'
+import { Trash2, Plus } from 'lucide-react'
+
+export interface ProductFormValues {
+  id?: string
+  name_uz: string
+  name_ru: string
+  slug: string
+  description_uz: string
+  description_ru: string
+  category_id: string
+  brand_id: string
+  sku: string
+  price_on_request: boolean
+  price: string
+  currency: string
+  in_stock: boolean
+  is_featured: boolean
+  status: 'draft' | 'published' | 'archived'
+  seo_title_uz: string
+  seo_title_ru: string
+  seo_description_uz: string
+  seo_description_ru: string
+  specs: { key_uz: string; key_ru: string; value_uz: string; value_ru: string }[]
+  images: UploadedImg[]
+}
+
+interface Option { id: string; name: string }
+
+const input =
+  'h-10 w-full rounded-lg border border-neutral-300 px-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20'
+const labelCls = 'mb-1 block text-xs font-medium text-neutral-600'
+
+function slugify(s: string): string {
+  return s
+    .toLowerCase()
+    .replace(/[ʻʼ'`]/g, '')
+    .replace(/[^a-z0-9\s-]/g, '')
+    .trim()
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-')
+}
+
+export function ProductForm({
+  initial,
+  categories,
+  brands,
+}: {
+  initial: ProductFormValues
+  categories: Option[]
+  brands: Option[]
+}) {
+  const router = useRouter()
+  const [f, setF] = useState<ProductFormValues>(initial)
+  const [saving, setSaving] = useState(false)
+  const [error, setError] = useState('')
+  const isEdit = Boolean(initial.id)
+
+  function set<K extends keyof ProductFormValues>(k: K, v: ProductFormValues[K]) {
+    setF((p) => ({ ...p, [k]: v }))
+  }
+
+  async function onSubmit(e: React.FormEvent) {
+    e.preventDefault()
+    setSaving(true)
+    setError('')
+
+    const payload = {
+      ...(f.id ? { id: f.id } : {}),
+      name_uz: f.name_uz,
+      name_ru: f.name_ru,
+      slug: f.slug,
+      description_uz: f.description_uz || null,
+      description_ru: f.description_ru || null,
+      category_id: f.category_id || null,
+      brand_id: f.brand_id || null,
+      sku: f.sku || null,
+      price_on_request: f.price_on_request,
+      price: f.price_on_request || !f.price ? null : Number(f.price),
+      currency: f.currency || 'UZS',
+      in_stock: f.in_stock,
+      is_featured: f.is_featured,
+      status: f.status,
+      seo_title_uz: f.seo_title_uz || null,
+      seo_title_ru: f.seo_title_ru || null,
+      seo_description_uz: f.seo_description_uz || null,
+      seo_description_ru: f.seo_description_ru || null,
+      specs: f.specs.filter((s) => s.key_uz || s.value_uz),
+      images: f.images.map((img, i) => ({
+        cloudinary_public_id: img.cloudinary_public_id,
+        url: img.url,
+        width: img.width ?? null,
+        height: img.height ?? null,
+        is_primary: img.is_primary ?? i === 0,
+        sort: i,
+      })),
+    }
+
+    try {
+      const res = await fetch('/api/admin/products', {
+        method: isEdit ? 'PATCH' : 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+      const data = (await res.json()) as { error?: string; code?: string }
+      if (!res.ok) {
+        setError(data.code === 'SLUG_CONFLICT' ? 'Bu slug band, boshqa kiriting' : data.error ?? 'Xatolik')
+        setSaving(false)
+        return
+      }
+      router.push('/admin/products')
+      router.refresh()
+    } catch {
+      setError('Server xatoligi')
+      setSaving(false)
+    }
+  }
+
+  const card = 'rounded-xl border border-neutral-200 bg-white p-5'
+
+  return (
+    <form onSubmit={onSubmit} className="space-y-5">
+      {error && <div className="rounded-lg bg-red-50 px-4 py-2.5 text-sm text-red-600">{error}</div>}
+
+      <div className="grid gap-5 lg:grid-cols-3">
+        <div className={`${card} space-y-4 lg:col-span-2`}>
+          <p className="text-sm font-semibold text-dark">Asosiy ma'lumotlar</p>
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className={labelCls}>Nomi (UZ) *</label>
+              <input
+                className={input}
+                value={f.name_uz}
+                onChange={(e) => {
+                  const v = e.target.value
+                  setF((p) => ({ ...p, name_uz: v, slug: isEdit ? p.slug : slugify(v) }))
+                }}
+                required
+              />
+            </div>
+            <div>
+              <label className={labelCls}>Nomi (RU) *</label>
+              <input className={input} value={f.name_ru} onChange={(e) => set('name_ru', e.target.value)} required />
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className={labelCls}>Slug *</label>
+              <input className={input} value={f.slug} onChange={(e) => set('slug', e.target.value)} required />
+            </div>
+            <div>
+              <label className={labelCls}>SKU / Artikul</label>
+              <input className={input} value={f.sku} onChange={(e) => set('sku', e.target.value)} />
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            <div>
+              <label className={labelCls}>Tavsif (UZ)</label>
+              <textarea className={`${input} h-24 py-2`} value={f.description_uz} onChange={(e) => set('description_uz', e.target.value)} />
+            </div>
+            <div>
+              <label className={labelCls}>Tavsif (RU)</label>
+              <textarea className={`${input} h-24 py-2`} value={f.description_ru} onChange={(e) => set('description_ru', e.target.value)} />
+            </div>
+          </div>
+        </div>
+
+        <div className={`${card} space-y-4`}>
+          <p className="text-sm font-semibold text-dark">Holat</p>
+          <div>
+            <label className={labelCls}>Status</label>
+            <select className={input} value={f.status} onChange={(e) => set('status', e.target.value as ProductFormValues['status'])}>
+              <option value="draft">Draft</option>
+              <option value="published">Published</option>
+              <option value="archived">Archived</option>
+            </select>
+          </div>
+          <div>
+            <label className={labelCls}>Kategoriya</label>
+            <select className={input} value={f.category_id} onChange={(e) => set('category_id', e.target.value)}>
+              <option value="">— Tanlang —</option>
+              {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+            </select>
+          </div>
+          <div>
+            <label className={labelCls}>Brend</label>
+            <select className={input} value={f.brand_id} onChange={(e) => set('brand_id', e.target.value)}>
+              <option value="">— Tanlang —</option>
+              {brands.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
+            </select>
+          </div>
+          <div className="flex flex-col gap-2 pt-1">
+            <label className="flex items-center gap-2 text-sm text-neutral-700">
+              <input type="checkbox" checked={f.in_stock} onChange={(e) => set('in_stock', e.target.checked)} /> Mavjud (in stock)
+            </label>
+            <label className="flex items-center gap-2 text-sm text-neutral-700">
+              <input type="checkbox" checked={f.is_featured} onChange={(e) => set('is_featured', e.target.checked)} /> Tavsiya etilgan
+            </label>
+            <label className="flex items-center gap-2 text-sm text-neutral-700">
+              <input type="checkbox" checked={f.price_on_request} onChange={(e) => set('price_on_request', e.target.checked)} /> Narx so'rov asosida
+            </label>
+          </div>
+          {!f.price_on_request && (
+            <div className="grid grid-cols-3 gap-2">
+              <div className="col-span-2">
+                <label className={labelCls}>Narx</label>
+                <input className={input} type="number" value={f.price} onChange={(e) => set('price', e.target.value)} />
+              </div>
+              <div>
+                <label className={labelCls}>Valyuta</label>
+                <input className={input} value={f.currency} onChange={(e) => set('currency', e.target.value)} />
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div className={card}>
+        <ImageUploader value={f.images} onChange={(imgs) => set('images', imgs)} folder="unitedepc/products" multiple label="Rasmlar (gallereya)" />
+      </div>
+
+      <div className={card}>
+        <div className="mb-3 flex items-center justify-between">
+          <p className="text-sm font-semibold text-dark">Texnik xususiyatlar</p>
+          <button type="button" onClick={() => set('specs', [...f.specs, { key_uz: '', key_ru: '', value_uz: '', value_ru: '' }])}
+            className="flex items-center gap-1 rounded-lg border border-neutral-300 px-2.5 py-1 text-xs font-medium text-neutral-600 hover:border-brand hover:text-brand">
+            <Plus className="size-3.5" /> Qo'shish
+          </button>
+        </div>
+        {f.specs.length === 0 ? (
+          <p className="py-3 text-center text-xs text-neutral-400">Xususiyatlar yo'q</p>
+        ) : (
+          <div className="space-y-2">
+            {f.specs.map((spec, i) => (
+              <div key={i} className="grid grid-cols-[1fr_1fr_1fr_1fr_auto] gap-2">
+                {(['key_uz', 'key_ru', 'value_uz', 'value_ru'] as const).map((field) => (
+                  <input key={field} className="h-9 rounded-lg border border-neutral-300 px-2 text-xs outline-none focus:border-brand"
+                    placeholder={field}
+                    value={spec[field]}
+                    onChange={(e) => set('specs', f.specs.map((s, idx) => idx === i ? { ...s, [field]: e.target.value } : s))} />
+                ))}
+                <button type="button" onClick={() => set('specs', f.specs.filter((_, idx) => idx !== i))}
+                  className="text-neutral-400 hover:text-red-500"><Trash2 className="size-4" /></button>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div className={card}>
+        <p className="mb-3 text-sm font-semibold text-dark">SEO</p>
+        <div className="grid grid-cols-2 gap-3">
+          <input className={input} placeholder="SEO title UZ" value={f.seo_title_uz} onChange={(e) => set('seo_title_uz', e.target.value)} />
+          <input className={input} placeholder="SEO title RU" value={f.seo_title_ru} onChange={(e) => set('seo_title_ru', e.target.value)} />
+          <textarea className={`${input} h-16 py-2`} placeholder="SEO description UZ" value={f.seo_description_uz} onChange={(e) => set('seo_description_uz', e.target.value)} />
+          <textarea className={`${input} h-16 py-2`} placeholder="SEO description RU" value={f.seo_description_ru} onChange={(e) => set('seo_description_ru', e.target.value)} />
+        </div>
+      </div>
+
+      <div className="flex items-center justify-end gap-3">
+        <button type="button" onClick={() => router.back()} className="rounded-lg px-4 py-2.5 text-sm font-medium text-neutral-500 hover:text-neutral-800">
+          Bekor qilish
+        </button>
+        <button type="submit" disabled={saving}
+          className="rounded-lg bg-brand px-6 py-2.5 text-sm font-semibold text-white hover:bg-brand-hover disabled:opacity-60">
+          {saving ? 'Saqlanmoqda...' : isEdit ? 'Saqlash' : 'Yaratish'}
+        </button>
+      </div>
+    </form>
+  )
+}
