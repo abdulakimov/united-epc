@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils'
 type Accent = 'brand' | 'success' | 'warning' | 'info' | 'destructive'
 
 const accentMap: Record<Accent, string> = {
-  brand: 'bg-brand-light text-brand',
+  brand: 'bg-brand/10 text-brand',
   success: 'bg-success/10 text-success',
   warning: 'bg-warning/10 text-warning',
   info: 'bg-info/10 text-info',

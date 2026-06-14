@@ -175,7 +175,7 @@ export function DataTable<TData>({
 
       {/* Bulk bar */}
       {enableSelection && bulkActions && selectedIds.length > 0 && (
-        <div className="flex flex-wrap items-center gap-3 rounded-lg border border-brand/40 bg-brand-light/60 px-3 py-2">
+        <div className="flex flex-wrap items-center gap-3 rounded-lg border border-brand/40 bg-brand/10 px-3 py-2">
           <span className="text-sm font-medium text-foreground">{selectedIds.length} ta tanlandi</span>
           <div className="ml-auto flex items-center gap-2">
             {bulkActions(selectedIds, () => table.resetRowSelection())}
@@ -237,7 +237,7 @@ export function DataTable<TData>({
                     onClick={onRowClick ? () => onRowClick(row.original) : undefined}
                     className={cn(
                       'border-b border-border/70 last:border-0 transition-colors hover:bg-accent/40',
-                      row.getIsSelected() && 'bg-brand-light/40',
+                      row.getIsSelected() && 'bg-brand/10',
                       onRowClick && 'cursor-pointer',
                     )}
                   >

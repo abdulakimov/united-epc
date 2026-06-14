@@ -55,7 +55,7 @@ export function AppSidebar({ role, inquiriesCount = 0, collapsed = false, onNavi
                       'group/nav relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
                       collapsed && 'justify-center px-0',
                       active
-                        ? 'bg-brand-light text-brand'
+                        ? 'bg-brand/10 text-brand'
                         : 'text-muted-foreground hover:bg-accent hover:text-foreground',
                     )}
                   >

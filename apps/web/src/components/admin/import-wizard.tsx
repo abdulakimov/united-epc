@@ -72,7 +72,7 @@ export function ImportWizard({ categories, brands }: { categories: Option[]; bra
   if (step === 'review') {
     return (
       <div className="space-y-4">
-        <div className="flex items-center gap-2 rounded-lg bg-brand-light px-4 py-2.5 text-sm text-brand">
+        <div className="flex items-center gap-2 rounded-lg bg-brand/10 px-4 py-2.5 text-sm text-brand">
           <Sparkles className="size-4" /> AI to'ldirdi — ko'rib chiqing va saqlang. Status default <b>draft</b>.
         </div>
         <ProductForm initial={initial} categories={categories} brands={brands} />

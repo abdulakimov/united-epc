@@ -195,11 +195,13 @@
 
 /* ───────── Admin V3 — canvas refinement (public site never carries .admin-root) ───────── */
 .admin-root {
+  color-scheme: light;                    /* native controls (select popups, scrollbars) follow theme */
   --background: oklch(0.985 0.001 248);   /* subtle off-white canvas so white cards lift */
   --muted: oklch(0.968 0.002 248);
   --sidebar: oklch(0.995 0.001 248);
 }
 .admin-root.dark {
+  color-scheme: dark;
   --background: oklch(0.165 0.006 256);   /* deep charcoal-blue canvas */
   --card: oklch(0.205 0.006 256);
   --card-foreground: oklch(0.97 0 0);
@@ -226,5 +228,10 @@
   .admin-root table,
   .admin-root .tabular-nums {
     font-variant-numeric: tabular-nums;
+  }
+  /* Native <select> option popups don't inherit Tailwind — force readable colors in dark. */
+  .admin-root.dark select option {
+    background-color: oklch(0.205 0.006 256);
+    color: oklch(0.97 0 0);
   }
 }
