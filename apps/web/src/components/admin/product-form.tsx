@@ -6,6 +6,7 @@ import { toast } from 'sonner'
 import { ImageUploader, type UploadedImg } from '@/components/admin/image-uploader'
 import { Trash2, Plus } from 'lucide-react'
 import { createProduct, updateProduct } from '@/lib/actions/products'
+import { Combobox } from '@/components/admin/ui/combobox'
 
 export interface ProductFormValues {
   id?: string
@@ -172,25 +173,37 @@ export function ProductForm({
           <p className="text-sm font-semibold text-foreground">Holat</p>
           <div>
             <label className={labelCls}>Status</label>
-            <select className={input} value={f.status} onChange={(e) => set('status', e.target.value as ProductFormValues['status'])}>
-              <option value="draft">Draft</option>
-              <option value="published">Published</option>
-              <option value="archived">Archived</option>
-            </select>
+            <Combobox
+              value={f.status}
+              onChange={(v) => set('status', v as ProductFormValues['status'])}
+              searchable={false}
+              allowClear={false}
+              options={[
+                { value: 'draft', label: 'Qoralama' },
+                { value: 'published', label: 'Chop etilgan' },
+                { value: 'archived', label: 'Arxiv' },
+              ]}
+            />
           </div>
           <div>
             <label className={labelCls}>Kategoriya</label>
-            <select className={input} value={f.category_id} onChange={(e) => set('category_id', e.target.value)}>
-              <option value="">— Tanlang —</option>
-              {categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
-            </select>
+            <Combobox
+              value={f.category_id}
+              onChange={(v) => set('category_id', v)}
+              placeholder="— Tanlang —"
+              searchPlaceholder="Kategoriya qidirish…"
+              options={categories.map((c) => ({ value: c.id, label: c.name }))}
+            />
           </div>
           <div>
             <label className={labelCls}>Brend</label>
-            <select className={input} value={f.brand_id} onChange={(e) => set('brand_id', e.target.value)}>
-              <option value="">— Tanlang —</option>
-              {brands.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
-            </select>
+            <Combobox
+              value={f.brand_id}
+              onChange={(v) => set('brand_id', v)}
+              placeholder="— Tanlang —"
+              searchPlaceholder="Brend qidirish…"
+              options={brands.map((b) => ({ value: b.id, label: b.name }))}
+            />
           </div>
           <div className="flex flex-col gap-2 pt-1">
             <label className="flex items-center gap-2 text-sm text-foreground">
