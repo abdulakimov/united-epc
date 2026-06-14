@@ -1,0 +1,11 @@
+-- Schema-drift fix: the `inquiries.status_comment` column declared in
+-- packages/db/prisma/schema.prisma was missing from the live database, so EVERY
+-- public inquiry submission failed (Prisma RETURNING referenced a missing column
+-- → HTTP 500). The admin Lead CRM (internal note) also depends on it.
+--
+-- The local replica was a production dump, so PRODUCTION is very likely affected
+-- too — run this (or `cd packages/db && prisma db push`) against prod before the
+-- next deploy, or leads will keep being dropped.
+--
+-- Idempotent; safe to run more than once.
+ALTER TABLE inquiries ADD COLUMN IF NOT EXISTS status_comment text;
