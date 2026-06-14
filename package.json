@@ -1,7 +1,7 @@
 {
   "name": "united-epc",
   "private": true,
-  "packageManager": "pnpm@10.x",
+  "packageManager": "pnpm@10.17.0",
   "scripts": {
     "infra:up": "docker compose -f infra/docker-compose.yml --env-file .env up -d",
     "infra:down": "docker compose -f infra/docker-compose.yml --env-file .env down",

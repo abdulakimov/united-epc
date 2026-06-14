@@ -86,11 +86,14 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const categoryName = product.categories ? lf(product.categories as Record<string, unknown>, 'name', locale) : null
   const categorySlug = product.categories?.slug ?? null
 
-  // Images
-  const images = product.products_images.map((img) => ({
+  // Images: use M2M junction first, fallback to direct  field
+  let images = product.products_images.map((img) => ({
     url: mediaUrl(img.directus_files_id),
     alt: lf(img as Record<string, unknown>, 'alt', locale) || name,
   }))
+  if (images.length === 0 && product.image) {
+    images = [{ url: mediaUrl(product.image as string), alt: name }]
+  }
 
   // Specs
   const specs = parseSpecs(product.specs, locale)

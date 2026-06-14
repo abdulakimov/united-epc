@@ -1,0 +1,37 @@
+{
+  "name": "directus-extension-ai-import",
+  "version": "1.0.0",
+  "description": "AI-powered product import module for Directus",
+  "keywords": ["directus-extension"],
+  "license": "MIT",
+  "type": "module",
+  "directus:extension": {
+    "type": "bundle",
+    "path": {
+      "app": "dist/app.js",
+      "api": "dist/api.js"
+    },
+    "entries": [
+      {
+        "type": "module",
+        "name": "ai-import",
+        "source": "src/module/index.ts"
+      },
+      {
+        "type": "endpoint",
+        "name": "ai-import-api",
+        "source": "src/endpoint/index.ts"
+      }
+    ],
+    "host": ">=11.0.0"
+  },
+  "scripts": {
+    "build": "directus-extension build",
+    "dev": "directus-extension build --watch"
+  },
+  "devDependencies": {
+    "@directus/extensions-sdk": "^12.0.2",
+    "typescript": "^5.4.5",
+    "vue": "^3.4.21"
+  }
+}

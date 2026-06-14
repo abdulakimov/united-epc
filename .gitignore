@@ -2,6 +2,12 @@ node_modules
 .next
 .env
 .env.local
+.env.production
+.env.production.*
+.env.*.bak-*
 dist
 .turbo
 *.log
+
+# Local migration artifacts (DB dumps, media tarballs — contain secrets/data)
+_migrate/

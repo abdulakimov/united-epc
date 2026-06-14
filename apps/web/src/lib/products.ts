@@ -101,6 +101,7 @@ export const getProductBySlug = unstable_cache(
         is_featured: true,
         sku: true,
         specs: true,
+        image: true,
         seo_title_uz: true,
         seo_title_ru: true,
         seo_description_uz: true,

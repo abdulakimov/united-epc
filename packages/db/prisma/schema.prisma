@@ -30,7 +30,7 @@ model brands {
   date_updated   DateTime?       @db.Timestamptz(6)
   name_uz        String          @db.VarChar(255)
   name_ru        String          @db.VarChar(255)
-  slug           String          @unique(map: "brands_slug_unique") @db.VarChar(255)
+  slug           String?         @unique(map: "brands_slug_unique") @db.VarChar(255)
   logo           String?         @db.Uuid
   description_uz String?
   description_ru String?
@@ -48,7 +48,7 @@ model categories {
   date_updated     DateTime?       @db.Timestamptz(6)
   name_uz          String          @db.VarChar(255)
   name_ru          String          @db.VarChar(255)
-  slug             String          @unique(map: "categories_slug_unique") @db.VarChar(255)
+  slug             String?         @unique(map: "categories_slug_unique") @db.VarChar(255)
   description_uz   String?
   description_ru   String?
   image            String?         @db.Uuid
@@ -252,6 +252,7 @@ model directus_files {
   directus_settings_directus_settings_public_backgroundTodirectus_files directus_settings[]  @relation("directus_settings_public_backgroundTodirectus_files")
   directus_settings_directus_settings_public_faviconTodirectus_files    directus_settings[]  @relation("directus_settings_public_faviconTodirectus_files")
   directus_settings_directus_settings_public_foregroundTodirectus_files directus_settings[]  @relation("directus_settings_public_foregroundTodirectus_files")
+  products                                                              products[]
   products_documents                                                    products_documents[]
   products_images                                                       products_images[]
 }
@@ -608,20 +609,21 @@ model directus_versions {
 }
 
 model inquiries {
-  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  date_created DateTime? @db.Timestamptz(6)
-  status       String    @default("new") @db.VarChar(20)
-  name         String    @db.VarChar(255)
-  phone        String    @db.VarChar(50)
-  email        String?   @db.VarChar(255)
-  company      String?   @db.VarChar(255)
-  message      String?
-  quantity     String?   @db.VarChar(100)
-  product_id   String?   @db.Uuid
-  source       String?   @db.VarChar(50)
-  ip_address   String?   @db.VarChar(50)
-  metadata     Json?     @db.Json
-  products     products? @relation(fields: [product_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "inquiries_product_id_foreign")
+  id             String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  date_created   DateTime? @db.Timestamptz(6)
+  status         String    @default("new") @db.VarChar(20)
+  name           String    @db.VarChar(255)
+  phone          String    @db.VarChar(50)
+  email          String?   @db.VarChar(255)
+  company        String?   @db.VarChar(255)
+  message        String?
+  quantity       String?   @db.VarChar(100)
+  product_id     String?   @db.Uuid
+  source         String?   @db.VarChar(50)
+  ip_address     String?   @db.VarChar(50)
+  metadata       Json?     @db.Json
+  status_comment String?
+  products       products? @relation(fields: [product_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "inquiries_product_id_foreign")
 }
 
 model pages {
@@ -646,7 +648,7 @@ model products {
   date_updated       DateTime?            @db.Timestamptz(6)
   name_uz            String               @db.VarChar(500)
   name_ru            String               @db.VarChar(500)
-  slug               String               @unique(map: "products_slug_unique") @db.VarChar(500)
+  slug               String?              @unique(map: "products_slug_unique") @db.VarChar(500)
   description_uz     String?
   description_ru     String?
   category_id        String?              @db.Uuid
@@ -654,7 +656,7 @@ model products {
   sku                String?              @db.VarChar(100)
   price_on_request   Boolean              @default(true)
   price              Decimal?             @db.Decimal(12, 2)
-  currency           String?              @db.VarChar(10)
+  currency           String?              @default("UZS") @db.VarChar(10)
   specs              Json?                @db.Json
   in_stock           Boolean              @default(true)
   is_featured        Boolean              @default(false)
@@ -662,9 +664,11 @@ model products {
   seo_title_ru       String?              @db.VarChar(255)
   seo_description_uz String?              @db.VarChar(500)
   seo_description_ru String?              @db.VarChar(500)
+  image              String?              @db.Uuid
   inquiries          inquiries[]
   brands             brands?              @relation(fields: [brand_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "products_brand_id_foreign")
   categories         categories?          @relation(fields: [category_id], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "products_category_id_foreign")
+  directus_files     directus_files?      @relation(fields: [image], references: [id], onDelete: NoAction, onUpdate: NoAction, map: "products_image_foreign")
   products_documents products_documents[]
   products_images    products_images[]
 }
@@ -705,4 +709,24 @@ model settings {
   working_hours_ru String? @db.VarChar(255)
   about_short_uz   String?
   about_short_ru   String?
+}
+
+model inquiry_comments {
+  id           Int       @id @default(autoincrement())
+  inquiry_id   String?   @db.Uuid
+  date_created DateTime? @db.Timestamptz(6)
+  user_created String?   @db.Uuid
+  status_from  String?   @db.VarChar(20)
+  status_to    String?   @db.VarChar(20)
+  comment      String
+}
+
+model product_specs {
+  id         Int     @id @default(autoincrement())
+  product_id String? @db.Uuid
+  sort       Int?
+  key_uz     String  @db.VarChar(255)
+  key_ru     String? @db.VarChar(255)
+  value_uz   String  @db.VarChar(500)
+  value_ru   String? @db.VarChar(500)
 }
