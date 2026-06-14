@@ -20,7 +20,7 @@ const PRODUCT_SELECT = {
   brands: { select: { name_uz: true, name_ru: true } },
   products_images: {
     where: { is_primary: true },
-    select: { directus_files_id: true },
+    select: { url: true, cloudinary_public_id: true, width: true, height: true },
     take: 1,
   },
 } as const;
@@ -101,7 +101,6 @@ export const getProductBySlug = unstable_cache(
         is_featured: true,
         sku: true,
         specs: true,
-        image: true,
         seo_title_uz: true,
         seo_title_ru: true,
         seo_description_uz: true,
@@ -118,7 +117,10 @@ export const getProductBySlug = unstable_cache(
           orderBy: [{ is_primary: 'desc' }, { sort: 'asc' }],
           select: {
             id: true,
-            directus_files_id: true,
+            url: true,
+            cloudinary_public_id: true,
+            width: true,
+            height: true,
             is_primary: true,
             alt_uz: true,
             alt_ru: true,
@@ -127,7 +129,8 @@ export const getProductBySlug = unstable_cache(
         products_documents: {
           select: {
             id: true,
-            directus_files_id: true,
+            url: true,
+            cloudinary_public_id: true,
             name_uz: true,
             name_ru: true,
             doc_type: true,
@@ -176,7 +179,9 @@ export const getAllProductSlugs = unstable_cache(
       where: { status: 'published' },
       select: { slug: true },
     });
-    return rows.map((r: { slug: string }) => r.slug);
+    return rows
+      .map((r: { slug: string | null }) => r.slug)
+      .filter((s): s is string => s != null);
   },
   ['product-slugs'],
   { tags: ['products'], revalidate: REVALIDATE },

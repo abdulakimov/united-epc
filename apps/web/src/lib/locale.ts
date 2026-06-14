@@ -9,11 +9,11 @@ export function lf(
   return String(val);
 }
 
-/** Build a MinIO public URL from a Directus file ID */
-export function mediaUrl(fileId: string | null | undefined): string | null {
-  if (!fileId) return null;
-  const base =
-    process.env.NEXT_PUBLIC_MEDIA_URL ?? 'http://localhost:9000/unitedepc-media';
-  // Directus stores files in /<uuid> inside the bucket
-  return `${base}/${fileId}`;
+/**
+ * Resolve a media URL. Images are now stored as full Cloudinary URLs on the
+ * row (products_images.url, categories.image_url, etc.), so this is a passthrough.
+ * Phase 1 will add a Cloudinary transform builder keyed on public_id.
+ */
+export function mediaUrl(url: string | null | undefined): string | null {
+  return url ?? null;
 }

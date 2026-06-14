@@ -8,16 +8,16 @@ interface Brand {
   slug: string | null
   name_uz: string | null
   name_ru: string | null
-  logo?: string | null
+  logo_url?: string | null
+  logo_public_id?: string | null
 }
 
 interface BrandMarqueeProps {
   brands: Brand[]
   locale: string
-  mediaBase: string
 }
 
-export function BrandMarquee({ brands, locale, mediaBase }: BrandMarqueeProps) {
+export function BrandMarquee({ brands, locale }: BrandMarqueeProps) {
   if (brands.length === 0) return null
 
   const lang = locale === 'ru' ? 'ru' : 'uz'
@@ -46,9 +46,9 @@ export function BrandMarquee({ brands, locale, mediaBase }: BrandMarqueeProps) {
             className="flex shrink-0 items-center justify-center border-r border-neutral-100 px-8 py-5 transition-opacity hover:opacity-100"
             style={{ minWidth: '140px' }}
           >
-            {brand.logo ? (
+            {brand.logo_url ? (
               <Image
-                src={`${mediaBase}/${brand.logo}`}
+                src={brand.logo_url}
                 alt={lang === 'ru' ? brand.name_ru ?? '' : brand.name_uz ?? ''}
                 width={100}
                 height={40}

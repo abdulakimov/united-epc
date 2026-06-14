@@ -30,8 +30,6 @@ export default async function BrandsPage({ params }: PageProps) {
     getBrands(),
   ])
 
-  const mediaBase =
-    process.env.NEXT_PUBLIC_MEDIA_URL ?? 'http://localhost:9000/unitedepc-media'
 
   return (
     <div className="min-h-screen bg-neutral-50 py-10">
@@ -72,9 +70,9 @@ export default async function BrandsPage({ params }: PageProps) {
                 >
                   {/* Logo */}
                   <div className="mb-4 flex h-16 w-full items-center justify-center">
-                    {brand.logo ? (
+                    {brand.logo_url ? (
                       <Image
-                        src={`${mediaBase}/${brand.logo}`}
+                        src={brand.logo_url}
                         alt={name}
                         width={120}
                         height={56}

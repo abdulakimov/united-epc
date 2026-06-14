@@ -11,7 +11,8 @@ type Banner = {
   title_ru: string | null
   subtitle_uz: string | null
   subtitle_ru: string | null
-  image: string | null
+  image_url: string | null
+  image_public_id: string | null
   link: string | null
   button_text_uz: string | null
   button_text_ru: string | null
@@ -22,7 +23,6 @@ interface BannerCarouselProps {
   locale: string
   slideCatalogLabel: string
   slideInquiryLabel: string
-  mediaBase: string
 }
 
 const GRADIENTS = [
@@ -43,7 +43,6 @@ export function BannerCarousel({
   locale,
   slideCatalogLabel,
   slideInquiryLabel,
-  mediaBase,
 }: BannerCarouselProps) {
   const lang = locale === 'ru' ? 'ru' : 'uz'
   const total = banners.length || 1
@@ -91,9 +90,9 @@ export function BannerCarousel({
             >
               {/* Right side image */}
               <div className="absolute right-0 top-0 h-full w-[55%]">
-                {banner.image ? (
+                {banner.image_url ? (
                   <Image
-                    src={`${mediaBase}/${banner.image}`}
+                    src={banner.image_url}
                     alt={getTitle(banner)}
                     fill
                     className="object-cover opacity-70"

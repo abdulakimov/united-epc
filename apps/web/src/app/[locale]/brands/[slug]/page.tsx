@@ -43,9 +43,6 @@ export default async function BrandDetailPage({ params }: PageProps) {
   const name = lf(brand as Record<string, unknown>, 'name', locale)
   const description = lf(brand as Record<string, unknown>, 'description', locale)
 
-  const mediaBase =
-    process.env.NEXT_PUBLIC_MEDIA_URL ?? 'http://localhost:9000/unitedepc-media'
-
   // Get products for this brand (first page, 12 items)
   const { items: products, total } = await getProducts({
     brandSlug: slug,
@@ -73,9 +70,9 @@ export default async function BrandDetailPage({ params }: PageProps) {
         <div className="mb-8 flex flex-col items-start gap-6 rounded-2xl bg-white p-7 shadow-sm sm:flex-row sm:items-center">
           {/* Logo */}
           <div className="flex h-20 w-32 shrink-0 items-center justify-center rounded-xl bg-neutral-50">
-            {brand.logo ? (
+            {brand.logo_url ? (
               <Image
-                src={`${mediaBase}/${brand.logo}`}
+                src={brand.logo_url}
                 alt={name}
                 width={128}
                 height={72}
@@ -136,7 +133,7 @@ export default async function BrandDetailPage({ params }: PageProps) {
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
               {products.map((product) => {
                 const primaryFileId =
-                  product.products_images[0]?.directus_files_id ?? null
+                  product.products_images[0]?.url ?? null
                 return (
                   <ProductCard
                     key={product.id}

@@ -86,14 +86,11 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const categoryName = product.categories ? lf(product.categories as Record<string, unknown>, 'name', locale) : null
   const categorySlug = product.categories?.slug ?? null
 
-  // Images: use M2M junction first, fallback to direct  field
-  let images = product.products_images.map((img) => ({
-    url: mediaUrl(img.directus_files_id),
+  // Images: Cloudinary gallery (products_images.url)
+  const images = product.products_images.map((img) => ({
+    url: mediaUrl(img.url),
     alt: lf(img as Record<string, unknown>, 'alt', locale) || name,
   }))
-  if (images.length === 0 && product.image) {
-    images = [{ url: mediaUrl(product.image as string), alt: name }]
-  }
 
   // Specs
   const specs = parseSpecs(product.specs, locale)
@@ -250,7 +247,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                   {docs.map((doc) => {
                     const docName =
                       lf(doc as Record<string, unknown>, 'name', locale) || 'Document'
-                    const docUrl = mediaUrl(doc.directus_files_id)
+                    const docUrl = mediaUrl(doc.url)
                     return (
                       <div
                         key={doc.id}
@@ -333,7 +330,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                   slug={p.slug ?? ''}
                   price={p.price != null ? Number(p.price) : null}
                   priceOnRequest={p.price_on_request ?? true}
-                  primaryImage={mediaUrl(p.products_images[0]?.directus_files_id ?? null)}
+                  primaryImage={mediaUrl(p.products_images[0]?.url ?? null)}
                   categoryName={
                     p.categories ? lf(p.categories as Record<string, unknown>, 'name', locale) : null
                   }

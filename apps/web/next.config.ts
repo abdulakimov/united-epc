@@ -10,9 +10,6 @@ const nextConfig: NextConfig = {
     // VPS da Prisma generated types mismatch - production build uchun skip
     ignoreBuildErrors: true,
   },
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
   images: {
     unoptimized: process.env.NODE_ENV === "development",
     remotePatterns: [

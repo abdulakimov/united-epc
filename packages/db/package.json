@@ -7,7 +7,7 @@
   },
   "scripts": {
     "db:pull": "prisma db pull",
-    "db:generate": "prisma generate"
+    "db:generate": "prisma generate && node scripts/strip-import-ext.mjs"
   },
   "dependencies": {
     "@prisma/adapter-pg": "^7.8.0",

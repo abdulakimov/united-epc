@@ -26,9 +26,6 @@ export default async function HomePage({ params }: HomePageProps) {
     getFeaturedProducts(8),
   ])
 
-  const mediaBase =
-    process.env.NEXT_PUBLIC_MEDIA_URL ?? 'http://localhost:9000/unitedepc-media'
-
   return (
     <div className="bg-neutral-50">
       <div className="mx-auto max-w-[1200px] px-5">
@@ -40,7 +37,6 @@ export default async function HomePage({ params }: HomePageProps) {
             locale={locale}
             slideCatalogLabel={t('slide_cta_catalog')}
             slideInquiryLabel={t('slide_cta_inquiry')}
-            mediaBase={mediaBase}
           />
         </div>
 
@@ -65,7 +61,7 @@ export default async function HomePage({ params }: HomePageProps) {
                   key={cat.id}
                   name={lf(cat as Record<string, unknown>, 'name', locale)}
                   slug={cat.slug ?? ''}
-                  image={mediaUrl(cat.image)}
+                  image={mediaUrl(cat.image_url)}
                   locale={locale}
                 />
               ))}
@@ -88,7 +84,7 @@ export default async function HomePage({ params }: HomePageProps) {
                 {t('view_all_brands')}
               </Link>
             </div>
-            <BrandMarquee brands={brands} locale={locale} mediaBase={mediaBase} />
+            <BrandMarquee brands={brands} locale={locale} />
           </section>
         )}
 
@@ -110,7 +106,7 @@ export default async function HomePage({ params }: HomePageProps) {
             <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
               {featured.map((product) => {
                 const primaryFileId =
-                  product.products_images[0]?.directus_files_id ?? null
+                  product.products_images[0]?.url ?? null
                 return (
                   <ProductCard
                     key={product.id}

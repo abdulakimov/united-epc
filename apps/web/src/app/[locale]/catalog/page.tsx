@@ -121,7 +121,7 @@ export default async function CatalogPage({ params, searchParams }: CatalogPageP
                     slug={product.slug ?? ''}
                     price={product.price != null ? Number(product.price) : null}
                     priceOnRequest={product.price_on_request ?? true}
-                    primaryImage={mediaUrl(product.products_images[0]?.directus_files_id ?? null)}
+                    primaryImage={mediaUrl(product.products_images[0]?.url ?? null)}
                     categoryName={product.categories ? lf(product.categories as Record<string, unknown>, 'name', locale) : null}
                     brandName={product.brands ? lf(product.brands as Record<string, unknown>, 'name', locale) : null}
                     inStock={product.in_stock ?? false}
@@ -138,7 +138,7 @@ export default async function CatalogPage({ params, searchParams }: CatalogPageP
                     name={lf(product as Record<string, unknown>, 'name', locale)}
                     slug={product.slug ?? ''}
                     sku={product.sku}
-                    primaryImage={mediaUrl(product.products_images[0]?.directus_files_id ?? null)}
+                    primaryImage={mediaUrl(product.products_images[0]?.url ?? null)}
                     categoryName={product.categories ? lf(product.categories as Record<string, unknown>, 'name', locale) : null}
                     brandName={product.brands ? lf(product.brands as Record<string, unknown>, 'name', locale) : null}
                     inStock={product.in_stock ?? false}

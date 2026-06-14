@@ -13,7 +13,7 @@ interface FooterProps {
   categories: Array<{
     name_uz: string
     name_ru: string
-    slug: string
+    slug: string | null
   }>
   locale: string
 }

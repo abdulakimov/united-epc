@@ -1,9 +1,9 @@
 export { db } from './client';
 export type {
+  users,
   banners,
   brands,
   categories,
-  directus_files,
   inquiries,
   pages,
   products,
