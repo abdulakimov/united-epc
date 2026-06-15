@@ -194,7 +194,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
             {/* Description */}
             {description && (
-              <p className="mb-4 border-b border-neutral-100 pb-4 text-[13px] leading-[1.65] text-neutral-600">
+              <p className="mb-4 whitespace-pre-line border-b border-neutral-100 pb-4 text-[13px] leading-[1.65] text-neutral-600">
                 {description}
               </p>
             )}
