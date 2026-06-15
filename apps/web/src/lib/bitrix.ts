@@ -1,4 +1,4 @@
-const BITRIX_WEBHOOK = process.env.BITRIX_WEBHOOK_URL ?? 'https://taminot.bitrix24.uz/rest/1/fivg02u2oeub0oyr'
+const BITRIX_WEBHOOK = process.env.BITRIX_WEBHOOK_URL
 
 interface BitrixLeadData {
   name: string
@@ -13,6 +13,10 @@ interface BitrixLeadData {
 }
 
 export async function createBitrixLead(data: BitrixLeadData): Promise<void> {
+  if (!BITRIX_WEBHOOK) {
+    console.error('BITRIX_WEBHOOK_URL is not set — skipping Bitrix lead')
+    return
+  }
   const title = data.productName
     ? `So'rov: ${data.productName} — ${data.name}`
     : `So'rov: ${data.name} (${data.source})`

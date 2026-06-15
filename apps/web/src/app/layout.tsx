@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import "@/lib/env"
 import "@/styles/globals.css"
 
@@ -49,10 +49,10 @@ export const metadata: Metadata = {
       "Neft-gaz, energetika va sanoat korxonalari uchun sifatli uskunalar.",
     images: ["/og-default.png"],
   },
-  icons: {
-    icon: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
-  },
+}
+
+export const viewport: Viewport = {
+  themeColor: "#FCA61B",
 }
 
 export default function RootLayout({

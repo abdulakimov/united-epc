@@ -5,12 +5,12 @@ const ALL_TAGS = ['banners', 'categories', 'brands', 'settings', 'pages', 'produ
 
 function revalidateTags(tags: readonly string[]) {
   for (const tag of tags) {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    ;(revalidateTag as any)(tag)
+    // Next 16: revalidateTag requires a cache-life profile arg.
+    revalidateTag(tag, 'max')
   }
 }
 
-// Directus webhook orqali cache tozalash
+// Cache tozalash (to'g'ridan-to'g'ri SQL yoki admin yozuvlaridan keyin)
 // POST /api/revalidate?secret=xxx&tag=banners
 export async function POST(req: NextRequest) {
   try {
