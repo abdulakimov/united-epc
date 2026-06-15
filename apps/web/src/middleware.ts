@@ -44,14 +44,15 @@ export async function middleware(request: NextRequest) {
     }
     // Rewrite when the admin subdomain stripped the /admin prefix from the URL.
     if (adminPath !== pathname) {
-      // Base the rewrite on request.url (the server's real internal origin),
-      // NOT request.nextUrl. Behind nginx, nextUrl carries the forwarded `https`
-      // scheme while the Node server listens on plain http, so cloning it makes
-      // Next treat the rewrite as a cross-origin proxy (https://localhost:3026)
-      // and fail with `EPROTO: wrong version number` → 500. request.url keeps it
-      // an internal, same-origin rewrite. (request.url preserves the query.)
+      // Keep the rewrite on the server's real (plain http) origin. Behind nginx,
+      // request.url/nextUrl carry the forwarded `https` scheme on the internal
+      // http port (3026); rewriting to https://<host>:3026 makes Next 16.2 proxy
+      // over TLS to a plaintext port → `EPROTO: wrong version number` → 500.
+      // Forcing the scheme back to http targets the actual server origin so the
+      // request is served internally instead of proxied over TLS.
       const url = new URL(request.url)
       url.pathname = adminPath
+      if (url.protocol === 'https:') url.protocol = 'http:'
       return NextResponse.rewrite(url)
     }
     return NextResponse.next()
