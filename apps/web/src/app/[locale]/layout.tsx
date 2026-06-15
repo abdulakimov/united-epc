@@ -26,16 +26,10 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>
 }): Promise<Metadata> {
   const { locale } = await params
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://unitedepc.uz'
 
+  // Canonical + hreflang are set per-page via `alts()` (lib/seo). A blanket
+  // canonical here previously pointed every page at the locale root.
   return {
-    alternates: {
-      canonical: `${siteUrl}/${locale}`,
-      languages: {
-        'uz': `${siteUrl}/uz`,
-        'ru': `${siteUrl}/ru`,
-      },
-    },
     openGraph: {
       locale: locale === 'ru' ? 'ru_RU' : 'uz_UZ',
       alternateLocale: locale === 'ru' ? ['uz_UZ'] : ['ru_RU'],

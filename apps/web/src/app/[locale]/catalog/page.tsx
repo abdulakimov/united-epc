@@ -11,10 +11,23 @@ import { CatalogPagination } from '@/components/catalog/catalog-pagination'
 import { ProductListItem } from '@/components/catalog/product-list-item'
 import { ProductCard } from '@/components/catalog/product-card'
 import type { CatalogFilters } from '@/lib/catalog-url'
+import type { Metadata } from 'next'
+import { alts } from '@/lib/seo'
 
 // Not force-dynamic: searchParams keep the page dynamically rendered, but the
 // data fetches (getProducts/getCategories/getBrands) are cached + tag-revalidated.
 export const revalidate = 3600
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params
+  return {
+    title: locale === 'ru' ? 'Каталог — UNITED EPC' : 'Katalog — UNITED EPC',
+    description: locale === 'ru'
+      ? 'Полный каталог промышленного оборудования: измерительные приборы, электрооборудование, датчики, насосы и другое.'
+      : "Sanoat uskunalari to'liq katalogi: o'lchov asboblari, elektr jihozlari, datchiklar, nasoslar va boshqalar.",
+    alternates: alts(locale, '/catalog'),
+  }
+}
 
 interface CatalogPageProps {
   params: Promise<{ locale: string }>

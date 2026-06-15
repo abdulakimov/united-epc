@@ -9,6 +9,7 @@ import { getProducts } from '@/lib/products'
 import { lf } from '@/lib/locale'
 import { CldImage } from '@/components/shared/cld-image'
 import { ProductCard } from '@/components/catalog/product-card'
+import { alts } from '@/lib/seo'
 
 export const revalidate = 3600
 
@@ -27,6 +28,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: name,
     description: desc || `${name} mahsulotlari — UNITED EPC`,
+    alternates: alts(locale, `/brands/${slug}`),
   }
 }
 

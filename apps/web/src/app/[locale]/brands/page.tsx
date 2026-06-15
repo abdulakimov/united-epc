@@ -6,6 +6,7 @@ import { Link } from '@/i18n/navigation'
 import { getBrands } from '@/lib/catalog'
 import { lf } from '@/lib/locale'
 import { CldImage } from '@/components/shared/cld-image'
+import { alts } from '@/lib/seo'
 
 export const revalidate = 3600
 
@@ -19,6 +20,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: t('brands_title'),
     description: t('brands_meta'),
+    alternates: alts(locale, '/brands'),
   }
 }
 

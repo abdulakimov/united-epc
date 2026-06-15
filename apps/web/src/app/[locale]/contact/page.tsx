@@ -6,6 +6,7 @@ import { Link } from '@/i18n/navigation'
 import { getSettings } from '@/lib/catalog'
 import { lf } from '@/lib/locale'
 import { ContactForm } from '@/components/contact/contact-form'
+import { alts } from '@/lib/seo'
 
 export const revalidate = 3600
 
@@ -19,6 +20,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: t('contact_title'),
     description: t('contact_meta'),
+    alternates: alts(locale, '/contact'),
   }
 }
 

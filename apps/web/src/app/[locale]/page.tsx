@@ -7,11 +7,26 @@ import { BannerCarousel } from '@/components/home/banner-carousel'
 import { BrandMarquee } from '@/components/home/brand-marquee'
 import { CategoryCard } from '@/components/catalog/category-card'
 import { ProductCard } from '@/components/catalog/product-card'
+import type { Metadata } from 'next'
+import { alts } from '@/lib/seo'
 
 export const revalidate = 3600
 
 interface HomePageProps {
   params: Promise<{ locale: string }>
+}
+
+export async function generateMetadata({ params }: HomePageProps): Promise<Metadata> {
+  const { locale } = await params
+  return {
+    title: locale === 'ru'
+      ? 'UNITED EPC — каталог промышленного оборудования'
+      : 'UNITED EPC — sanoat uskunalari katalogi',
+    description: locale === 'ru'
+      ? 'Надёжный партнёр по промышленному оборудованию и запчастям. 10 000+ товаров для нефтегаза, энергетики и промышленности.'
+      : "Sanoat uskunalari va ehtiyot qismlar bo'yicha ishonchli hamkor. Neft-gaz, energetika va sanoat uchun 10 000+ mahsulot.",
+    alternates: alts(locale, ''),
+  }
 }
 
 export default async function HomePage({ params }: HomePageProps) {

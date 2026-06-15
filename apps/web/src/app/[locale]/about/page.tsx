@@ -5,6 +5,7 @@ import { Award, Truck, Headphones, ShieldCheck } from 'lucide-react'
 import { Link } from '@/i18n/navigation'
 import { getSettings, getPageBySlug } from '@/lib/catalog'
 import { lf } from '@/lib/locale'
+import { alts } from '@/lib/seo'
 
 export const revalidate = 3600
 
@@ -18,6 +19,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: t('about_title'),
     description: t('about_meta'),
+    alternates: alts(locale, '/about'),
   }
 }
 

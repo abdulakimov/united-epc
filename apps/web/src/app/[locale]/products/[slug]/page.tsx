@@ -6,6 +6,7 @@ import type { Metadata } from 'next'
 import { Link } from '@/i18n/navigation'
 import { lf, mediaUrl } from '@/lib/locale'
 import { cldUrl } from '@/lib/cloudinary-url'
+import { alts } from '@/lib/seo'
 import { specsForDisplay } from '@/lib/specs'
 import { getProductBySlug, getSimilarProducts } from '@/lib/products'
 import { ProductGallery } from '@/components/product/product-gallery'
@@ -22,13 +23,29 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   if (!product) return { title: 'Not Found' }
 
   const name = lf(product as Record<string, unknown>, 'name', locale)
+  const title = lf(product as Record<string, unknown>, 'seo_title', locale) || `${name} — UNITED EPC`
   const description =
-    lf(product as Record<string, unknown>, 'seo_description', locale) ||
-    lf(product as Record<string, unknown>, 'description', locale)
+    (lf(product as Record<string, unknown>, 'seo_description', locale) ||
+      lf(product as Record<string, unknown>, 'description', locale))?.slice(0, 160) || undefined
+  const ogId = product.products_images?.[0]?.cloudinary_public_id
+  const ogImage = ogId ? cldUrl(ogId, { width: 1200 }) ?? undefined : undefined
 
   return {
-    title: lf(product as Record<string, unknown>, 'seo_title', locale) || `${name} — UNITED EPC`,
-    description: description?.slice(0, 160) || undefined,
+    title,
+    description,
+    alternates: alts(locale, `/products/${slug}`),
+    openGraph: {
+      type: 'website',
+      title,
+      ...(description ? { description } : {}),
+      ...(ogImage ? { images: [{ url: ogImage, alt: name }] } : {}),
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      ...(description ? { description } : {}),
+      ...(ogImage ? { images: [ogImage] } : {}),
+    },
   }
 }
 
