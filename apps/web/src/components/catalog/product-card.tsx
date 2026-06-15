@@ -50,20 +50,34 @@ export function ProductCard({
   const routeLocale = getLocale(locale)
   const labels = getProductLabels(routeLocale)
   const href = `/products/${slug}`
+  const hasPrice = !priceOnRequest && price != null
   const displayPrice =
     !priceOnRequest && price != null ? formatPrice(price, routeLocale) : labels.requestPrice
   const brandInitial = (brandName ?? name).trim().charAt(0).toUpperCase()
+
+  const stockIndicator = (
+    <span
+      className={`inline-flex items-center gap-1.5 text-[11px] font-semibold ${
+        inStock ? "text-emerald-600" : "text-amber-600"
+      }`}
+    >
+      <span
+        className={`size-1.5 rounded-full ${inStock ? "bg-emerald-500" : "bg-amber-500"}`}
+      />
+      {inStock ? labels.inStock : labels.outOfStock}
+    </span>
+  )
 
   return (
     <Link
       id={id}
       href={href}
       locale={routeLocale}
-      className="group/card flex h-full flex-col overflow-hidden rounded-lg border border-neutral-200 bg-white shadow-sm transition-colors hover:border-brand"
+      className="group/card flex h-full flex-col overflow-hidden rounded-lg border border-neutral-200 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-brand hover:shadow-md"
     >
-      {/* Image (16:9) */}
+      {/* Image (4:3) */}
       <div className="overflow-hidden bg-neutral-50">
-        <div className="flex aspect-video items-center justify-center">
+        <div className="flex aspect-[4/3] items-center justify-center p-3 sm:p-4">
           {primaryImageId ? (
             <CldImage
               publicId={primaryImageId}
@@ -86,7 +100,7 @@ export function ProductCard({
       <div className="flex flex-1 flex-col gap-1 p-2.5 sm:gap-1.5 sm:p-3">
         <div className="flex min-h-4 items-center justify-between gap-2">
           {brandName ? (
-            <p className="truncate text-[10px] font-semibold uppercase tracking-wide text-neutral-500 sm:text-xs">
+            <p className="truncate text-[11px] font-semibold uppercase tracking-wide text-neutral-500 sm:text-xs">
               {brandName}
             </p>
           ) : (
@@ -103,15 +117,24 @@ export function ProductCard({
           {name}
         </p>
 
-        <p className="mt-auto pt-1 text-[13px] font-medium text-dark sm:text-sm">{displayPrice}</p>
+        <p
+          className={`mt-auto pt-1 ${
+            hasPrice
+              ? "text-[15px] font-bold text-neutral-900 tabular-nums sm:text-base"
+              : "text-[13px] font-medium text-neutral-500"
+          }`}
+        >
+          {displayPrice}
+        </p>
+
+        {/* Stock indicator — mobile (footer is sm+ only) */}
+        <div className="pt-0.5 sm:hidden">{stockIndicator}</div>
       </div>
 
-      {/* Footer */}
-      <div className="flex items-center justify-between gap-2 border-t border-neutral-200 p-2.5 sm:p-3">
-        <Badge variant={inStock ? "success" : "error"}>
-          {inStock ? labels.inStock : labels.outOfStock}
-        </Badge>
-        <span className="hidden items-center gap-0.5 text-xs font-medium text-brand opacity-0 transition-opacity group-hover/card:opacity-100 sm:inline-flex">
+      {/* Footer — desktop/tablet only */}
+      <div className="hidden items-center justify-between gap-2 border-t border-neutral-200 p-2.5 sm:flex sm:p-3">
+        {stockIndicator}
+        <span className="inline-flex items-center gap-0.5 text-xs font-medium text-dark opacity-0 transition-opacity hover:text-brand group-hover/card:opacity-100">
           {labels.more} →
         </span>
       </div>

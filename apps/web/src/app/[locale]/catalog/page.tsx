@@ -1,4 +1,5 @@
 import { getTranslations } from 'next-intl/server'
+import { SearchX } from 'lucide-react'
 
 import { Link } from '@/i18n/navigation'
 import { lf } from '@/lib/locale'
@@ -77,25 +78,32 @@ export default async function CatalogPage({ params, searchParams }: CatalogPageP
     viewGrid: t('view_grid'),
   }
 
+  const activeCategory = category ? categories.find((c) => c.slug === category) : undefined
+  const pageTitle = activeCategory
+    ? lf(activeCategory as Record<string, unknown>, 'name', locale)
+    : t('breadcrumb')
+
   return (
     <div className="bg-neutral-50">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-5">
         {/* Breadcrumb */}
-        <nav className="flex items-center gap-1.5 py-3 text-[12px] text-neutral-400">
+        <nav className="flex flex-wrap items-center gap-1.5 py-3 text-[12px] text-neutral-400">
           <Link href="/" locale={locale} className="hover:text-brand">
             {locale === 'ru' ? 'Главная' : 'Bosh sahifa'}
           </Link>
           <span>/</span>
           <span className="text-neutral-600">{t('breadcrumb')}</span>
-          {category && categories.find((c) => c.slug === category) && (
+          {activeCategory && (
             <>
               <span>/</span>
-              <span className="text-neutral-600">
-                {lf(categories.find((c) => c.slug === category) as Record<string, unknown>, 'name', locale)}
+              <span className="max-w-[55vw] truncate text-neutral-600">
+                {lf(activeCategory as Record<string, unknown>, 'name', locale)}
               </span>
             </>
           )}
         </nav>
+
+        <h1 className="mb-3 text-xl font-bold text-neutral-900">{pageTitle}</h1>
 
         <div className="grid grid-cols-1 gap-5 pb-10 lg:grid-cols-[260px_1fr]">
           {/* Sidebar — desktop only */}
@@ -130,13 +138,14 @@ export default async function CatalogPage({ params, searchParams }: CatalogPageP
             />
 
             {result.items.length === 0 ? (
-              <div className="flex flex-col items-center justify-center rounded border border-neutral-200 bg-white py-16 text-center">
-                <p className="text-[15px] font-semibold text-neutral-600">{t('no_products')}</p>
+              <div className="flex flex-col items-center justify-center rounded-lg border border-neutral-200 bg-white py-16 text-center">
+                <SearchX className="mb-3 size-10 text-neutral-300" />
+                <p className="text-[15px] font-semibold text-neutral-900">{t('no_products')}</p>
                 <p className="mt-1 text-[13px] text-neutral-400">{t('no_products_hint')}</p>
                 <Link
                   href="/catalog"
                   locale={locale}
-                  className="mt-4 text-[13px] font-semibold text-brand hover:underline"
+                  className="mt-4 inline-flex h-9 items-center rounded-lg bg-brand px-4 text-[13px] font-semibold text-white transition-colors hover:bg-brand-hover"
                 >
                   {t('clear_filters')}
                 </Link>
@@ -144,7 +153,7 @@ export default async function CatalogPage({ params, searchParams }: CatalogPageP
             ) : (
               <>
                 {/* Mobile: always a 2-column card grid (the list view is desktop-only) */}
-                <div className={`grid grid-cols-2 gap-2.5 sm:gap-3 ${view === 'grid' ? 'lg:grid-cols-3' : 'lg:hidden'}`}>
+                <div className={`grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 ${view === 'grid' ? 'lg:grid-cols-3 lg:gap-4' : 'lg:hidden'}`}>
                   {result.items.map((product, i) => (
                     <ProductCard
                       key={product.id}

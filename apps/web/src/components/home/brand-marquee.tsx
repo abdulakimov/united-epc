@@ -52,10 +52,10 @@ export function BrandMarquee({ brands, locale }: BrandMarqueeProps) {
                 alt={lang === 'ru' ? brand.name_ru ?? '' : brand.name_uz ?? ''}
                 width={100}
                 height={40}
-                className="max-h-9 w-auto object-contain opacity-50 transition-opacity hover:opacity-100"
+                className="max-h-9 w-auto object-contain opacity-60 transition-opacity hover:opacity-100"
               />
             ) : (
-              <span className="whitespace-nowrap font-display text-[13px] font-bold uppercase tracking-widest text-neutral-300 transition-colors hover:text-dark">
+              <span className="whitespace-nowrap font-display text-[13px] font-bold uppercase tracking-widest text-neutral-500 transition-colors hover:text-dark">
                 {lang === 'ru' ? brand.name_ru : brand.name_uz}
               </span>
             )}

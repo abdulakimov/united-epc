@@ -85,7 +85,7 @@ export default async function ContactPage({ params }: PageProps) {
       <div className="mx-auto max-w-[1200px] px-5">
 
         {/* ── Breadcrumb ──────────────────────────────────────────────── */}
-        <nav className="mb-6 flex items-center gap-1.5 text-xs text-neutral-500">
+        <nav className="flex items-center gap-1.5 py-3 text-[12px] text-neutral-400">
           <Link href="/" locale={locale} className="transition-colors hover:text-brand">
             {locale === 'ru' ? 'Главная' : 'Bosh sahifa'}
           </Link>
@@ -203,6 +203,7 @@ export default async function ContactPage({ params }: PageProps) {
                   message: tInquiry('message'),
                   messagePlaceholder: tInquiry('message_placeholder'),
                   submit: tInquiry('submit'),
+                  sendAnother: locale === 'ru' ? 'Отправить ещё' : 'Yana yuborish',
                   success: t('contact_success'),
                   error: t('contact_error'),
                   honeypotLabel: tInquiry('honeypot_label'),

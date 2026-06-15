@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { LayoutList, LayoutGrid, FileDown, Loader2 } from 'lucide-react'
+import { LayoutList, LayoutGrid, FileDown, Loader2, ChevronDown } from 'lucide-react'
 import { useRouter, usePathname } from '@/i18n/navigation'
 import { useSearchParams } from 'next/navigation'
 import { buildCatalogUrl } from '@/lib/catalog-url'
@@ -48,7 +48,7 @@ export function CatalogToolbar({ currentSort, currentView, locale, labels }: Cat
       document.body.removeChild(a)
       URL.revokeObjectURL(url)
     } catch {
-      alert(locale === 'ru' ? 'PDF yuklab olishda xatolik' : 'PDF yuklashda xatolik yuz berdi')
+      alert(locale === 'ru' ? 'Ошибка при скачивании PDF' : 'PDF yuklashda xatolik yuz berdi')
     } finally {
       setPdfLoading(false)
     }
@@ -68,7 +68,7 @@ export function CatalogToolbar({ currentSort, currentView, locale, labels }: Cat
 
   return (
     <div className="mb-3 flex items-center justify-between rounded border border-neutral-200 bg-white px-4 py-2.5 shadow-[0_1px_3px_rgba(0,0,0,0.06)]">
-      <span className="text-[13px] text-neutral-500">
+      <span className="min-w-0 truncate text-[13px] text-neutral-500">
         {labels.resultsFound}
       </span>
 
@@ -79,24 +79,27 @@ export function CatalogToolbar({ currentSort, currentView, locale, labels }: Cat
           onClick={handlePdfDownload}
           disabled={pdfLoading}
           title={locale === 'ru' ? 'Скачать прайс-лист PDF' : 'PDF narxlar ro\'yxatini yuklab olish'}
-          className="flex items-center gap-1.5 rounded border border-neutral-200 bg-white px-2.5 py-1.5 text-[12px] text-neutral-600 transition-colors hover:border-brand hover:text-brand disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex h-8 items-center gap-1.5 rounded border border-neutral-200 bg-white px-2.5 text-[12px] text-neutral-600 transition-colors hover:border-brand hover:text-brand disabled:cursor-not-allowed disabled:opacity-60"
         >
           {pdfLoading
             ? <Loader2 className="size-3.5 animate-spin" />
             : <FileDown className="size-3.5" />
           }
-          <span className="hidden sm:inline">{pdfLoading ? (locale === 'ru' ? 'Yuklanmoqda...' : 'Yuklanmoqda...') : 'PDF'}</span>
+          <span className="hidden sm:inline">{pdfLoading ? (locale === 'ru' ? 'Загрузка...' : 'Yuklanmoqda...') : 'PDF'}</span>
         </button>
 
         {/* Sort */}
-        <select
-          value={currentSort}
-          onChange={(e) => router.push(buildUrl({ sort: e.target.value === 'default' ? undefined : e.target.value }) as '/')}
-          className="rounded border border-neutral-200 bg-white px-2.5 py-1.5 text-[12px] text-neutral-600 outline-none focus:border-brand"
-        >
-          <option value="default">{labels.sortDefault}</option>
-          <option value="newest">{labels.sortNewest}</option>
-        </select>
+        <div className="relative">
+          <select
+            value={currentSort}
+            onChange={(e) => router.push(buildUrl({ sort: e.target.value === 'default' ? undefined : e.target.value }) as '/')}
+            className="h-8 appearance-none rounded border border-neutral-200 bg-white pl-2.5 pr-8 text-[12px] text-neutral-600 outline-none focus:border-brand"
+          >
+            <option value="default">{labels.sortDefault}</option>
+            <option value="newest">{labels.sortNewest}</option>
+          </select>
+          <ChevronDown className="pointer-events-none absolute right-2 top-1/2 size-3.5 -translate-y-1/2 text-neutral-400" />
+        </div>
 
         {/* View toggle — desktop only (mobile is always a grid) */}
         <div className="hidden overflow-hidden rounded border border-neutral-200 lg:flex">
@@ -104,7 +107,7 @@ export function CatalogToolbar({ currentSort, currentView, locale, labels }: Cat
             type="button"
             onClick={() => router.push(buildUrl({ view: undefined }) as '/')}
             title={labels.viewList}
-            className={`flex items-center px-2.5 py-1.5 transition-colors ${
+            className={`flex h-8 items-center px-2.5 transition-colors ${
               currentView === 'list'
                 ? 'bg-brand text-white'
                 : 'bg-white text-neutral-400 hover:bg-neutral-50'
@@ -116,7 +119,7 @@ export function CatalogToolbar({ currentSort, currentView, locale, labels }: Cat
             type="button"
             onClick={() => router.push(buildUrl({ view: 'grid' }) as '/')}
             title={labels.viewGrid}
-            className={`flex items-center border-l border-neutral-200 px-2.5 py-1.5 transition-colors ${
+            className={`flex h-8 items-center border-l border-neutral-200 px-2.5 transition-colors ${
               currentView === 'grid'
                 ? 'bg-brand text-white'
                 : 'bg-white text-neutral-400 hover:bg-neutral-50'

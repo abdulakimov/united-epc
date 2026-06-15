@@ -14,6 +14,7 @@ interface ContactFormProps {
     message: string
     messagePlaceholder: string
     submit: string
+    sendAnother: string
     success: string
     error: string
     honeypotLabel: string
@@ -67,8 +68,7 @@ export function ContactForm({ labels }: ContactFormProps) {
           onClick={() => setStatus('idle')}
           className="mt-1 rounded-lg border border-neutral-200 px-6 py-2.5 text-[13px] font-semibold text-neutral-600 hover:bg-neutral-50"
         >
-          {/* send another */}
-          {labels.submit.includes('Send') ? 'Send another' : 'Yana yuborish'}
+          {labels.sendAnother}
         </button>
       </div>
     )

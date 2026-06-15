@@ -86,7 +86,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
     : []
 
   const inStockLabel = product.in_stock ? t('in_stock') : t('on_order')
-  const inStockColor = product.in_stock ? 'text-green-600' : 'text-amber-600'
+  const inStockColor = product.in_stock ? 'text-success' : 'text-warning'
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://unitedepc.uz'
   const firstImage = cldUrl(images[0]?.publicId, { width: 1200 }) ?? undefined
@@ -156,16 +156,18 @@ export default async function ProductPage({ params }: ProductPageProps) {
         </nav>
 
         {/* Product layout */}
-        <div className="grid grid-cols-1 gap-5 pb-8 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-5 pb-8 lg:grid-cols-2 lg:items-start">
           {/* Gallery */}
-          <ProductGallery images={images} productName={name} />
+          <div className="lg:sticky lg:top-4">
+            <ProductGallery images={images} productName={name} />
+          </div>
 
           {/* Info card */}
           <div className="rounded-lg border border-neutral-200 bg-white p-5 shadow-sm">
             {/* Brand + availability */}
             <div className="mb-2.5 flex items-center gap-2.5">
               {brandName && (
-                <span className="rounded bg-brand-light px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-brand">
+                <span className="rounded bg-brand-light px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-brand">
                   {brandName}
                 </span>
               )}
@@ -175,7 +177,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
             </div>
 
             {/* Title */}
-            <h1 className="mb-2.5 font-display text-[22px] font-bold leading-[1.3] text-neutral-900">
+            <h1 className="mb-2.5 font-display text-[24px] font-bold leading-[1.3] text-neutral-900">
               {name}
             </h1>
 
@@ -198,12 +200,12 @@ export default async function ProductPage({ params }: ProductPageProps) {
             {/* Price */}
             <div className="mb-4 border-b border-neutral-100 pb-4">
               {!product.price_on_request && product.price != null ? (
-                <p className="text-[26px] font-bold leading-none text-neutral-900">
-                  {new Intl.NumberFormat('uz-UZ', { maximumFractionDigits: 0 }).format(Number(product.price))}
-                  {' '}<span className="text-[16px] font-normal text-neutral-500">so'm</span>
+                <p className="text-[26px] font-bold leading-none text-neutral-900 tabular-nums">
+                  {new Intl.NumberFormat(locale === 'ru' ? 'ru-RU' : 'uz-UZ', { maximumFractionDigits: 0 }).format(Number(product.price))}
+                  {' '}<span className="text-[16px] font-normal text-neutral-500">{locale === 'ru' ? 'сум' : "so'm"}</span>
                 </p>
               ) : (
-                <p className="text-[15px] font-medium text-neutral-500">
+                <p className="text-[18px] font-semibold text-neutral-700">
                   {locale === 'ru' ? 'Цена по запросу' : "Narx so'rov asosida"}
                 </p>
               )}
@@ -224,15 +226,15 @@ export default async function ProductPage({ params }: ProductPageProps) {
                   <tbody>
                     {specs.map((row, i) =>
                       row.key ? (
-                        <tr key={i} className="border-b border-neutral-100 last:border-0">
-                          <td className="w-1/2 py-1.5 align-top text-[12px] text-neutral-500">{row.key}</td>
-                          <td className="py-1.5 align-top text-[12px] font-medium text-neutral-800">
+                        <tr key={i} className="odd:bg-neutral-50/60">
+                          <td className="w-2/5 py-2 pr-6 align-top text-[12px] text-neutral-500">{row.key}</td>
+                          <td className="py-2 align-top text-[12px] font-medium text-neutral-800 break-words">
                             {row.value}
                           </td>
                         </tr>
                       ) : (
-                        <tr key={i} className="border-b border-neutral-100 last:border-0">
-                          <td colSpan={2} className="py-1.5 text-[12px] text-neutral-700">
+                        <tr key={i} className="odd:bg-neutral-50/60">
+                          <td colSpan={2} className="py-2 text-[12px] text-neutral-700">
                             {row.value}
                           </td>
                         </tr>
@@ -299,6 +301,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 message: tInquiry('message'),
                 messagePlaceholder: tInquiry('message_placeholder'),
                 cancel: tInquiry('cancel'),
+                done: tInquiry('done'),
                 submit: tInquiry('submit'),
                 success: tInquiry('success'),
                 error: tInquiry('error'),
@@ -310,7 +313,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
         {/* Similar products */}
         {similar.length > 0 && (
-          <div className="pb-10">
+          <div className="border-t border-neutral-200 pb-10 pt-8">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="font-display text-[18px] font-bold text-neutral-900">
                 {t('similar_title')}
@@ -325,7 +328,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 </Link>
               )}
             </div>
-            <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
               {similar.map((p) => (
                 <ProductCard
                   key={p.id}

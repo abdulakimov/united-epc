@@ -21,7 +21,7 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
   return (
     <div className="overflow-hidden rounded-lg border border-neutral-200 bg-white shadow-sm">
       {/* Main image */}
-      <div className="relative flex aspect-[4/3] items-center justify-center border-b border-neutral-100 bg-neutral-50">
+      <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden border-b border-neutral-100 bg-neutral-50">
         {current?.publicId ? (
           <CldImage
             publicId={current.publicId}
@@ -29,7 +29,7 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
             fill
             watermark
             sizes="(max-width: 768px) 100vw, 50vw"
-            className="object-contain p-6"
+            className="object-contain p-6 transition-transform duration-300 hover:scale-105"
             priority
           />
         ) : (
@@ -41,7 +41,7 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
 
       {/* Thumbnails */}
       {images.length > 1 && (
-        <div className="flex gap-2 p-2.5">
+        <div className="flex gap-2 overflow-x-auto p-2.5">
           {images.map((img, i) => (
             <button
               key={i}
@@ -49,7 +49,7 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
               onClick={() => setActive(i)}
               className={`relative h-[52px] w-[68px] shrink-0 overflow-hidden rounded border-[1.5px] bg-neutral-50 transition-colors ${
                 i === active
-                  ? 'border-brand'
+                  ? 'border-brand ring-1 ring-brand'
                   : 'border-neutral-200 hover:border-neutral-300'
               }`}
             >

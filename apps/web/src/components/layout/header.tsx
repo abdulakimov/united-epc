@@ -49,7 +49,7 @@ export async function Header({
   ]
 
   return (
-    <header className="relative z-40">
+    <header className="sticky top-0 z-40">
       {/* ── Top bar ─────────────────────────────────────────────────────── */}
       <div className="flex h-9 items-center bg-dark">
         <div className="mx-auto flex w-full max-w-[1200px] items-center justify-between gap-4 px-5">
@@ -86,7 +86,7 @@ export async function Header({
               alt="UNITED EPC"
               width={140}
               height={48}
-              className="h-9 w-auto object-contain"
+              className="h-10 w-auto object-contain"
               priority
             />
           </Link>
@@ -106,7 +106,7 @@ export async function Header({
           </Link>
 
           {/* Search bar — desktop */}
-          <div className="hidden flex-1 md:flex">
+          <div className="hidden flex-1 sm:flex">
             <HeaderSearch placeholder={t('search_placeholder')} locale={locale} />
           </div>
 
@@ -123,7 +123,7 @@ export async function Header({
           {/* Inquiry button */}
           <GeneralInquiryButton
             label={t('inquiry')}
-            className="hidden h-[38px] shrink-0 items-center rounded bg-dark px-[18px] text-[13px] font-semibold text-white transition-colors hover:bg-dark-hover md:flex"
+            className="hidden h-[38px] shrink-0 items-center rounded bg-dark px-4 text-[13px] font-semibold text-white transition-colors hover:bg-dark-hover md:flex"
             labels={{
               title: t('inquiry_cta'),
               name: tInquiry('name'),
@@ -147,7 +147,7 @@ export async function Header({
           {/* Mobile hamburger */}
           <div className="ml-auto md:hidden">
             <Sheet>
-              <SheetTrigger className="flex size-9 items-center justify-center rounded border border-neutral-200">
+              <SheetTrigger className="flex size-10 items-center justify-center rounded border border-neutral-200">
                 <Menu className="size-5" />
                 <span className="sr-only">{t('menu')}</span>
               </SheetTrigger>
@@ -169,7 +169,7 @@ export async function Header({
                     <Link
                       href="/catalog"
                       locale={locale}
-                      className="text-sm font-medium text-neutral-900 hover:text-brand"
+                      className="block -mx-2 rounded-md px-2 py-2.5 text-sm font-medium text-neutral-900 hover:bg-neutral-50 hover:text-brand"
                     >
                       {t('catalog')}
                     </Link>
@@ -178,7 +178,7 @@ export async function Header({
                         key={item.href}
                         href={item.href}
                         locale={locale}
-                        className="text-sm font-medium text-neutral-900 hover:text-brand"
+                        className="block -mx-2 rounded-md px-2 py-2.5 text-sm font-medium text-neutral-900 hover:bg-neutral-50 hover:text-brand"
                       >
                         {item.label}
                       </Link>
@@ -191,7 +191,7 @@ export async function Header({
                           key={cat.id}
                           href={`/catalog/${cat.slug}`}
                           locale={locale}
-                          className="text-sm text-neutral-700 hover:text-brand"
+                          className="block -mx-2 rounded-md px-2 py-2.5 text-sm text-neutral-700 hover:bg-neutral-50 hover:text-brand"
                         >
                           {catName(cat, locale)}
                         </Link>

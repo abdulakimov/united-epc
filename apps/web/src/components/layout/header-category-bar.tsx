@@ -70,7 +70,7 @@ export function HeaderCategoryBar({ categories, locale, allProductsLabel }: Head
 
   if (categories.length === 0) {
     return (
-      <div className="sticky top-0 z-40 flex h-10 border-b border-neutral-200 bg-white">
+      <div className="z-40 flex h-10 border-b border-neutral-200 bg-white">
         <nav className="mx-auto flex h-full w-full max-w-[1200px] items-center px-5">
           <Link href="/catalog" locale={locale}
             className="flex h-full items-center px-4 text-[13px] font-medium text-neutral-600 hover:text-brand">
@@ -83,7 +83,7 @@ export function HeaderCategoryBar({ categories, locale, allProductsLabel }: Head
 
   return (
     <>
-      <div className="sticky top-0 z-40 flex h-10 border-b border-neutral-200 bg-white">
+      <div className="z-40 flex h-10 border-b border-neutral-200 bg-white">
         <nav className="mx-auto flex h-full w-full max-w-[1200px] items-center gap-0 overflow-x-auto px-4 [scrollbar-width:none] sm:px-5 [&::-webkit-scrollbar]:hidden">
 
           {/* Visible categories */}
@@ -102,7 +102,7 @@ export function HeaderCategoryBar({ categories, locale, allProductsLabel }: Head
           {overflow.length > 0 && (
             <button
               onClick={openModal}
-              className="ml-auto flex h-full shrink-0 items-center gap-1 border-b-2 border-transparent px-3.5 text-[12.5px] font-medium text-neutral-500 transition-colors hover:border-brand hover:text-brand"
+              className="flex h-full shrink-0 items-center gap-1 border-b-2 border-transparent px-3.5 text-[12.5px] font-medium text-neutral-500 transition-colors hover:border-brand hover:text-brand"
             >
               {locale === 'ru' ? 'Ещё' : "Ko'proq"}
               <ChevronDown className="size-3.5" />
@@ -129,7 +129,7 @@ export function HeaderCategoryBar({ categories, locale, allProductsLabel }: Head
                 placeholder={locale === 'ru' ? 'Поиск категории...' : 'Kategoriya qidirish...'}
                 className="min-w-0 flex-1 text-[14px] text-neutral-800 outline-none placeholder:text-neutral-400"
               />
-              <button onClick={closeModal} className="shrink-0 rounded p-1 text-neutral-400 hover:bg-neutral-100 hover:text-neutral-600">
+              <button onClick={closeModal} className="shrink-0 rounded p-1 text-neutral-400 transition-colors hover:bg-neutral-100 hover:text-neutral-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40">
                 <X className="size-4" />
               </button>
             </div>
@@ -147,7 +147,7 @@ export function HeaderCategoryBar({ categories, locale, allProductsLabel }: Head
                     href={`/catalog?category=${cat.slug}`}
                     locale={locale}
                     onClick={closeModal}
-                    className="flex items-center px-4 py-2.5 text-[13px] text-neutral-700 transition-colors hover:bg-brand/5 hover:text-brand"
+                    className="flex items-center px-4 py-2.5 text-[13px] text-neutral-700 transition-colors hover:bg-neutral-50 hover:text-brand focus-visible:bg-neutral-50 focus-visible:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/40"
                   >
                     {catName(cat)}
                   </Link>

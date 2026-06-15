@@ -40,7 +40,7 @@ export function ProductListItem({
   const bgClass = INITIAL_BG[(initial.charCodeAt(0) % INITIAL_BG.length)] ?? 'bg-neutral-50'
 
   return (
-    <div className="grid grid-cols-[72px_1fr_auto_auto_auto] items-center overflow-hidden rounded border border-neutral-200 bg-white shadow-[0_1px_3px_rgba(0,0,0,0.06)] transition-shadow hover:border-neutral-300 hover:shadow-[0_2px_8px_rgba(0,0,0,0.10)]">
+    <div className="relative grid grid-cols-[72px_1fr_auto_auto_auto] items-center overflow-hidden rounded border border-neutral-200 bg-white shadow-[0_1px_3px_rgba(0,0,0,0.06)] transition-shadow hover:border-brand hover:shadow-[0_2px_8px_rgba(0,0,0,0.10)]">
       {/* Image */}
       <Link href={href} locale={locale} className="flex size-[72px] shrink-0 items-center justify-center border-r border-neutral-100 bg-neutral-50">
         {primaryImageId ? (
@@ -68,12 +68,12 @@ export function ProductListItem({
         <Link
           href={href}
           locale={locale}
-          className="block truncate text-[13px] font-semibold text-dark transition-colors hover:text-brand"
+          className="block truncate text-[13px] font-semibold text-dark transition-colors after:absolute after:inset-0 after:content-[''] hover:text-brand"
         >
           {name}
         </Link>
         {sku && (
-          <p className="mt-0.5 text-[11px] text-neutral-300">
+          <p className="mt-0.5 text-[11px] text-neutral-500">
             {skuPrefix} {sku}
           </p>
         )}
@@ -81,7 +81,7 @@ export function ProductListItem({
 
       {/* Category */}
       {categoryName && (
-        <p className="hidden shrink-0 px-3 text-[11px] text-neutral-400 lg:block">
+        <p className="hidden max-w-[160px] shrink-0 truncate px-3 text-[11px] text-neutral-400 lg:block">
           {categoryName}
         </p>
       )}
@@ -90,12 +90,12 @@ export function ProductListItem({
       <div className="shrink-0 px-4">
         <span
           className={`inline-flex items-center gap-1.5 text-[11px] font-semibold ${
-            inStock ? 'text-emerald-600' : 'text-amber-600'
+            inStock ? 'text-success' : 'text-warning'
           }`}
         >
           <span
             className={`size-1.5 rounded-full ${
-              inStock ? 'bg-emerald-500' : 'bg-amber-500'
+              inStock ? 'bg-success' : 'bg-warning'
             }`}
           />
           {inStock ? (locale === 'ru' ? 'В наличии' : 'Mavjud') : (locale === 'ru' ? 'Под заказ' : 'Buyurtma')}
@@ -107,7 +107,7 @@ export function ProductListItem({
         <Link
           href="/contact"
           locale={locale}
-          className="flex h-8 items-center rounded bg-brand px-4 text-[12px] font-semibold text-white transition-colors hover:bg-brand-hover"
+          className="relative z-10 flex h-8 items-center rounded bg-brand px-4 text-[12px] font-semibold text-white transition-colors hover:bg-brand-hover"
         >
           {inquiryLabel}
         </Link>

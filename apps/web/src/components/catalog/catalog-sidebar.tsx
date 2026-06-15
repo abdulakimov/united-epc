@@ -25,6 +25,7 @@ interface CatalogSidebarProps {
   brands: Brand[]
   filters: CatalogFilters
   locale: string
+  bare?: boolean
   labels: {
     filterCategories: string
     filterBrands: string
@@ -44,9 +45,17 @@ export function CatalogSidebar({
   brands,
   filters,
   locale,
+  bare,
   labels,
 }: CatalogSidebarProps) {
   const active = hasActiveFilter(filters)
+
+  const filterLinkClass = (isActive: boolean) =>
+    `flex items-center rounded px-2 py-1.5 text-[12px] transition-colors ${
+      isActive
+        ? 'bg-brand-light font-semibold text-brand'
+        : 'text-neutral-700 hover:bg-neutral-50 hover:text-brand'
+    }`
 
   const [catsOpen, setCatsOpen]     = useState(true)
   const [brandsOpen, setBrandsOpen] = useState(true)
@@ -68,13 +77,13 @@ export function CatalogSidebar({
   const hiddenBrandCount = filteredBrands.length - SHOW_INITIAL
 
   return (
-    <aside className="sticky top-[100px] self-start overflow-hidden rounded border border-neutral-200 bg-white shadow-[0_1px_3px_rgba(0,0,0,0.06)]">
+    <aside className={bare ? '' : 'sticky top-[56px] self-start overflow-hidden rounded-lg border border-neutral-200 bg-white shadow-sm'}>
 
       {/* ── Categories ─────────────────────────────────────────────────── */}
       <div className="border-b border-neutral-100">
         <button
           onClick={() => setCatsOpen((v) => !v)}
-          className="flex w-full items-center justify-between px-4 py-3 text-left"
+          className="flex w-full items-center justify-between px-3 py-3 text-left transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
         >
           <h3 className="text-[13px] font-bold text-dark">{labels.filterCategories}</h3>
           {catsOpen
@@ -92,7 +101,7 @@ export function CatalogSidebar({
                   value={catSearch}
                   onChange={e => setCatSearch(e.target.value)}
                   placeholder={locale === 'ru' ? 'Поиск...' : 'Qidirish...'}
-                  className="w-full rounded border border-neutral-200 py-1.5 pl-6 pr-2 text-[11px] text-neutral-700 outline-none placeholder:text-neutral-400 focus:border-brand"
+                  className="w-full rounded border border-neutral-200 py-1.5 pl-6 pr-2 text-base text-neutral-700 outline-none transition-colors placeholder:text-neutral-400 focus:border-brand focus:ring-2 focus:ring-brand/20 sm:text-[12px]"
                 />
               </div>
             )}
@@ -102,9 +111,7 @@ export function CatalogSidebar({
                 <Link
                   href={buildCatalogUrl({ ...filters, category: undefined, page: undefined })}
                   locale={locale}
-                  className={`flex items-center rounded px-2 py-1.5 text-[12px] transition-colors hover:text-brand ${
-                    !filters.category ? 'font-semibold text-brand' : 'text-neutral-600'
-                  }`}
+                  className={filterLinkClass(!filters.category)}
                 >
                   {labels.allCategories}
                 </Link>
@@ -119,9 +126,7 @@ export function CatalogSidebar({
                     <Link
                       href={buildCatalogUrl({ ...filters, category: isActive ? undefined : slug, page: undefined })}
                       locale={locale}
-                      className={`flex items-center rounded px-2 py-1.5 text-[12px] transition-colors hover:text-brand ${
-                        isActive ? 'font-semibold text-brand' : 'text-neutral-600'
-                      }`}
+                      className={filterLinkClass(isActive)}
                     >
                       {name}
                     </Link>
@@ -149,7 +154,7 @@ export function CatalogSidebar({
       <div className="border-b border-neutral-100">
         <button
           onClick={() => setBrandsOpen((v) => !v)}
-          className="flex w-full items-center justify-between px-4 py-3 text-left"
+          className="flex w-full items-center justify-between px-3 py-3 text-left transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
         >
           <h3 className="text-[13px] font-bold text-dark">{labels.filterBrands}</h3>
           {brandsOpen
@@ -167,7 +172,7 @@ export function CatalogSidebar({
                   value={brandSearch}
                   onChange={e => setBrandSearch(e.target.value)}
                   placeholder={locale === 'ru' ? 'Поиск...' : 'Qidirish...'}
-                  className="w-full rounded border border-neutral-200 py-1.5 pl-6 pr-2 text-[11px] text-neutral-700 outline-none placeholder:text-neutral-400 focus:border-brand"
+                  className="w-full rounded border border-neutral-200 py-1.5 pl-6 pr-2 text-base text-neutral-700 outline-none transition-colors placeholder:text-neutral-400 focus:border-brand focus:ring-2 focus:ring-brand/20 sm:text-[12px]"
                 />
               </div>
             )}
@@ -176,9 +181,7 @@ export function CatalogSidebar({
                 <Link
                   href={buildCatalogUrl({ ...filters, brand: undefined, page: undefined })}
                   locale={locale}
-                  className={`flex items-center rounded px-2 py-1.5 text-[12px] transition-colors hover:text-brand ${
-                    !filters.brand ? 'font-semibold text-brand' : 'text-neutral-600'
-                  }`}
+                  className={filterLinkClass(!filters.brand)}
                 >
                   {labels.allBrands}
                 </Link>
@@ -193,9 +196,7 @@ export function CatalogSidebar({
                     <Link
                       href={buildCatalogUrl({ ...filters, brand: isActive ? undefined : slug, page: undefined })}
                       locale={locale}
-                      className={`flex items-center rounded px-2 py-1.5 text-[12px] transition-colors hover:text-brand ${
-                        isActive ? 'font-semibold text-brand' : 'text-neutral-600'
-                      }`}
+                      className={filterLinkClass(isActive)}
                     >
                       {name}
                     </Link>
@@ -220,14 +221,18 @@ export function CatalogSidebar({
 
       {/* ── Availability ───────────────────────────────────────────────── */}
       <div className="border-b border-neutral-100">
-        <div className="flex items-center justify-between px-4 py-3">
+        <div className="flex items-center justify-between px-3 py-3">
           <h3 className="text-[13px] font-bold text-dark">{labels.filterAvailability}</h3>
         </div>
         <div className="px-3 pb-3">
           <Link
             href={buildCatalogUrl({ ...filters, inStock: !filters.inStock, page: undefined })}
             locale={locale}
-            className="flex items-center gap-2 rounded px-2 py-1.5 text-[12px] text-neutral-600 transition-colors hover:text-brand"
+            className={`flex items-center gap-2 rounded px-2 py-1.5 text-[12px] transition-colors ${
+              filters.inStock
+                ? 'bg-brand-light font-semibold text-brand'
+                : 'text-neutral-700 hover:bg-neutral-50 hover:text-brand'
+            }`}
           >
             <span
               className={`flex size-3.5 shrink-0 items-center justify-center rounded border transition-colors ${
@@ -251,7 +256,7 @@ export function CatalogSidebar({
           <Link
             href={buildCatalogUrl({ search: filters.search, sort: filters.sort, view: filters.view })}
             locale={locale}
-            className="text-[12px] text-neutral-400 transition-colors hover:text-brand"
+            className="text-[12px] font-medium text-neutral-700 transition-colors hover:text-brand"
           >
             × {labels.clearFilters}
           </Link>

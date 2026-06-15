@@ -14,8 +14,12 @@
   --color-neutral-50: var(--color-neutral-50);
   --color-neutral-100: var(--color-neutral-100);
   --color-neutral-200: var(--color-neutral-200);
+  --color-neutral-300: var(--color-neutral-300);
+  --color-neutral-400: var(--color-neutral-400);
   --color-neutral-500: var(--color-neutral-500);
+  --color-neutral-600: var(--color-neutral-600);
   --color-neutral-700: var(--color-neutral-700);
+  --color-neutral-800: var(--color-neutral-800);
   --color-neutral-900: var(--color-neutral-900);
   --color-success: var(--color-success);
   --color-warning: var(--color-warning);
@@ -60,8 +64,12 @@
   --color-neutral-50: #F8F8F8;
   --color-neutral-100: #F0F0F0;
   --color-neutral-200: #E0E0E0;
+  --color-neutral-300: #CFCFCF;
+  --color-neutral-400: #A3A3A3;
   --color-neutral-500: #888888;
+  --color-neutral-600: #6E6E6E;
   --color-neutral-700: #555555;
+  --color-neutral-800: #3A3A3A;
   --color-neutral-900: #222222;
   --color-success: #16A34A;
   --color-warning: #D97706;
@@ -117,8 +125,8 @@
 }
 
 @theme inline {
-  --font-heading: var(--font-sans);
-  --font-sans: var(--font-sans);
+  --font-heading: var(--font-onest), system-ui, sans-serif;
+  --font-sans: var(--font-onest), system-ui, sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -233,5 +241,15 @@
   .admin-root.dark select option {
     background-color: oklch(0.205 0.006 256);
     color: oklch(0.97 0 0);
+  }
+}
+
+/* Respect reduced-motion (carousel autoplay, brand marquee, transitions) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

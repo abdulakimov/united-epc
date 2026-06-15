@@ -26,7 +26,7 @@ export function CategoryCard({
   const Icon = resolveCategoryIcon(icon, slug)
 
   return (
-    <Card className="rounded-lg border border-neutral-200 bg-white py-0 shadow-sm transition-colors hover:border-brand">
+    <Card className="rounded-lg border border-neutral-200 bg-white py-0 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-brand hover:shadow-md">
       <Link href={`/catalog/${slug}`} locale={routeLocale} className="block">
         <CardContent className="flex flex-col items-center gap-1.5 p-2 text-center sm:gap-2.5 sm:p-3">
           <div className="flex size-10 items-center justify-center rounded-full bg-brand-light sm:size-14">
@@ -43,7 +43,7 @@ export function CategoryCard({
               <Icon className="size-5 text-brand sm:size-7" strokeWidth={1.75} aria-hidden="true" />
             )}
           </div>
-          <p className="line-clamp-2 text-[10px] font-semibold leading-tight text-neutral-900 transition-colors group-hover/card:text-brand sm:text-xs">
+          <p className="line-clamp-2 text-[11px] font-semibold leading-tight text-neutral-900 transition-colors group-hover/card:text-brand sm:text-xs">
             {name}
           </p>
         </CardContent>

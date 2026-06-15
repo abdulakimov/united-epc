@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { MessageSquare, X, Loader2, CheckCircle2, AlertCircle } from 'lucide-react'
 
 interface InquiryModalProps {
@@ -22,6 +22,7 @@ interface InquiryModalProps {
     message: string
     messagePlaceholder: string
     cancel: string
+    done?: string
     submit: string
     success: string
     error: string
@@ -82,6 +83,21 @@ export function InquiryModal({ productId, productName, productSku, labels }: Inq
     }, 200)
   }
 
+  // Escape-to-close + body scroll lock while open
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') handleClose()
+    }
+    document.addEventListener('keydown', onKey)
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = ''
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open])
+
   return (
     <>
       {/* Trigger button */}
@@ -97,10 +113,14 @@ export function InquiryModal({ productId, productName, productSku, labels }: Inq
       {/* Modal overlay */}
       {open && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4 animate-in fade-in-0 duration-200"
           onClick={(e) => e.target === e.currentTarget && handleClose()}
         >
-          <div className="w-full max-w-[460px] overflow-hidden rounded-xl bg-white shadow-2xl">
+          <div
+            role="dialog"
+            aria-modal="true"
+            className="flex max-h-[90dvh] w-full max-w-[460px] flex-col overflow-hidden rounded-xl bg-white shadow-2xl animate-in zoom-in-95 fade-in-0 duration-200"
+          >
             {/* Header */}
             <div className="flex items-center justify-between border-b border-neutral-200 px-5 py-4">
               <h2 className="font-display text-[18px] font-bold text-neutral-900">
@@ -109,7 +129,7 @@ export function InquiryModal({ productId, productName, productSku, labels }: Inq
               <button
                 type="button"
                 onClick={handleClose}
-                className="rounded-md p-1 text-neutral-400 transition-colors hover:bg-neutral-100 hover:text-neutral-700"
+                className="-mr-1 rounded-md p-2 text-neutral-400 transition-colors hover:bg-neutral-100 hover:text-neutral-700"
               >
                 <X className="size-5" />
               </button>
@@ -125,17 +145,17 @@ export function InquiryModal({ productId, productName, productSku, labels }: Inq
                   onClick={handleClose}
                   className="mt-2 rounded-lg border border-neutral-200 px-6 py-2 text-[13px] font-semibold text-neutral-600 hover:bg-neutral-50"
                 >
-                  {labels.cancel}
+                  {labels.done ?? labels.cancel}
                 </button>
               </div>
             ) : (
-              <form ref={formRef} onSubmit={handleSubmit}>
-                <div className="space-y-3 px-5 py-4">
+              <form ref={formRef} onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col">
+                <div className="min-h-0 flex-1 overflow-y-auto space-y-3 px-5 py-4">
                   {/* Honeypot */}
                   <input name="_hp" type="text" className="hidden" aria-label={labels.honeypotLabel} tabIndex={-1} />
 
                   {/* Name + Phone */}
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <div>
                       <label className="mb-1 block text-[12px] font-semibold text-neutral-700">
                         {labels.name} <span className="text-brand">*</span>
@@ -145,7 +165,7 @@ export function InquiryModal({ productId, productName, productSku, labels }: Inq
                         type="text"
                         required
                         placeholder={labels.namePlaceholder}
-                        className="w-full rounded-md border border-neutral-200 px-3 py-2 text-[13px] text-neutral-800 outline-none placeholder:text-neutral-400 focus:border-brand"
+                        className="w-full rounded-lg border border-neutral-200 px-3 py-2 text-base sm:text-[13px] text-neutral-800 outline-none placeholder:text-neutral-400 focus:border-brand focus:ring-2 focus:ring-brand/10 transition-colors"
                       />
                     </div>
                     <div>
@@ -157,13 +177,13 @@ export function InquiryModal({ productId, productName, productSku, labels }: Inq
                         type="tel"
                         required
                         placeholder={labels.phonePlaceholder}
-                        className="w-full rounded-md border border-neutral-200 px-3 py-2 text-[13px] text-neutral-800 outline-none placeholder:text-neutral-400 focus:border-brand"
+                        className="w-full rounded-lg border border-neutral-200 px-3 py-2 text-base sm:text-[13px] text-neutral-800 outline-none placeholder:text-neutral-400 focus:border-brand focus:ring-2 focus:ring-brand/10 transition-colors"
                       />
                     </div>
                   </div>
 
                   {/* Email + Company */}
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <div>
                       <label className="mb-1 block text-[12px] font-semibold text-neutral-700">
                         {labels.email}
@@ -172,7 +192,7 @@ export function InquiryModal({ productId, productName, productSku, labels }: Inq
                         name="email"
                         type="email"
                         placeholder="email@kompaniya.uz"
-                        className="w-full rounded-md border border-neutral-200 px-3 py-2 text-[13px] text-neutral-800 outline-none placeholder:text-neutral-400 focus:border-brand"
+                        className="w-full rounded-lg border border-neutral-200 px-3 py-2 text-base sm:text-[13px] text-neutral-800 outline-none placeholder:text-neutral-400 focus:border-brand focus:ring-2 focus:ring-brand/10 transition-colors"
                       />
                     </div>
                     <div>
@@ -183,7 +203,7 @@ export function InquiryModal({ productId, productName, productSku, labels }: Inq
                         name="company"
                         type="text"
                         placeholder="Kompaniya nomi"
-                        className="w-full rounded-md border border-neutral-200 px-3 py-2 text-[13px] text-neutral-800 outline-none placeholder:text-neutral-400 focus:border-brand"
+                        className="w-full rounded-lg border border-neutral-200 px-3 py-2 text-base sm:text-[13px] text-neutral-800 outline-none placeholder:text-neutral-400 focus:border-brand focus:ring-2 focus:ring-brand/10 transition-colors"
                       />
                     </div>
                   </div>
@@ -197,7 +217,7 @@ export function InquiryModal({ productId, productName, productSku, labels }: Inq
                       type="text"
                       readOnly
                       value={productDisplay}
-                      className="w-full rounded-md border border-neutral-100 bg-neutral-50 px-3 py-2 text-[13px] text-neutral-500 outline-none"
+                      className="w-full rounded-lg border border-neutral-100 bg-neutral-50 px-3 py-2 text-base sm:text-[13px] text-neutral-500 outline-none"
                     />
                   </div>
 
@@ -210,7 +230,7 @@ export function InquiryModal({ productId, productName, productSku, labels }: Inq
                       name="quantity"
                       type="text"
                       placeholder={labels.quantityPlaceholder}
-                      className="w-full rounded-md border border-neutral-200 px-3 py-2 text-[13px] text-neutral-800 outline-none placeholder:text-neutral-400 focus:border-brand"
+                      className="w-full rounded-lg border border-neutral-200 px-3 py-2 text-base sm:text-[13px] text-neutral-800 outline-none placeholder:text-neutral-400 focus:border-brand focus:ring-2 focus:ring-brand/10 transition-colors"
                     />
                   </div>
 
@@ -223,7 +243,7 @@ export function InquiryModal({ productId, productName, productSku, labels }: Inq
                       name="message"
                       rows={3}
                       placeholder={labels.messagePlaceholder}
-                      className="w-full resize-y rounded-md border border-neutral-200 px-3 py-2 text-[13px] text-neutral-800 outline-none placeholder:text-neutral-400 focus:border-brand"
+                      className="w-full resize-y rounded-lg border border-neutral-200 px-3 py-2 text-base sm:text-[13px] text-neutral-800 outline-none placeholder:text-neutral-400 focus:border-brand focus:ring-2 focus:ring-brand/10 transition-colors"
                     />
                   </div>
 

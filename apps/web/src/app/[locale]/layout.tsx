@@ -10,6 +10,7 @@ import { getCategories, getSettings } from "@/lib/catalog"
 import { lf } from "@/lib/locale"
 import { Header } from "@/components/layout/header"
 import { Footer } from "@/components/layout/footer"
+import { Toaster } from "@/components/ui/sonner"
 
 interface LocaleLayoutProps {
   children: React.ReactNode
@@ -94,6 +95,7 @@ export default async function LocaleLayout({
             locale={locale}
           />
         </NextIntlClientProvider>
+        <Toaster position="top-center" richColors />
       </body>
     </html>
   )

@@ -35,7 +35,7 @@ export function LanguageSwitcher() {
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          className="flex items-center gap-1.5 rounded px-2 py-1 text-xs font-semibold text-white/80 outline-none ring-0 transition-colors hover:bg-white/10 hover:text-white focus-visible:bg-white/10 focus-visible:text-white"
+          className="flex items-center gap-1.5 rounded px-2.5 py-2 text-xs font-semibold text-white/80 outline-none ring-0 transition-colors hover:bg-white/10 hover:text-white focus-visible:bg-white/10 focus-visible:text-white"
         >
           <ReactCountryFlag
             countryCode={current.countryCode}
@@ -57,7 +57,7 @@ export function LanguageSwitcher() {
           <DropdownMenuItem
             key={item.value}
             onClick={() => switchLocale(item.value)}
-            className="flex cursor-pointer items-center gap-2.5 rounded px-3 py-2 text-sm text-neutral-700 outline-none transition-colors hover:bg-neutral-50 hover:text-neutral-900 focus:bg-neutral-50 focus:text-neutral-900"
+            className="flex cursor-pointer items-center gap-2.5 rounded px-3 py-2 text-sm text-neutral-700 outline-none transition-colors hover:bg-brand-light hover:text-neutral-900 focus:bg-brand-light focus:text-neutral-900"
           >
             <ReactCountryFlag
               countryCode={item.countryCode}

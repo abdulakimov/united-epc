@@ -42,7 +42,7 @@ export async function Footer({
 
   return (
     <footer className="bg-dark text-white">
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1200px] px-5 py-10">
         <div className="grid gap-8 md:grid-cols-3">
           <div className="flex flex-col gap-4">
             <Link href="/" locale={locale} className="inline-block">
@@ -74,7 +74,7 @@ export async function Footer({
           </div>
 
           <div className="flex flex-col gap-4">
-            <h2 className="text-sm font-semibold uppercase tracking-normal text-white">
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-white">
               {t("catalog")}
             </h2>
             <nav className="flex flex-col gap-2 text-sm text-neutral-200">
@@ -99,7 +99,7 @@ export async function Footer({
           </div>
 
           <div className="flex flex-col gap-4">
-            <h2 className="text-sm font-semibold uppercase tracking-normal text-white">
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-white">
               {t("contact")}
             </h2>
             <div className="flex flex-col gap-2 text-sm leading-6 text-neutral-200">
@@ -128,7 +128,7 @@ export async function Footer({
           </div>
         </div>
 
-        <div className="mt-10 border-t border-neutral-700 pt-5 text-sm text-neutral-500">
+        <div className="mt-10 border-t border-neutral-700 pt-5 text-sm text-neutral-400">
           {t("copyright", { year: currentYear, brand: common("brand_name") })}
         </div>
       </div>

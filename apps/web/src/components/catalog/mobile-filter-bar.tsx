@@ -1,11 +1,11 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import { useSearchParams } from 'next/navigation'
+import { useState } from 'react'
 import { SlidersHorizontal } from 'lucide-react'
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/sheet'
+import { Link } from '@/i18n/navigation'
 import { CatalogSidebar } from './catalog-sidebar'
-import type { CatalogFilters } from '@/lib/catalog-url'
+import { buildCatalogUrl, type CatalogFilters } from '@/lib/catalog-url'
 
 interface Props {
   categories: React.ComponentProps<typeof CatalogSidebar>['categories']
@@ -17,9 +17,6 @@ interface Props {
 
 export function MobileFilterBar({ categories, brands, filters, locale, labels }: Props) {
   const [open, setOpen] = useState(false)
-  const sp = useSearchParams()
-  // Close the drawer whenever the URL (filters) changes after a tap.
-  useEffect(() => { setOpen(false) }, [sp])
 
   const activeCount = (filters.category ? 1 : 0) + (filters.brand ? 1 : 0) + (filters.inStock ? 1 : 0)
 
@@ -40,18 +37,41 @@ export function MobileFilterBar({ categories, brands, filters, locale, labels }:
             )}
           </button>
         </SheetTrigger>
-        <SheetContent side="left" className="w-[88vw] max-w-sm overflow-y-auto p-0">
+        <SheetContent side="left" className="flex w-[88vw] max-w-sm flex-col gap-0 p-0">
           <SheetTitle className="border-b border-neutral-100 px-4 py-3 text-base font-bold text-dark">
-            Filtrlar
+            {locale === 'ru' ? 'Фильтры' : 'Filtrlar'}
           </SheetTitle>
-          <div className="p-3">
+
+          <div className="flex-1 overflow-y-auto">
             <CatalogSidebar
               categories={categories}
               brands={brands}
               filters={filters}
               locale={locale}
+              bare
               labels={labels}
             />
+          </div>
+
+          {/* Sticky footer */}
+          <div className="border-t border-neutral-100 p-3">
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              className="h-11 w-full rounded-lg bg-brand font-semibold text-white transition-colors hover:bg-brand-hover"
+            >
+              {locale === 'ru' ? 'Показать результаты' : "Natijalarni ko'rsatish"}
+            </button>
+            {activeCount > 0 && (
+              <Link
+                href={buildCatalogUrl({ search: filters.search, sort: filters.sort, view: filters.view })}
+                locale={locale}
+                onClick={() => setOpen(false)}
+                className="mt-2 block text-center text-[13px] font-medium text-neutral-700 transition-colors hover:text-brand"
+              >
+                {labels.clearFilters}
+              </Link>
+            )}
           </div>
         </SheetContent>
       </Sheet>

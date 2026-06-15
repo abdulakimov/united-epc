@@ -1,6 +1,6 @@
 import { type Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
-import { Award, Truck, Headphones, ShieldCheck } from 'lucide-react'
+import { Award, Truck, Headphones, ShieldCheck, Phone, Mail } from 'lucide-react'
 
 import { Link } from '@/i18n/navigation'
 import { getSettings, getPageBySlug } from '@/lib/catalog'
@@ -78,7 +78,7 @@ export default async function AboutPage({ params }: PageProps) {
         </nav>
 
         {/* ── Hero banner ─────────────────────────────────────────────── */}
-        <div className="mb-8 overflow-hidden rounded-2xl bg-dark px-8 py-14 md:px-12">
+        <div className="mb-8 overflow-hidden rounded-2xl bg-dark px-5 py-10 sm:px-8 sm:py-14 md:px-12">
           <div className="max-w-[620px]">
             <div className="mb-4 inline-block rounded-full bg-brand px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-white">
               UNITED EPC
@@ -111,7 +111,7 @@ export default async function AboutPage({ params }: PageProps) {
                 key={title}
                 className="rounded-xl bg-white p-6 shadow-sm transition-shadow hover:shadow-md"
               >
-                <div className="mb-4 flex size-11 items-center justify-center rounded-xl bg-brand/10">
+                <div className="mb-4 flex size-10 items-center justify-center rounded-xl bg-brand/10">
                   <Icon className="size-5 text-brand" />
                 </div>
                 <h3 className="mb-2 font-display text-[15px] font-bold text-dark">{title}</h3>
@@ -148,7 +148,7 @@ export default async function AboutPage({ params }: PageProps) {
                 className="flex items-center gap-2 text-[14px] text-neutral-700 hover:text-brand"
               >
                 <span className="flex size-8 items-center justify-center rounded-lg bg-brand/10 text-brand">
-                  📞
+                  <Phone className="size-4 text-brand" />
                 </span>
                 {phone}
               </a>
@@ -159,7 +159,7 @@ export default async function AboutPage({ params }: PageProps) {
                 className="flex items-center gap-2 text-[14px] text-neutral-700 hover:text-brand"
               >
                 <span className="flex size-8 items-center justify-center rounded-lg bg-brand/10 text-brand">
-                  ✉️
+                  <Mail className="size-4 text-brand" />
                 </span>
                 {email}
               </a>

@@ -23,14 +23,14 @@ export function HeaderSearch({ placeholder }: HeaderSearchProps) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex h-[38px] flex-1 overflow-hidden rounded border-[1.5px] border-neutral-200 bg-white focus-within:border-brand"
+      className="flex h-[38px] flex-1 overflow-hidden rounded border border-neutral-200 bg-white transition-colors focus-within:border-brand"
     >
       <input
         type="text"
         value={value}
         onChange={(e) => setValue(e.target.value)}
         placeholder={placeholder}
-        className="min-w-0 flex-1 border-none bg-transparent px-3 text-[13px] text-neutral-900 outline-none placeholder:text-neutral-400"
+        className="min-w-0 flex-1 border-none bg-transparent px-3 text-base text-neutral-900 outline-none placeholder:text-neutral-400 sm:text-[13px]"
       />
       <button
         type="submit"

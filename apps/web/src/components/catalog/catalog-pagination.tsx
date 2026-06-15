@@ -27,19 +27,19 @@ export function CatalogPagination({
   const pages = buildPageRange(page, totalPages)
 
   return (
-    <nav className="mt-5 flex items-center gap-1" aria-label="Pagination">
+    <nav className="mt-6 flex items-center justify-center gap-1.5" aria-label="Pagination">
       {/* Prev */}
       {page > 1 ? (
         <Link
           href={pageLink(page - 1)}
           locale={locale}
-          className="flex size-8 items-center justify-center rounded border border-neutral-200 bg-white text-neutral-500 transition-colors hover:border-brand hover:text-brand"
+          className="flex size-9 items-center justify-center rounded-md border border-neutral-200 bg-white text-neutral-500 transition-colors hover:border-brand hover:bg-neutral-50 hover:text-brand sm:size-8"
           aria-label={prevLabel}
         >
           <ChevronLeft className="size-4" />
         </Link>
       ) : (
-        <span className="flex size-8 cursor-not-allowed items-center justify-center rounded border border-neutral-100 text-neutral-300">
+        <span className="flex size-9 cursor-not-allowed items-center justify-center rounded-md border border-neutral-100 text-neutral-300 sm:size-8">
           <ChevronLeft className="size-4" />
         </span>
       )}
@@ -47,7 +47,7 @@ export function CatalogPagination({
       {/* Pages */}
       {pages.map((p, i) =>
         p === '…' ? (
-          <span key={`ellipsis-${i}`} className="flex size-8 items-center justify-center text-[13px] text-neutral-400">
+          <span key={`ellipsis-${i}`} className="flex size-9 items-center justify-center text-[13px] text-neutral-400 sm:size-8">
             …
           </span>
         ) : (
@@ -55,10 +55,11 @@ export function CatalogPagination({
             key={p}
             href={pageLink(p as number)}
             locale={locale}
-            className={`flex size-8 items-center justify-center rounded border text-[13px] font-medium transition-colors ${
+            aria-current={p === page ? 'page' : undefined}
+            className={`flex size-9 items-center justify-center rounded-md border text-[13px] font-medium transition-colors sm:size-8 ${
               p === page
                 ? 'border-brand bg-brand text-white'
-                : 'border-neutral-200 bg-white text-neutral-600 hover:border-brand hover:text-brand'
+                : 'border-neutral-200 bg-white text-neutral-600 hover:border-brand hover:bg-neutral-50 hover:text-brand'
             }`}
           >
             {p}
@@ -71,13 +72,13 @@ export function CatalogPagination({
         <Link
           href={pageLink(page + 1)}
           locale={locale}
-          className="flex size-8 items-center justify-center rounded border border-neutral-200 bg-white text-neutral-500 transition-colors hover:border-brand hover:text-brand"
+          className="flex size-9 items-center justify-center rounded-md border border-neutral-200 bg-white text-neutral-500 transition-colors hover:border-brand hover:bg-neutral-50 hover:text-brand sm:size-8"
           aria-label={nextLabel}
         >
           <ChevronRight className="size-4" />
         </Link>
       ) : (
-        <span className="flex size-8 cursor-not-allowed items-center justify-center rounded border border-neutral-100 text-neutral-300">
+        <span className="flex size-9 cursor-not-allowed items-center justify-center rounded-md border border-neutral-100 text-neutral-300 sm:size-8">
           <ChevronRight className="size-4" />
         </span>
       )}

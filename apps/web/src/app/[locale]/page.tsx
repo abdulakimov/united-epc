@@ -57,20 +57,20 @@ export default async function HomePage({ params }: HomePageProps) {
 
         {/* Categories */}
         {categories.length > 0 && (
-          <section className="py-7">
+          <section className="py-10 sm:py-14">
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="font-display text-[20px] font-bold text-dark">
+              <h2 className="font-display text-[22px] font-bold tracking-tight text-dark sm:text-2xl">
                 {t('categories_title')}
               </h2>
               <Link
                 href="/catalog"
                 locale={locale}
-                className="text-xs font-semibold text-brand hover:underline"
+                className="text-sm font-semibold text-dark transition-colors hover:text-brand"
               >
                 {t('view_all_categories')}
               </Link>
             </div>
-            <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 lg:grid-cols-6">
+            <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 sm:gap-4 lg:grid-cols-6">
               {categories.slice(0, 6).map((cat) => (
                 <CategoryCard
                   key={cat.id}
@@ -87,15 +87,15 @@ export default async function HomePage({ params }: HomePageProps) {
 
         {/* Brands marquee */}
         {brands.length > 0 && (
-          <section className="pb-7">
+          <section className="pb-10 sm:pb-14">
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="font-display text-[20px] font-bold text-dark">
+              <h2 className="font-display text-[22px] font-bold tracking-tight text-dark sm:text-2xl">
                 {t('brands_title')}
               </h2>
               <Link
                 href="/brands"
                 locale={locale}
-                className="text-xs font-semibold text-brand hover:underline"
+                className="text-sm font-semibold text-dark transition-colors hover:text-brand"
               >
                 {t('view_all_brands')}
               </Link>
@@ -106,20 +106,20 @@ export default async function HomePage({ params }: HomePageProps) {
 
         {/* Featured products */}
         {featured.length > 0 && (
-          <section className="pb-7">
+          <section className="pb-10 sm:pb-14">
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="font-display text-[20px] font-bold text-dark">
+              <h2 className="font-display text-[22px] font-bold tracking-tight text-dark sm:text-2xl">
                 {t('featured_title')}
               </h2>
               <Link
                 href="/catalog"
                 locale={locale}
-                className="text-xs font-semibold text-brand hover:underline"
+                className="text-sm font-semibold text-dark transition-colors hover:text-brand"
               >
                 {t('view_all_products')}
               </Link>
             </div>
-            <div className="grid grid-cols-2 gap-2.5 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
               {featured.map((product) => {
                 const primaryFileId =
                   product.products_images[0]?.cloudinary_public_id ?? null
