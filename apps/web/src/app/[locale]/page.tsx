@@ -77,6 +77,7 @@ export default async function HomePage({ params }: HomePageProps) {
                   name={lf(cat as Record<string, unknown>, 'name', locale)}
                   slug={cat.slug ?? ''}
                   imageId={cat.image_public_id}
+                  icon={cat.icon}
                   locale={locale}
                 />
               ))}

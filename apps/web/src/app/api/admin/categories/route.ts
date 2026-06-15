@@ -4,6 +4,7 @@ import { CategoryInputSchema } from '@repo/validators'
 import { getSession } from '@/lib/auth'
 import { revalidate } from '@/lib/revalidate'
 import { prismaError } from '@/lib/api-error'
+import { suggestCategoryIcon } from '@/lib/openai'
 
 function data(input: ReturnType<typeof CategoryInputSchema.parse>) {
   return {
@@ -14,6 +15,7 @@ function data(input: ReturnType<typeof CategoryInputSchema.parse>) {
     description_ru: input.description_ru ?? null,
     image_public_id: input.image_public_id ?? null,
     image_url: input.image_url ?? null,
+    icon: input.icon ?? null,
     parent_id: input.parent_id ?? null,
     show_in_menu: input.show_in_menu,
     sort: input.sort ?? null,
@@ -28,7 +30,8 @@ export async function POST(req: NextRequest) {
   if (await db.categories.findUnique({ where: { slug: parsed.data.slug } }))
     return NextResponse.json({ error: 'Bu slug band', code: 'SLUG_CONFLICT' }, { status: 409 })
   try {
-    const c = await db.categories.create({ data: { ...data(parsed.data), date_created: new Date(), date_updated: new Date() }, select: { id: true } })
+    const icon = parsed.data.icon || (await suggestCategoryIcon(parsed.data.name_uz))
+    const c = await db.categories.create({ data: { ...data(parsed.data), icon, date_created: new Date(), date_updated: new Date() }, select: { id: true } })
     revalidate('categories')
     return NextResponse.json({ ok: true, id: c.id })
   } catch (e) { const r = prismaError(e); if (r) return r; throw e }
@@ -45,7 +48,8 @@ export async function PATCH(req: NextRequest) {
   const conflict = await db.categories.findFirst({ where: { slug: parsed.data.slug, NOT: { id } }, select: { id: true } })
   if (conflict) return NextResponse.json({ error: 'Bu slug band', code: 'SLUG_CONFLICT' }, { status: 409 })
   try {
-    await db.categories.update({ where: { id }, data: { ...data(parsed.data), date_updated: new Date() } })
+    const icon = parsed.data.icon || (await suggestCategoryIcon(parsed.data.name_uz))
+    await db.categories.update({ where: { id }, data: { ...data(parsed.data), icon, date_updated: new Date() } })
     revalidate('categories')
     return NextResponse.json({ ok: true, id })
   } catch (e) { const r = prismaError(e); if (r) return r; throw e }

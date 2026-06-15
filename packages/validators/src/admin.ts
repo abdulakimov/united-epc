@@ -55,6 +55,7 @@ export const CategoryInputSchema = z.object({
   description_ru: z.string().optional().nullable(),
   image_public_id: z.string().optional().nullable(),
   image_url: z.string().url().optional().nullable(),
+  icon: z.string().max(64).optional().nullable(),
   parent_id: z.string().uuid().optional().nullable(),
   show_in_menu: z.boolean().default(true),
   sort: z.number().int().optional().nullable(),

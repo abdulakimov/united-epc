@@ -18,6 +18,7 @@ export const getCategories = unstable_cache(
         name_ru: true,
         image_url: true,
         image_public_id: true,
+        icon: true,
         show_in_menu: true,
         parent_id: true,
       },

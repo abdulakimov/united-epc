@@ -1,6 +1,7 @@
 import 'server-only'
 import OpenAI from 'openai'
 import { ProductImportResultSchema, type ProductImportResult } from '@repo/validators'
+import { CATEGORY_ICON_NAMES, keywordIcon, isIconName } from '@/components/catalog/category-icons'
 
 let _client: OpenAI | null = null
 function client(): OpenAI {
@@ -60,4 +61,32 @@ export async function extractProductData(
   return ProductImportResultSchema.parse({
     ...(parsed as object),
   })
+}
+
+/**
+ * Pick the best Lucide icon NAME for a category name. Always returns a name in
+ * the allowed set; falls back to a keyword heuristic if the AI is unavailable
+ * or replies off-list.
+ */
+export async function suggestCategoryIcon(name: string): Promise<string> {
+  const fallback = keywordIcon(name)
+  try {
+    const res = await client().chat.completions.create({
+      model: 'gpt-4o-mini',
+      temperature: 0,
+      messages: [
+        {
+          role: 'system',
+          content:
+            'You pick ONE icon for an industrial product category. Reply with EXACTLY one name from this list and nothing else:\n' +
+            CATEGORY_ICON_NAMES.join(', '),
+        },
+        { role: 'user', content: `Category name: "${name}"` },
+      ],
+    })
+    const raw = (res.choices[0]?.message?.content ?? '').trim().replace(/[^A-Za-z0-9]/g, '')
+    return isIconName(raw) ? raw : fallback
+  } catch {
+    return fallback
+  }
 }

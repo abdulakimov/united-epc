@@ -1,12 +1,13 @@
 import { CldImage } from "@/components/shared/cld-image"
 import { Card, CardContent } from "@/components/ui/card"
 import { Link } from "@/i18n/navigation"
-import { categoryIcon } from "./category-icons"
+import { resolveCategoryIcon } from "./category-icons"
 
 interface CategoryCardProps {
   name: string
   slug: string
   imageId?: string | null
+  icon?: string | null
   locale: string
 }
 
@@ -18,10 +19,11 @@ export function CategoryCard({
   name,
   slug,
   imageId,
+  icon,
   locale,
 }: CategoryCardProps) {
   const routeLocale = getLocale(locale)
-  const Icon = categoryIcon(slug)
+  const Icon = resolveCategoryIcon(icon, slug)
 
   return (
     <Card className="rounded-lg border border-neutral-200 bg-white py-0 shadow-sm transition-colors hover:border-brand">
