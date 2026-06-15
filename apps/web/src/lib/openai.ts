@@ -1,7 +1,7 @@
 import 'server-only'
 import OpenAI from 'openai'
 import { ProductImportResultSchema, type ProductImportResult } from '@repo/validators'
-import { CATEGORY_ICON_NAMES, keywordIcon, isIconName } from '@/components/catalog/category-icons'
+import { CATEGORY_ICON_NAMES, keywordIcon, isIconName } from '@/components/catalog/category-icon-names'
 
 let _client: OpenAI | null = null
 function client(): OpenAI {
@@ -84,9 +84,17 @@ export async function suggestCategoryIcon(name: string): Promise<string> {
         { role: 'user', content: `Category name: "${name}"` },
       ],
     })
-    const raw = (res.choices[0]?.message?.content ?? '').trim().replace(/[^A-Za-z0-9]/g, '')
-    return isIconName(raw) ? raw : fallback
-  } catch {
+    const content = res.choices[0]?.message?.content ?? ''
+    // Take the first allowed icon name that appears in the reply (robust to
+    // stray punctuation/words), else fall back to the keyword heuristic.
+    const cleaned = content.trim().replace(/[^A-Za-z0-9]/g, '')
+    const picked = isIconName(cleaned)
+      ? cleaned
+      : CATEGORY_ICON_NAMES.find((n) => new RegExp(`\\b${n}\\b`).test(content))
+    console.log('[suggestCategoryIcon]', JSON.stringify({ name, content, picked: picked ?? null }))
+    return picked ?? fallback
+  } catch (e) {
+    console.error('[suggestCategoryIcon] error:', e instanceof Error ? e.message : e)
     return fallback
   }
 }
