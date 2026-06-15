@@ -137,6 +137,7 @@ export async function Header({
               message: tInquiry('message'),
               messagePlaceholder: tInquiry('message_placeholder'),
               cancel: tInquiry('cancel'),
+              done: tInquiry('done'),
               submit: tInquiry('submit'),
               success: tInquiry('success'),
               error: tInquiry('error'),
