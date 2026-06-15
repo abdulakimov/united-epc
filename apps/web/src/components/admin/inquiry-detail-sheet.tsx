@@ -18,7 +18,6 @@ import {
   Tag,
   Calendar,
 } from 'lucide-react'
-import { Badge } from '@/components/ui/badge'
 import { ConfirmDialog } from '@/components/admin/ui/confirm-dialog'
 import {
   Sheet,
@@ -33,13 +32,77 @@ import type { InquiryRow } from '@/components/admin/inquiries-table'
 
 type InquiryStatus = 'new' | 'contacted' | 'quoted' | 'closed' | 'spam'
 
-const STATUS_FLOW: { value: InquiryStatus; label: string; variant: React.ComponentProps<typeof Badge>['variant'] }[] = [
-  { value: 'new', label: 'Yangi', variant: 'status-new' },
-  { value: 'contacted', label: "Bog'lanildi", variant: 'status-contacted' },
-  { value: 'quoted', label: 'Narx berildi', variant: 'status-quoted' },
-  { value: 'closed', label: 'Yopildi', variant: 'status-closed' },
-  { value: 'spam', label: 'Spam', variant: 'status-spam' },
+// Linear sales funnel (Bitrix-style stages). `spam` is a separate reject state.
+const FUNNEL: { value: InquiryStatus; label: string }[] = [
+  { value: 'new', label: 'Yangi' },
+  { value: 'contacted', label: "Bog'lanildi" },
+  { value: 'quoted', label: 'Narx berildi' },
+  { value: 'closed', label: 'Yopildi' },
 ]
+const STATUS_LABEL: Record<InquiryStatus, string> = {
+  new: 'Yangi',
+  contacted: "Bog'lanildi",
+  quoted: 'Narx berildi',
+  closed: 'Yopildi',
+  spam: 'Spam',
+}
+
+const CHEVRON_FIRST = 'polygon(0 0, calc(100% - 13px) 0, 100% 50%, calc(100% - 13px) 100%, 0 100%)'
+const CHEVRON_MID = 'polygon(0 0, calc(100% - 13px) 0, 100% 50%, calc(100% - 13px) 100%, 0 100%, 13px 50%)'
+
+function StatusPipeline({
+  status,
+  pending,
+  onChange,
+}: {
+  status: InquiryStatus
+  pending: boolean
+  onChange: (s: InquiryStatus) => void
+}) {
+  const currentIndex = FUNNEL.findIndex((s) => s.value === status) // -1 when spam
+  const isSpam = status === 'spam'
+  return (
+    <div className="flex items-stretch gap-2">
+      <div className="flex flex-1 items-stretch">
+        {FUNNEL.map((s, i) => {
+          const reached = currentIndex >= 0 && i <= currentIndex
+          const isCurrent = i === currentIndex
+          return (
+            <button
+              key={s.value}
+              type="button"
+              disabled={pending}
+              onClick={() => onChange(s.value)}
+              title={s.label}
+              style={{ clipPath: i === 0 ? CHEVRON_FIRST : CHEVRON_MID, zIndex: FUNNEL.length - i }}
+              className={cn(
+                'relative h-10 flex-1 text-[13px] font-semibold transition-colors disabled:opacity-70',
+                i > 0 ? '-ml-[13px] pl-5 pr-2' : 'px-3',
+                reached ? 'bg-brand text-white' : 'bg-muted text-muted-foreground hover:bg-accent',
+                isCurrent && 'bg-brand-hover',
+              )}
+            >
+              <span className="block truncate">{s.label}</span>
+            </button>
+          )
+        })}
+      </div>
+      <button
+        type="button"
+        disabled={pending}
+        onClick={() => onChange('spam')}
+        className={cn(
+          'h-10 shrink-0 rounded-md px-3.5 text-[13px] font-semibold transition-colors disabled:opacity-70',
+          isSpam
+            ? 'bg-destructive text-white'
+            : 'bg-muted text-muted-foreground hover:bg-destructive/10 hover:text-destructive',
+        )}
+      >
+        Spam
+      </button>
+    </div>
+  )
+}
 
 function digits(phone: string): string {
   return phone.replace(/\D/g, '')
@@ -57,10 +120,10 @@ function ContactAction({
   label: string
 }) {
   const cls =
-    'flex flex-1 flex-col items-center gap-1 rounded-lg border border-border bg-card py-2.5 text-xs font-medium text-muted-foreground transition-colors hover:border-brand hover:text-brand'
+    'flex flex-1 flex-col items-center gap-1.5 rounded-lg border border-border bg-card py-3 text-[13px] font-medium text-muted-foreground transition-colors hover:border-brand hover:bg-brand/5 hover:text-brand'
   const inner = (
     <>
-      <Icon className="size-4" />
+      <Icon className="size-5" />
       {label}
     </>
   )
@@ -81,14 +144,16 @@ function ContactAction({
 function DetailRow({
   icon: Icon,
   label,
+  full,
   children,
 }: {
   icon: React.ComponentType<{ className?: string }>
   label: string
+  full?: boolean
   children: React.ReactNode
 }) {
   return (
-    <div className="flex items-start gap-3 py-2">
+    <div className={cn('flex items-start gap-3 py-2.5', full && 'sm:col-span-2')}>
       <Icon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
       <div className="min-w-0 flex-1">
         <p className="text-xs text-muted-foreground">{label}</p>
@@ -132,7 +197,7 @@ export function InquiryDetailSheet({
     startStatus(async () => {
       const res = await setInquiryStatus(id, status)
       if (res.ok) {
-        toast.success(`Status: ${STATUS_FLOW.find((s) => s.value === status)?.label}`)
+        toast.success(`Status: ${STATUS_LABEL[status]}`)
         router.refresh()
       } else {
         toast.error(res.error)
@@ -180,9 +245,9 @@ export function InquiryDetailSheet({
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side="right" className="w-full gap-0 overflow-y-auto p-0 sm:max-w-md">
-        <SheetHeader className="border-b border-border p-5">
-          <SheetTitle className="pr-8 text-lg">{inq.name}</SheetTitle>
+      <SheetContent side="right" className="w-full gap-0 overflow-y-auto p-0 sm:max-w-2xl">
+        <SheetHeader className="border-b border-border p-6">
+          <SheetTitle className="pr-8 text-xl">{inq.name}</SheetTitle>
           <SheetDescription className="flex items-center gap-2">
             {inq.company ? (
               <span className="flex items-center gap-1.5">
@@ -194,44 +259,24 @@ export function InquiryDetailSheet({
           </SheetDescription>
         </SheetHeader>
 
-        <div className="space-y-5 p-5">
+        <div className="space-y-6 p-6">
           {/* Contact deep-links */}
           <div className="flex gap-2">
             <ContactAction href={`tel:${tel}`} icon={Phone} label="Qo'ng'iroq" />
             <ContactAction href={`tg://resolve?phone=${wa}`} icon={Send} label="Telegram" />
             <ContactAction href={`https://wa.me/${wa}`} icon={MessageCircle} label="WhatsApp" />
             {inq.email && <ContactAction href={`mailto:${inq.email}`} icon={Mail} label="Email" />}
-            <ContactAction onClick={copyPhone} icon={copied ? Check : Copy} label={copied ? 'Nusxa' : 'Nusxa'} />
+            <ContactAction onClick={copyPhone} icon={copied ? Check : Copy} label="Nusxa" />
           </div>
 
-          {/* Status pipeline */}
+          {/* Status — Bitrix-style stage pipeline */}
           <div>
             <p className="mb-2 text-xs font-medium text-muted-foreground">Holat</p>
-            <div className="flex flex-wrap gap-1.5">
-              {STATUS_FLOW.map((s) => {
-                const active = s.value === inq.status
-                return (
-                  <button
-                    key={s.value}
-                    type="button"
-                    disabled={statusPending}
-                    onClick={() => changeStatus(s.value)}
-                    className={cn(
-                      'rounded-full px-3 py-1 text-xs font-medium transition-all disabled:opacity-60',
-                      active
-                        ? 'ring-2 ring-brand ring-offset-1 ring-offset-background'
-                        : 'opacity-60 hover:opacity-100',
-                    )}
-                  >
-                    <Badge variant={s.variant}>{s.label}</Badge>
-                  </button>
-                )
-              })}
-            </div>
+            <StatusPipeline status={inq.status as InquiryStatus} pending={statusPending} onChange={changeStatus} />
           </div>
 
-          {/* Details */}
-          <div className="divide-y divide-border rounded-xl border border-border bg-card px-4">
+          {/* Details — two columns on the wider sheet */}
+          <div className="grid grid-cols-1 gap-x-8 rounded-xl border border-border bg-card p-5 sm:grid-cols-2">
             <DetailRow icon={Phone} label="Telefon">
               <a href={`tel:${tel}`} className="tabular-nums hover:text-brand">
                 {inq.phone}
@@ -239,7 +284,7 @@ export function InquiryDetailSheet({
             </DetailRow>
             {inq.email && (
               <DetailRow icon={Mail} label="Email">
-                <a href={`mailto:${inq.email}`} className="hover:text-brand">
+                <a href={`mailto:${inq.email}`} className="break-all hover:text-brand">
                   {inq.email}
                 </a>
               </DetailRow>
@@ -250,7 +295,7 @@ export function InquiryDetailSheet({
               </DetailRow>
             )}
             {inq.product && (
-              <DetailRow icon={Package} label="Mahsulot">
+              <DetailRow icon={Package} label="Mahsulot" full>
                 {inq.product}
               </DetailRow>
             )}
@@ -280,16 +325,16 @@ export function InquiryDetailSheet({
             <textarea
               value={note}
               onChange={(e) => setNote(e.target.value)}
-              rows={3}
+              rows={4}
               placeholder="Menejer izohi (mijozga ko'rinmaydi)…"
-              className="w-full rounded-lg border border-input bg-transparent px-3 py-2 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-brand focus:ring-2 focus:ring-brand/20"
+              className="w-full rounded-lg border border-input bg-transparent px-3 py-2.5 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-brand focus:ring-2 focus:ring-brand/20"
             />
             <div className="mt-2 flex justify-end">
               <button
                 type="button"
                 onClick={saveNote}
                 disabled={notePending || !noteDirty}
-                className="rounded-lg bg-brand px-4 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-brand-hover disabled:opacity-50"
+                className="rounded-lg bg-brand px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-hover disabled:opacity-50"
               >
                 {notePending ? 'Saqlanmoqda…' : 'Izohni saqlash'}
               </button>
