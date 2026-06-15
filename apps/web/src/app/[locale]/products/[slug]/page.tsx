@@ -205,14 +205,22 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 <p className="mb-2 text-[13px] font-bold text-neutral-800">{t('specs_title')}</p>
                 <table className="w-full border-collapse">
                   <tbody>
-                    {specs.map((row, i) => (
-                      <tr key={i} className="border-b border-neutral-100 last:border-0">
-                        <td className="w-1/2 py-1.5 text-[12px] text-neutral-500">{row.key}</td>
-                        <td className="py-1.5 text-[12px] font-medium text-neutral-800">
-                          {row.value}
-                        </td>
-                      </tr>
-                    ))}
+                    {specs.map((row, i) =>
+                      row.key ? (
+                        <tr key={i} className="border-b border-neutral-100 last:border-0">
+                          <td className="w-1/2 py-1.5 align-top text-[12px] text-neutral-500">{row.key}</td>
+                          <td className="py-1.5 align-top text-[12px] font-medium text-neutral-800">
+                            {row.value}
+                          </td>
+                        </tr>
+                      ) : (
+                        <tr key={i} className="border-b border-neutral-100 last:border-0">
+                          <td colSpan={2} className="py-1.5 text-[12px] text-neutral-700">
+                            {row.value}
+                          </td>
+                        </tr>
+                      ),
+                    )}
                   </tbody>
                 </table>
               </div>
