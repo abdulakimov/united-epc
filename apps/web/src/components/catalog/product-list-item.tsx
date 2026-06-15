@@ -49,7 +49,6 @@ export function ProductListItem({
             alt={name}
             width={56}
             height={56}
-            watermark
             className="size-14 object-contain"
           />
         ) : (
