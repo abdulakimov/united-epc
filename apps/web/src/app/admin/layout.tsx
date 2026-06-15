@@ -1,8 +1,6 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import { displayFont } from '@/lib/fonts'
 import { AdminProviders } from '@/components/admin/admin-providers'
-
-const inter = Inter({ subsets: ['latin', 'cyrillic'], variable: '--font-body' })
 
 export const metadata: Metadata = {
   title: 'Admin — UNITED EPC',
@@ -11,9 +9,12 @@ export const metadata: Metadata = {
 
 // Admin is outside the [locale] tree, so it provides its own html/body.
 // `admin-root` scopes the V3 design tokens + dark mode to the admin only.
+// Use the same shared Onest font as the public site: defining --font-onest here
+// lets globals.css resolve --font-body / --font-display (and the base body rule)
+// to Onest, so the admin and storefront share one typeface.
 export default function AdminRootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="uz" suppressHydrationWarning className={`admin-root ${inter.variable}`}>
+    <html lang="uz" suppressHydrationWarning className={`admin-root ${displayFont.variable}`}>
       <body className="min-h-screen bg-background font-body text-foreground antialiased">
         <AdminProviders>{children}</AdminProviders>
       </body>
