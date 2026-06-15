@@ -1,6 +1,7 @@
 import { CldImage } from "@/components/shared/cld-image"
 import { Card, CardContent } from "@/components/ui/card"
 import { Link } from "@/i18n/navigation"
+import { categoryIcon } from "./category-icons"
 
 interface CategoryCardProps {
   name: string
@@ -20,6 +21,7 @@ export function CategoryCard({
   locale,
 }: CategoryCardProps) {
   const routeLocale = getLocale(locale)
+  const Icon = categoryIcon(slug)
 
   return (
     <Card className="rounded-lg border border-neutral-200 bg-white py-0 shadow-sm transition-colors hover:border-brand">
@@ -36,9 +38,7 @@ export function CategoryCard({
                 className="size-6 object-contain sm:size-9"
               />
             ) : (
-              <span className="font-display text-sm font-semibold text-brand sm:text-base">
-                {name.trim().charAt(0).toUpperCase()}
-              </span>
+              <Icon className="size-5 text-brand sm:size-7" strokeWidth={1.75} aria-hidden="true" />
             )}
           </div>
           <p className="line-clamp-2 text-[10px] font-semibold leading-tight text-neutral-900 transition-colors group-hover/card:text-brand sm:text-xs">
