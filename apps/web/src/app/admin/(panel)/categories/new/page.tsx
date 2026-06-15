@@ -5,7 +5,7 @@ export const dynamic = 'force-dynamic'
 
 const EMPTY: CategoryFormValues = {
   name_uz: '', name_ru: '', slug: '', description_uz: '', description_ru: '',
-  image_public_id: null, image_url: null, parent_id: '', show_in_menu: true,
+  image_public_id: null, image_url: null, icon: '', parent_id: '', show_in_menu: true,
   sort: '', status: 'published',
 }
 

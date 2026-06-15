@@ -11,6 +11,7 @@ import { BilingualField, TextField, ComboboxField, CheckboxField } from '@/compo
 import { FormActions } from '@/components/admin/form/form-actions'
 import { UnsavedChangesGuard } from '@/components/admin/form/unsaved-guard'
 import { useSubmitShortcut } from '@/components/admin/form/use-submit-shortcut'
+import { CategoryIconPicker } from '@/components/admin/category-icon-picker'
 
 const schema = z.object({
   name_uz: z.string().min(1, 'Nom (UZ) majburiy').max(255),
@@ -20,6 +21,7 @@ const schema = z.object({
   description_ru: z.string(),
   image_public_id: z.string().nullable(),
   image_url: z.string().nullable(),
+  icon: z.string(),
   parent_id: z.string(),
   show_in_menu: z.boolean(),
   sort: z.string(),
@@ -35,6 +37,7 @@ export interface CategoryFormValues {
   description_ru: string
   image_public_id: string | null
   image_url: string | null
+  icon: string
   parent_id: string
   show_in_menu: boolean
   sort: string
@@ -97,6 +100,7 @@ export function CategoryForm({
       description_ru: v.description_ru || null,
       image_public_id: v.image_public_id,
       image_url: v.image_url,
+      icon: v.icon || null,
       parent_id: v.parent_id || null,
       show_in_menu: v.show_in_menu,
       sort: v.sort ? Number(v.sort) : null,
@@ -157,6 +161,7 @@ export function CategoryForm({
               <CheckboxField name="show_in_menu" label="Menyuda ko'rsatish" />
             </div>
           </div>
+          <CategoryIconPicker />
           <ImageUploader
             value={images}
             onChange={(imgs) => {

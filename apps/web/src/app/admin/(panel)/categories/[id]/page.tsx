@@ -17,6 +17,7 @@ export default async function EditCategoryPage({ params }: { params: Promise<{ i
     name_uz: cat.name_uz, name_ru: cat.name_ru, slug: cat.slug ?? '',
     description_uz: cat.description_uz ?? '', description_ru: cat.description_ru ?? '',
     image_public_id: cat.image_public_id, image_url: cat.image_url,
+    icon: cat.icon ?? '',
     parent_id: cat.parent_id ?? '', show_in_menu: cat.show_in_menu,
     sort: cat.sort != null ? String(cat.sort) : '',
     status: (cat.status as CategoryFormValues['status']) ?? 'published',
