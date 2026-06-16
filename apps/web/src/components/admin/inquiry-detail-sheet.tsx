@@ -245,7 +245,7 @@ export function InquiryDetailSheet({
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side="right" className="w-full gap-0 overflow-y-auto p-0 sm:max-w-3xl">
+      <SheetContent side="right" className="w-full gap-0 overflow-y-auto p-0 data-[side=right]:sm:max-w-3xl">
         <SheetHeader className="border-b border-border p-6">
           <SheetTitle className="pr-8 text-xl">{inq.name}</SheetTitle>
           <SheetDescription className="flex items-center gap-2">
