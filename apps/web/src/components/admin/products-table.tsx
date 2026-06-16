@@ -288,14 +288,20 @@ export function ProductsTable({ data }: { data: ProductRow[] }) {
       {
         accessorKey: 'name_uz',
         header: 'Nomi',
-        meta: { label: 'Nomi' },
+        meta: {
+          label: 'Nomi',
+          // Cap the column so long names truncate instead of pushing every other column off-screen.
+          cellClassName: 'max-w-[200px] sm:max-w-[280px] lg:max-w-[360px] xl:max-w-[480px]',
+        },
         cell: ({ row }) => (
           <div className="flex items-center gap-2">
             <div onClick={(e) => e.stopPropagation()}>
               <FeaturedToggle row={row.original} />
             </div>
             <div className="min-w-0">
-              <p className="truncate font-medium text-foreground">{row.original.name_uz}</p>
+              <p className="truncate font-medium text-foreground" title={row.original.name_uz}>
+                {row.original.name_uz}
+              </p>
               {row.original.sku && <p className="truncate text-xs text-muted-foreground">{row.original.sku}</p>}
             </div>
           </div>

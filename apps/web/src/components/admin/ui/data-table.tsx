@@ -53,8 +53,19 @@ interface DataTableProps<TData> {
   mobileCard?: (row: TData) => React.ReactNode
 }
 
+/** Per-column display options carried on `columnDef.meta`. */
+type ColMeta = {
+  label?: string
+  /** Tailwind classes applied to the column's <th>. */
+  headerClassName?: string
+  /** Tailwind classes applied to the column's <td> — e.g. `max-w-[360px]` to cap width + truncate. */
+  cellClassName?: string
+  /** Fixed pixel width for the column. */
+  width?: number
+}
+
 function colLabel<TData>(col: { id: string; columnDef: { meta?: unknown } }): string {
-  const meta = col.columnDef.meta as { label?: string } | undefined
+  const meta = col.columnDef.meta as ColMeta | undefined
   return meta?.label ?? col.id
 }
 
@@ -192,7 +203,7 @@ export function DataTable<TData>({
       ) : (
         <>
           {/* Desktop table */}
-          <div className={cn('overflow-hidden rounded-xl border border-border bg-card', mobileCard && 'hidden lg:block')}>
+          <div className={cn('overflow-x-auto rounded-xl border border-border bg-card', mobileCard && 'hidden lg:block')}>
             <table className="w-full text-sm">
               <thead>
                 {table.getHeaderGroups().map((hg) => (
@@ -200,11 +211,13 @@ export function DataTable<TData>({
                     {hg.headers.map((header) => {
                       const canSort = header.column.getCanSort()
                       const sorted = header.column.getIsSorted()
+                      const meta = header.column.columnDef.meta as ColMeta | undefined
+                      const width = meta?.width ?? (header.column.id === '__select' ? 40 : undefined)
                       return (
                         <th
                           key={header.id}
-                          className="h-10 px-3 text-xs font-medium text-muted-foreground"
-                          style={header.column.id === '__select' ? { width: 40 } : undefined}
+                          className={cn('h-10 px-3 text-xs font-medium text-muted-foreground', meta?.headerClassName)}
+                          style={width != null ? { width } : undefined}
                         >
                           {header.isPlaceholder ? null : canSort ? (
                             <button
@@ -242,7 +255,13 @@ export function DataTable<TData>({
                     )}
                   >
                     {row.getVisibleCells().map((cell) => (
-                      <td key={cell.id} className="px-3 py-2 align-middle">
+                      <td
+                        key={cell.id}
+                        className={cn(
+                          'px-3 py-2 align-middle',
+                          (cell.column.columnDef.meta as ColMeta | undefined)?.cellClassName,
+                        )}
+                      >
                         {flexRender(cell.column.columnDef.cell, cell.getContext())}
                       </td>
                     ))}
