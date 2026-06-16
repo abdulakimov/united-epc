@@ -163,7 +163,8 @@ export function AdminShell({ children, userName, userEmail, role, inquiriesCount
         </header>
 
         <main className="flex-1">
-          <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">{children}</div>
+          {/* Full-width content so data tables use all available horizontal space. */}
+          <div className="px-4 py-6 sm:px-6 lg:px-8">{children}</div>
         </main>
       </div>
     </div>

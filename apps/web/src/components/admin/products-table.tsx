@@ -326,7 +326,9 @@ export function ProductsTable({ data }: { data: ProductRow[] }) {
         accessorFn: (r) => r.price ?? 0,
         header: 'Narx',
         meta: { label: 'Narx' },
-        cell: ({ row }) => <span className="tabular-nums text-foreground">{fmtPrice(row.original)}</span>,
+        cell: ({ row }) => (
+          <span className="whitespace-nowrap tabular-nums text-foreground">{fmtPrice(row.original)}</span>
+        ),
       },
       {
         accessorKey: 'status',
