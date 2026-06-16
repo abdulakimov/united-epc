@@ -76,7 +76,7 @@ function StatusPipeline({
               title={s.label}
               style={{ clipPath: i === 0 ? CHEVRON_FIRST : CHEVRON_MID, zIndex: FUNNEL.length - i }}
               className={cn(
-                'relative h-10 flex-1 text-[13px] font-semibold transition-colors disabled:opacity-70',
+                'relative h-10 min-w-0 flex-1 text-[13px] font-semibold transition-colors disabled:opacity-70',
                 i > 0 ? '-ml-[13px] pl-5 pr-2' : 'px-3',
                 reached ? 'bg-brand text-white' : 'bg-muted text-muted-foreground hover:bg-accent',
                 isCurrent && 'bg-brand-hover',
@@ -245,7 +245,7 @@ export function InquiryDetailSheet({
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side="right" className="w-full gap-0 overflow-y-auto p-0 sm:max-w-2xl">
+      <SheetContent side="right" className="w-full gap-0 overflow-y-auto p-0 sm:max-w-3xl">
         <SheetHeader className="border-b border-border p-6">
           <SheetTitle className="pr-8 text-xl">{inq.name}</SheetTitle>
           <SheetDescription className="flex items-center gap-2">
@@ -276,7 +276,7 @@ export function InquiryDetailSheet({
           </div>
 
           {/* Details — two columns on the wider sheet */}
-          <div className="grid grid-cols-1 gap-x-8 rounded-xl border border-border bg-card p-5 sm:grid-cols-2">
+          <div className="divide-y divide-border rounded-xl border border-border bg-card px-5">
             <DetailRow icon={Phone} label="Telefon">
               <a href={`tel:${tel}`} className="tabular-nums hover:text-brand">
                 {inq.phone}
@@ -295,7 +295,7 @@ export function InquiryDetailSheet({
               </DetailRow>
             )}
             {inq.product && (
-              <DetailRow icon={Package} label="Mahsulot" full>
+              <DetailRow icon={Package} label="Mahsulot">
                 {inq.product}
               </DetailRow>
             )}
