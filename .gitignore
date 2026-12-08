@@ -11,3 +11,9 @@ dist
 
 # Local migration artifacts (DB dumps, media tarballs — contain secrets/data)
 _migrate/
+
+# AI assistant files — not part of the project
+.claude/
+CLAUDE.md
+AGENTS.md
+skills-lock.json

@@ -1,5 +1,5 @@
 // UNITED EPC — Prisma schema V2 (Directus removed, Cloudinary images, custom admin)
-// See AGENTS.md §8 for the data model. All directus_* tables are dropped.
+// Models: users, catalog (categories, brands, products + images/documents), banners, inquiries, pages, settings, audit_log. All directus_* tables are dropped.
 
 generator client {
   provider            = "prisma-client"
